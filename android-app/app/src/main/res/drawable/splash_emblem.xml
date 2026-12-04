@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetLeft="36%" android:insetRight="36%" android:insetTop="32%" android:insetBottom="32%">
+    <bitmap android:src="@drawable/emblem" android:tint="#B08A5A" android:gravity="fill" />
+</inset>

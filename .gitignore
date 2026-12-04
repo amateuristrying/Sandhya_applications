@@ -1,0 +1,20 @@
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+*.iml
+
+# Gradle / Kotlin build output
+.gradle/
+.kotlin/
+build/
+captures/
+local.properties
+
+# Secrets — never commit
+.env
+.env.*
+*.jks
+*.keystore
+keystore.properties
+google-services.json
