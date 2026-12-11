@@ -1,9 +1,28 @@
 package com.sandhya.app.astro
 
+import com.sandhya.app.R
+import com.sandhya.app.l10n.Loc
+import com.sandhya.app.l10n.Term
+import com.sandhya.app.l10n.Txt
 import java.time.DayOfWeek
 
-/** Sanskrit names used across the Panchang, with Devanagari. */
+/**
+ * Sanskrit names used across the Panchang. The Latin lists are the canonical (English UI) forms and are what the
+ * tests check; the *Loc helpers return the same term from res/values-xx arrays, written in each language's script.
+ */
 object Names {
+    fun tithiLoc(t: Int): Loc = Term(R.array.tithi, if (t == 30) 15 else (t - 1) % 15)
+    fun pakshaLoc(t: Int): Loc = Term(R.array.paksha, if (t <= 15) 0 else 1)
+    /** "Shukla Dashami"; Purnima and Amavasya stand alone. */
+    fun headlineLoc(t: Int): Loc = if (t == 15 || t == 30) tithiLoc(t) else Txt(R.string.paksha_tithi, pakshaLoc(t), tithiLoc(t))
+    fun nakshatraLoc(i: Int): Loc = Term(R.array.nakshatra, i)
+    fun yogaLoc(i: Int): Loc = Term(R.array.yoga, i)
+    fun karanaLoc(i: Int): Loc = Term(R.array.karana, i)
+    fun rashiLoc(i: Int): Loc = Term(R.array.rashi, i)
+    fun monthLoc(i: Int, adhika: Boolean = false): Loc =
+        if (adhika) Txt(R.string.adhika_month, Term(R.array.lunar_month, i)) else Term(R.array.lunar_month, i)
+    fun varaLoc(d: DayOfWeek): Loc = Term(R.array.vara, d.value % 7)
+
     val TITHI = listOf(
         "Pratipada", "Dwitiya", "Tritiya", "Chaturthi", "Panchami", "Shashthi", "Saptami", "Ashtami",
         "Navami", "Dashami", "Ekadashi", "Dwadashi", "Trayodashi", "Chaturdashi", "Purnima",
@@ -46,6 +65,9 @@ object Names {
     )
 
     private val MOVABLE_KARANA = listOf("Bava", "Balava", "Kaulava", "Taitila", "Garaja", "Vanija", "Vishti (Bhadra)")
+
+    /** Index into R.array.karana: 0–6 the movable karanas, 7 Kimstughna, 8 Shakuni, 9 Chatushpada, 10 Naga. */
+    fun karanaIndex(k: Int): Int = when (k) { 0 -> 7; 57 -> 8; 58 -> 9; 59 -> 10; else -> (k - 1) % 7 }
 
     /** Karana from the 60 half-tithis of a lunar month (k = floor(elongation / 6)). */
     fun karana(k: Int): String = when (k) {

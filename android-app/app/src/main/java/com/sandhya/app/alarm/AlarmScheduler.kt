@@ -22,6 +22,7 @@ import com.sandhya.app.astro.PanchangEngine
 import com.sandhya.app.data.Alarm
 import com.sandhya.app.data.SONGS
 import org.json.JSONArray
+import com.sandhya.app.l10n.Lang
 import org.json.JSONObject
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -36,14 +37,15 @@ object AlarmScheduler {
     fun ensureChannels(ctx: Context) {
         if (Build.VERSION.SDK_INT < 26) return
         val nm = ctx.getSystemService(NotificationManager::class.java)
-        nm.createNotificationChannel(NotificationChannel(CH_ALARM, "Spiritual alarms", NotificationManager.IMPORTANCE_HIGH).apply {
-            description = "Wake-up and sandhya alarms"
+        val r = Lang.resources(ctx) // re-creating a channel renames it, so the names follow the app language
+        nm.createNotificationChannel(NotificationChannel(CH_ALARM, r.getString(R.string.ch_alarms), NotificationManager.IMPORTANCE_HIGH).apply {
+            description = r.getString(R.string.ch_alarms_desc)
             setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM),
                 AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
             enableVibration(true)
         })
-        nm.createNotificationChannel(NotificationChannel(CH_FESTIVAL, "Festival reminders", NotificationManager.IMPORTANCE_DEFAULT).apply {
-            description = "Morning reminders for festivals and vrats"
+        nm.createNotificationChannel(NotificationChannel(CH_FESTIVAL, r.getString(R.string.ch_festivals), NotificationManager.IMPORTANCE_DEFAULT).apply {
+            description = r.getString(R.string.ch_festivals_desc)
         })
     }
 
@@ -118,16 +120,28 @@ object AlarmScheduler {
         for (i in 0 until 40) cancel(ctx, FESTIVAL_BASE + i)
         if (!on) return
         Thread {
-            val upcoming = engine.upcoming(LocalDate.now().plusDays(1), 30)
-                .filter { it.kind != com.sandhya.app.astro.ObsKind.MONTHLY || it.fasting }
-                .groupBy { it.date }.entries.take(40)
+            val r = Lang.resources(ctx)
+            val upcoming = remindable(engine.upcoming(LocalDate.now().plusDays(1), 30)).groupBy { it.date }.entries.take(40)
             upcoming.forEachIndexed { i, (date, list) ->
                 val at = date.atTime(6, 30).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+                // Text is re-resolved in the current language when the reminder fires; these extras are the fallback.
                 val intent = Intent(ctx, AlarmReceiver::class.java).putExtra("type", "festival").putExtra("id", FESTIVAL_BASE + i)
-                    .putExtra("title", list.joinToString(" · ") { it.name }).putExtra("text", list.first().description)
+                    .putExtra("date", date.toString())
+                    .putExtra("title", list.joinToString(" · ") { it.name.resolve(r) }).putExtra("text", list.first().description.resolve(r))
                 setAt(ctx, FESTIVAL_BASE + i, at, intent, exact = false)
             }
         }.start()
+    }
+
+    fun remindable(list: List<com.sandhya.app.astro.Observance>) = list.filter { it.kind != com.sandhya.app.astro.ObsKind.MONTHLY || it.fasting }
+
+    /** Title and text for a festival reminder on [date], in the app's current language. */
+    fun festivalText(ctx: Context, date: LocalDate): Pair<String, String>? {
+        val settings = ctx.getSharedPreferences("sandhya", Context.MODE_PRIVATE).getString("settings", null)?.let { JSONObject(it) }
+        val place = PLACES.firstOrNull { it.id == settings?.optString("placeId") } ?: PLACES.first()
+        val list = remindable(PanchangEngine(place).day(date).observances).ifEmpty { return null }
+        val r = Lang.resources(ctx)
+        return list.joinToString(" · ") { it.name.resolve(r) } to list.first().description.resolve(r)
     }
 
     fun notify(ctx: Context, id: Int, channel: String, title: String, text: String) {
@@ -155,12 +169,25 @@ class AlarmReceiver : BroadcastReceiver() {
         when (intent.getStringExtra("type")) {
             "alarm" -> {
                 val a = AlarmScheduler.loadAlarms(ctx).firstOrNull { it.id == id } ?: return
-                val song = SONGS.firstOrNull { it.id == a.songId }?.title ?: "Sandhya"
-                AlarmScheduler.notify(ctx, id, AlarmScheduler.CH_ALARM, "ॐ  ${a.label.ifBlank { "Time to rise" }}", "$song — tap to begin your morning in Sandhya.")
+                val r = Lang.resources(ctx)
+                val song = SONGS.firstOrNull { it.id == a.songId }?.let { r.getString(it.title) } ?: "Sandhya"
+                AlarmScheduler.notify(ctx, id, AlarmScheduler.CH_ALARM, "ॐ  ${a.label.ifBlank { r.getString(R.string.notif_rise) }}",
+                    r.getString(R.string.notif_alarm_body, song))
                 if (a.days.isNotEmpty()) AlarmScheduler.schedule(ctx, a)
             }
-            "festival" -> AlarmScheduler.notify(ctx, id, AlarmScheduler.CH_FESTIVAL,
-                intent.getStringExtra("title") ?: "Today in Sandhya", intent.getStringExtra("text") ?: "")
+            "festival" -> {
+                val pending = goAsync()
+                Thread {
+                    try {
+                        val fresh = intent.getStringExtra("date")?.let { d ->
+                            runCatching { AlarmScheduler.festivalText(ctx, LocalDate.parse(d)) }.getOrNull()
+                        }
+                        AlarmScheduler.notify(ctx, id, AlarmScheduler.CH_FESTIVAL,
+                            fresh?.first ?: intent.getStringExtra("title") ?: Lang.resources(ctx).getString(R.string.notif_today),
+                            fresh?.second ?: intent.getStringExtra("text") ?: "")
+                    } finally { pending.finish() }
+                }.start()
+            }
         }
     }
 }

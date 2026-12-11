@@ -4,11 +4,11 @@ import android.animation.ObjectAnimator
 import android.os.Bundle
 import android.view.View
 import android.view.animation.DecelerateInterpolator
-import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.LaunchedEffect
 import androidx.core.animation.doOnEnd
@@ -19,7 +19,8 @@ import com.sandhya.app.data.ThemeMode
 import com.sandhya.app.ui.SandhyaRoot
 import com.sandhya.app.ui.theme.SandhyaTheme
 
-class MainActivity : ComponentActivity() {
+/** AppCompatActivity (not ComponentActivity) so AppCompat can apply the per-app language on Android 12 and below. */
+class MainActivity : AppCompatActivity() {
     private val state: AppState by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {

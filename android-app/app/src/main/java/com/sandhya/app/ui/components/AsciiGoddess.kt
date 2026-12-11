@@ -49,7 +49,11 @@ fun AsciiGoddess(modifier: Modifier = Modifier, ink: Color, cols: Int = 120, pla
     LaunchedEffect(Unit) { while (true) withFrameMillis { now = System.currentTimeMillis() } }
 
     val paint = remember {
-        Paint(Paint.ANTI_ALIAS_FLAG).apply { typeface = Typeface.create(Typeface.MONOSPACE, Typeface.NORMAL) }
+        // Linear + subpixel text keeps glyph advances fractional. Without them a 8.65 px cell is drawn at 8 px,
+        // every row comes out ~8% narrower than laid out and the figure drifts left of centre.
+        Paint(Paint.ANTI_ALIAS_FLAG or Paint.LINEAR_TEXT_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply {
+            typeface = Typeface.create(Typeface.MONOSPACE, Typeface.NORMAL)
+        }
     }
     // Grid is rebuilt only when the canvas size changes.
     val gridCache = remember { arrayOfNulls<Grid>(1) }
@@ -119,13 +123,17 @@ private fun buildGrid(lum: FloatArray, iw: Int, ih: Int, w: Float, h: Float, col
     val cols = colsWanted
     val rows = (cols * charAspect * imgAspect).toInt().coerceAtLeast(1)
     val textSize = min(w / (cols * charAspect), h / rows)
-    val cellW = textSize * charAspect
     val lineFactor = 1.0f
     val lineH = textSize * lineFactor
-    val gridW = cols * cellW
+    // Centre on the width the row will really occupy at this size, not the estimate above.
+    paint.textSize = textSize
+    val gridW = paint.measureText(CharArray(cols) { 'M' }, 0, cols)
     val gridH = rows * lineH
     val x0 = (w - gridW) / 2
-    val y0 = (h - gridH) / 2 - lineH * 0.2f
+    // Row r is drawn on baseline y0 + (r + 1) · lineH, so the ink runs from the first baseline minus the ascent
+    // to the last baseline plus the descent. Centre that span, not the cells.
+    val inkH = gridH - lineH - paint.ascent() + paint.descent()
+    val y0 = (h - inkH) / 2 - lineH - paint.ascent()
     val n = cols * rows
     val level = IntArray(n); val reveal = FloatArray(n); val nx = FloatArray(n); val ny = FloatArray(n)
     val halo = BooleanArray(n); val seed = FloatArray(n)

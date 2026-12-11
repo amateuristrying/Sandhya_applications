@@ -1,5 +1,16 @@
 package com.sandhya.app.ui.screens
 
+import androidx.compose.ui.res.stringResource
+import com.sandhya.app.R
+import com.sandhya.app.data.Verdict
+import com.sandhya.app.l10n.Fmt
+import com.sandhya.app.l10n.currentLocale
+import com.sandhya.app.l10n.isEnglishUi
+import com.sandhya.app.l10n.placeName
+import com.sandhya.app.l10n.placeRegion
+import com.sandhya.app.l10n.str
+import com.sandhya.app.l10n.term
+
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -85,7 +96,7 @@ fun AstroScreen(state: AppState, onBack: () -> Unit) {
     var picking by remember { mutableStateOf(false) }
     Paper {
         Column(Modifier.fillMaxSize()) {
-            PageHeader("Astro planning", "Small, steady remedies for today", onBack)
+            PageHeader(stringResource(R.string.astro_title), stringResource(R.string.astro_sub), onBack)
             AnimatedContent(state.astro, transitionSpec = { (fadeIn(tween(450)) + scaleIn(tween(450), initialScale = 0.97f)) togetherWith fadeOut(tween(200)) }, label = "astro") { a ->
                 if (a == null) RashiOnboarding(state) else Guidance(state, a) { picking = true }
             }
@@ -93,11 +104,11 @@ fun AstroScreen(state: AppState, onBack: () -> Unit) {
     }
     if (picking) PaperSheet({ picking = false }) {
         Column(Modifier.padding(horizontal = 18.dp).padding(bottom = 20.dp)) {
-            Text("Change rashi", style = serif(28.sp, p.ink), modifier = Modifier.padding(horizontal = 8.dp))
+            Text(stringResource(R.string.change_rashi), style = serif(28.sp, p.ink), modifier = Modifier.padding(horizontal = 8.dp))
             Gap(8.dp)
             RashiGrid(state.astro?.rashi) { state.saveAstro(AstroProfile(it, "chosen")); picking = false }
             Gap(10.dp)
-            TextLink("Forget my rashi", modifier = Modifier.padding(horizontal = 8.dp)) { state.saveAstro(null); picking = false }
+            TextLink(stringResource(R.string.forget_rashi), modifier = Modifier.padding(horizontal = 8.dp)) { state.saveAstro(null); picking = false }
         }
     }
 }
@@ -112,9 +123,9 @@ private fun RashiOnboarding(state: AppState) {
     var place by remember { mutableStateOf(PLACES.first()) }
     var placeOpen by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(horizontal = 20.dp, vertical = 16.dp)) {
-        Text("Your rashi (moon sign) personalises the colour, seva and caution Sandhya suggests each day.", style = sans(15.sp, p.inkSoft, lineHeight = 22.sp))
+        Text(stringResource(R.string.rashi_intro), style = sans(15.sp, p.inkSoft, lineHeight = 22.sp))
         Gap(18.dp)
-        com.sandhya.app.ui.components.Segmented(listOf("I know my rashi", "From birth details"), mode) { mode = it }
+        com.sandhya.app.ui.components.Segmented(listOf(stringResource(R.string.know_rashi), stringResource(R.string.from_birth)), mode) { mode = it }
         Gap(18.dp)
         AnimatedContent(mode, transitionSpec = { fadeIn(tween(300)) togetherWith fadeOut(tween(150)) }, label = "mode") { m ->
             if (m == 0) RashiGrid(null) { state.saveAstro(AstroProfile(it, "chosen")) }
@@ -123,29 +134,29 @@ private fun RashiOnboarding(state: AppState) {
                     colors = DatePickerDefaults.colors(containerColor = Color.Transparent, selectedDayContainerColor = p.ink, selectedDayContentColor = p.onInk,
                         todayDateBorderColor = p.accent, dayContentColor = p.ink, weekdayContentColor = p.muted, navigationContentColor = p.ink,
                         yearContentColor = p.ink, selectedYearContainerColor = p.ink, selectedYearContentColor = p.onInk, subheadContentColor = p.inkSoft))
-                Eyebrow("Time of birth")
+                Eyebrow(stringResource(R.string.time_of_birth))
                 Gap(8.dp)
                 Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                     TimeInput(time, colors = TimeInputDefaults.colors(containerColor = androidx.compose.ui.graphics.Color.Transparent, periodSelectorBorderColor = p.line, periodSelectorSelectedContainerColor = p.ink, periodSelectorSelectedContentColor = p.onInk, periodSelectorContainerColor = p.surface, periodSelectorContentColor = p.inkSoft, timeTextFieldColors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(focusedContainerColor = p.surface2, unfocusedContainerColor = p.surface2, focusedTextColor = p.ink, unfocusedTextColor = p.ink, focusedBorderColor = p.ink, unfocusedBorderColor = androidx.compose.ui.graphics.Color.Transparent, cursorColor = p.accent)))
                 }
-                Eyebrow("Place of birth (nearest)")
+                Eyebrow(stringResource(R.string.place_of_birth))
                 Gap(8.dp)
-                OutlineButton("${place.name}, ${place.region}", leading = G.PIN) { placeOpen = true }
+                OutlineButton("${placeName(place)}, ${placeRegion(place)}", leading = G.PIN) { placeOpen = true }
                 Gap(18.dp)
-                InkButton("Find my rashi") {
+                InkButton(stringResource(R.string.find_rashi)) {
                     val day = date.selectedDateMillis?.let { Instant.ofEpochMilli(it).atZone(ZoneOffset.UTC).toLocalDate() } ?: return@InkButton
                     val instant = day.atTime(LocalTime.of(time.hour, time.minute)).atZone(place.zoneId).toInstant()
                     val r = floor(Astro.siderealMoon(Astro.jd(instant)) / 30).toInt()
                     state.saveAstro(AstroProfile(r, "birth"))
                 }
                 Gap(8.dp)
-                Text("Calculated from the Moon's sidereal position at your birth (Lahiri).", style = sans(11.sp, p.muted))
+                Text(stringResource(R.string.rashi_calc_note), style = sans(11.sp, p.muted))
             }
         }
     }
     if (placeOpen) PaperSheet({ placeOpen = false }) {
         Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 14.dp).padding(bottom = 20.dp)) {
-            PLACES.forEach { pl -> ChoiceRow(pl.name, pl.region, pl == place) { place = pl; placeOpen = false } }
+            PLACES.forEach { pl -> ChoiceRow(placeName(pl), placeRegion(pl), pl == place) { place = pl; placeOpen = false } }
         }
     }
 }
@@ -153,6 +164,7 @@ private fun RashiOnboarding(state: AppState) {
 @Composable
 private fun RashiGrid(selected: Int?, onPick: (Int) -> Unit) {
     val p = pal
+    val english = isEnglishUi()
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         (0 until 12).chunked(3).forEachIndexed { row, idxs ->
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -165,8 +177,8 @@ private fun RashiGrid(selected: Int?, onPick: (Int) -> Unit) {
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
                         Text(Names.RASHI_GLYPH[i], style = sans(22.sp, if (on) p.onInk else p.accent))
-                        Text(Names.RASHI[i], style = serif(18.sp, if (on) p.onInk else p.ink, FontWeight.SemiBold))
-                        Text("${Names.RASHI_DEV[i]} · ${Names.RASHI_EN[i]}", style = sans(10.sp, if (on) p.onInk.copy(alpha = 0.7f) else p.muted))
+                        Text(Names.rashiLoc(i).str(), style = serif(18.sp, if (on) p.onInk else p.ink, FontWeight.SemiBold))
+                        Text(if (english) "${Names.RASHI_DEV[i]} · ${Names.RASHI_EN[i]}" else Names.RASHI_EN[i], style = sans(10.sp, if (on) p.onInk.copy(alpha = 0.7f) else p.muted))
                     }
                 }
             }
@@ -180,7 +192,9 @@ private fun Guidance(state: AppState, a: AstroProfile, onChange: () -> Unit) {
     val today = LocalDate.now()
     val d by produceState<com.sandhya.app.astro.DayPanchang?>(null, state.engine) { value = withContext(Dispatchers.Default) { state.engine.day(today) } }
     val lord = DAY_LORD.getValue(today.dayOfWeek)
-    val (rashiLord, rashiColor) = RASHI_LORD[a.rashi]
+    val (rashiLordIdx, rashiColor) = RASHI_LORD[a.rashi]
+    val rashiLord = term(R.array.graha, rashiLordIdx)
+    val locale = currentLocale()
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(horizontal = 20.dp, vertical = 16.dp)) {
         Row(Modifier.reveal(0), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(54.dp).clip(CircleShape).background(p.ink), contentAlignment = Alignment.Center) {
@@ -188,15 +202,15 @@ private fun Guidance(state: AppState, a: AstroProfile, onChange: () -> Unit) {
             }
             HGap(14.dp)
             Column(Modifier.weight(1f)) {
-                Text("${Names.RASHI[a.rashi]} rashi", style = serif(26.sp, p.ink, FontWeight.SemiBold))
-                Text("${Names.RASHI_EN[a.rashi]} · ruled by $rashiLord", style = sans(13.sp, p.muted))
+                Text(stringResource(R.string.rashi_title, Names.rashiLoc(a.rashi).str()), style = serif(26.sp, p.ink, FontWeight.SemiBold))
+                Text(stringResource(R.string.rashi_ruled, Names.RASHI_EN[a.rashi], rashiLord), style = sans(13.sp, p.muted))
             }
-            TextLink("Change", onClick = onChange)
+            TextLink(stringResource(R.string.change), onClick = onChange)
         }
         Gap(20.dp)
         // Colour of the day
         SoftCard(Modifier.fillMaxWidth().reveal(1)) {
-            Eyebrow("Wear today · ${today.format(DateTimeFormatter.ofPattern("EEEE"))}")
+            Eyebrow(stringResource(R.string.wear_today, Fmt.date(today, "EEEE", locale)))
             Gap(12.dp)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 lord.colors.forEachIndexed { i, (_, c) ->
@@ -205,8 +219,8 @@ private fun Guidance(state: AppState, a: AstroProfile, onChange: () -> Unit) {
                 Box(Modifier.size(30.dp).clip(CircleShape).background(Color(rashiColor.second)).border(1.dp, p.line, CircleShape))
             }
             Gap(12.dp)
-            Text("${lord.colors.first().first}, or ${lord.colors.last().first.lowercase()}", style = serif(26.sp, p.ink, FontWeight.SemiBold))
-            Text("Today belongs to ${lord.name} (${lord.dev}). Add a touch of ${rashiColor.first.lowercase()} for your lord $rashiLord.",
+            Text(stringResource(R.string.colours_or, stringResource(lord.colors.first().first), stringResource(lord.colors.last().first).lowercase(locale)), style = serif(26.sp, p.ink, FontWeight.SemiBold))
+            Text(stringResource(R.string.today_belongs, term(R.array.graha, lord.graha), lord.dev, stringResource(rashiColor.first).lowercase(locale), rashiLord),
                 style = sans(14.sp, p.inkSoft, lineHeight = 20.sp))
         }
         Gap(14.dp)
@@ -214,32 +228,32 @@ private fun Guidance(state: AppState, a: AstroProfile, onChange: () -> Unit) {
         d?.let { day ->
             val house = (day.moonRashi - a.rashi + 12) % 12 + 1
             val (verdict, text) = CHANDRA_BALA.getValue(house)
-            val c = when { verdict.startsWith("Fav") -> p.leaf; verdict == "Caution" -> p.accent; else -> p.saffron }
+            val c = when (verdict) { Verdict.FAVOURABLE -> p.leaf; Verdict.CAUTION -> p.accent; else -> p.saffron }
             SoftCard(Modifier.fillMaxWidth().reveal(2)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Eyebrow("Chandra bala", modifier = Modifier.weight(1f))
-                    Tag(verdict, c)
+                    Eyebrow(stringResource(R.string.chandra_bala), modifier = Modifier.weight(1f))
+                    Tag(stringResource(verdict.label), c)
                 }
                 Gap(8.dp)
-                Text("Moon in ${Names.RASHI[day.moonRashi]} — ${ordinal(house)} from you", style = serif(22.sp, p.ink, FontWeight.SemiBold))
-                Text(text, style = sans(14.sp, p.inkSoft, lineHeight = 20.sp))
+                Text(stringResource(R.string.moon_from_you, Names.rashiLoc(day.moonRashi).str(), term(R.array.house_ordinal, house - 1)), style = serif(22.sp, p.ink, FontWeight.SemiBold))
+                Text(stringResource(text), style = sans(14.sp, p.inkSoft, lineHeight = 20.sp))
             }
             Gap(14.dp)
         }
         // Seva
         SoftCard(Modifier.fillMaxWidth().reveal(3)) {
-            Eyebrow("Seva for today")
+            Eyebrow(stringResource(R.string.seva_today))
             Gap(8.dp)
             Row {
                 Glyph(G.LOTUS, 24.dp, p.accent)
                 HGap(12.dp)
-                Text(lord.seva, style = serif(19.sp, p.ink, lineHeight = 24.sp))
+                Text(stringResource(lord.seva), style = serif(19.sp, p.ink, lineHeight = 24.sp))
             }
             d?.let { day ->
                 val house = (day.moonRashi - a.rashi + 12) % 12 + 1
                 if (house in listOf(4, 8, 12)) {
                     Gap(10.dp)
-                    Text("Because the Moon is in your ${ordinal(house)} house, offer water or milk to a Shivling and feed a stray animal before noon.",
+                    Text(stringResource(R.string.moon_house_remedy, term(R.array.house_ordinal, house - 1)),
                         style = sans(13.sp, p.inkSoft, lineHeight = 19.sp))
                 }
             }
@@ -247,18 +261,18 @@ private fun Guidance(state: AppState, a: AstroProfile, onChange: () -> Unit) {
         Gap(14.dp)
         Row(Modifier.reveal(4), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             SoftCard(Modifier.weight(1f)) {
-                Eyebrow("Mantra · 108×")
+                Eyebrow(stringResource(R.string.mantra_108))
                 Gap(6.dp)
-                Text(lord.mantra, style = serif(20.sp, p.ink, FontWeight.SemiBold, italic = true))
+                Text(term(R.array.graha_mantra, lord.graha), style = serif(20.sp, p.ink, FontWeight.SemiBold, italic = true))
             }
             SoftCard(Modifier.weight(0.6f)) {
-                Eyebrow("Number")
+                Eyebrow(stringResource(R.string.number))
                 Gap(6.dp)
-                Text("${lord.number}", style = serif(34.sp, p.accent, FontWeight.SemiBold))
+                Text(Fmt.num(lord.number, locale), style = serif(34.sp, p.accent, FontWeight.SemiBold))
             }
         }
         Gap(20.dp)
-        Eyebrow("This week's colours")
+        Eyebrow(stringResource(R.string.week_colours))
         Gap(10.dp)
         Row(Modifier.reveal(5), horizontalArrangement = Arrangement.SpaceBetween) {
             (0 until 7).forEach { i ->
@@ -267,16 +281,15 @@ private fun Guidance(state: AppState, a: AstroProfile, onChange: () -> Unit) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Box(Modifier.size(if (i == 0) 38.dp else 30.dp).clip(CircleShape).background(Color(g.colors.first().second)).border(1.dp, p.line, CircleShape))
                     Gap(4.dp)
-                    Text(day.format(DateTimeFormatter.ofPattern("EEE")), style = sans(11.sp, if (i == 0) p.ink else p.muted, FontWeight.Medium))
+                    Text(Fmt.date(day, "EEE", locale), style = sans(11.sp, if (i == 0) p.ink else p.muted, FontWeight.Medium))
                 }
             }
         }
         Gap(22.dp)
-        Text("Traditional guidance drawn from the weekday lords and Chandra bala — offered as practice, not prediction.",
+        Text(stringResource(R.string.astro_disclaimer),
             style = sans(11.sp, p.muted, lineHeight = 16.sp))
         Gap(10.dp)
         Box(Modifier.height(10.dp))
     }
 }
 
-private fun ordinal(n: Int) = "$n" + when { n in 11..13 -> "th"; n % 10 == 1 -> "st"; n % 10 == 2 -> "nd"; n % 10 == 3 -> "rd"; else -> "th" }

@@ -176,7 +176,8 @@ fun CountUp(
         anim.animateTo(target.toFloat(), tween(durationMs, easing = Ease.Power3Out))
     }
     val v = anim.value
-    val text = if (decimals == 0) v.roundToInt().toString() else "%.${decimals}f".format(v)
+    val locale = com.sandhya.app.l10n.currentLocale()
+    val text = if (decimals == 0) com.sandhya.app.l10n.Fmt.num(v.roundToInt(), locale) else String.format(locale, "%.${decimals}f", v)
     Text("$prefix$text$suffix", style = style, modifier = modifier)
 }
 

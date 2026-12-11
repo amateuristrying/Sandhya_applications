@@ -14,7 +14,7 @@ class PanchangTest {
     @Test fun printYear() {
         val f = DateTimeFormatter.ofPattern("EEE dd MMM")
         engine.observancesForYear(2026).filter { it.kind.name != "MONTHLY" }.forEach {
-            println("${it.date.format(f)}  ${it.kind}  ${it.name}")
+            println("${it.date.format(f)}  ${it.kind}  ${it.key}")
         }
         val d = engine.day(LocalDate.of(2026, 6, 10))
         println("Jun 10 2026: ${d.headline} ends ${d.tithiEnds} · ${Names.NAKSHATRA[d.nakshatra]} ends ${d.nakshatraEnds} · ${Names.YOGA[d.yoga]} · ${d.karana} · ${d.month.name} · rise ${d.sunrise.toLocalTime()} set ${d.sunset.toLocalTime()}")

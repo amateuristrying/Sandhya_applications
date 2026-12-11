@@ -1,0 +1,662 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="emblem_cd">সন্ধ্যা প্রতীক</string>
+    <string name="language">ভাষা</string>
+    <string name="language_sub">সন্ধ্যা কোন ভাষায় কথা বলবে, বেছে নিন</string>
+    <string name="language_system">ফোনের ভাষা</string>
+    <string name="language_note">তিথি, নক্ষত্র, উৎসব ও মন্ত্রের সংস্কৃত নাম আপনার ভাষার লিপিতে লেখা হয়।</string>
+    <string name="language_action">ভাষা বদলান</string>
+    <string name="welcome_tagline">শান্তি খুঁজুন। নিজের ভিতরে।</string>
+    <string name="welcome_continue">ইমেল বা ফোন দিয়ে এগিয়ে যান</string>
+    <string name="welcome_privacy">আপনার প্রোফাইল এই ডিভাইসেই থাকে।</string>
+    <string name="help_title">সন্ধ্যা কী?</string>
+    <string name="help_body">সন্ধ্যা মানে সময়ের সন্ধিক্ষণ — ভোর, মধ্যাহ্ন আর সাঁঝ — যখন দিন থমকে দাঁড়ায় আর প্রার্থনা আপনিই আসে। এই অ্যাপ আপনার হিন্দু পঞ্জিকা কাছে রাখে: প্রতিটি তিথি, নক্ষত্র, উৎসব ও ব্রত, আপনার শহরের জন্য আপনার ফোনেই গণনা করা।</string>
+    <string name="help_f1">পঞ্জিকা ও উৎসবের ক্যালেন্ডার</string>
+    <string name="help_f2">ব্রাহ্ম মুহূর্তে ভক্তিসুরে জেগে উঠুন</string>
+    <string name="help_f3">আপনার রাশির জন্য রোজকার রং ও সেবা</string>
+    <string name="help_f4">একাদশী ও প্রতিটি ব্রতের হিসাব</string>
+    <string name="help_f5">পূজা ও মন্ত্র নিয়ে সন্ধ্যাকে জিজ্ঞাসা করুন</string>
+    <string name="signup_title">আপনার সাধনা\nশুরু করুন</string>
+    <string name="signup_sub">সন্ধ্যার শুধু আপনার নাম আর যোগাযোগের একটি উপায় দরকার।</string>
+    <string name="email">ইমেল</string>
+    <string name="phone">ফোন</string>
+    <string name="name">নাম</string>
+    <string name="your_name">আপনার নাম</string>
+    <string name="name_hint">যেমন অনন্যা শর্মা</string>
+    <string name="mobile_number">মোবাইল নম্বর</string>
+    <string name="err_name">অনুগ্রহ করে আপনার নাম বলুন।</string>
+    <string name="err_email">এই ইমেলটি ঠিক মনে হচ্ছে না।</string>
+    <string name="err_phone">10 সংখ্যার মোবাইল নম্বর দিন।</string>
+    <string name="enter_sandhya">সন্ধ্যায় প্রবেশ করুন</string>
+    <string name="signup_privacy">পাসওয়ার্ড নেই, ট্র্যাকিং নেই — আপনার তথ্য শুধু এই ফোনেই থাকে।</string>
+    <string name="namaste">নমস্কার,</string>
+    <string name="friend">বন্ধু</string>
+    <string name="nav_alarms">অ্যালার্ম</string>
+    <string name="nav_alarms_sub">ভক্তিতে জেগে উঠুন</string>
+    <string name="nav_astro">জ্যোতিষ পরিকল্পনা</string>
+    <string name="nav_astro_sub">আজকের রং ও সেবা</string>
+    <string name="nav_fasting">উপবাস ট্র্যাকার</string>
+    <string name="nav_fasting_sub">একাদশী, ব্রত ও পারণ</string>
+    <string name="nav_ai">সন্ধ্যা AI-এর সঙ্গে কথা বলুন</string>
+    <string name="nav_ai_sub">পূজা, মন্ত্র, উৎসব</string>
+    <string name="nav_settings">সেটিংস</string>
+    <string name="nav_settings_sub">প্রোফাইল, থিম, ভাষা, স্থান</string>
+    <string name="sidebar_place">%s-এর পঞ্জিকা</string>
+    <string name="today">আজ</string>
+    <string name="vikram_samvat">বিক্রম সংবৎ %s</string>
+    <string name="cell_shukla">শু%s</string>
+    <string name="cell_krishna">কৃ%s</string>
+    <string name="tithi_at_sunrise">সূর্যোদয়ের তিথি</string>
+    <string name="tithi_until">%1$s পর্যন্ত, তারপর %2$s</string>
+    <string name="tithi_until_next_day">%1$s (পরের দিন) পর্যন্ত, তারপর %2$s</string>
+    <string name="quiet_day">%s মাস · স্থির সাধনার জন্য এক শান্ত দিন।</string>
+    <string name="panchang">পঞ্জিকা</string>
+    <string name="lbl_nakshatra">নক্ষত্র</string>
+    <string name="lbl_yoga">যোগ</string>
+    <string name="lbl_karana">করণ</string>
+    <string name="lbl_paksha">পক্ষ</string>
+    <string name="lbl_lunar_month">চান্দ্র মাস</string>
+    <string name="lbl_samvat">সংবৎ</string>
+    <string name="lbl_moon_in">চন্দ্র রাশি</string>
+    <string name="lbl_sun_in">সূর্য রাশি</string>
+    <string name="until_time">%s পর্যন্ত</string>
+    <string name="paksha_value">%s পক্ষ</string>
+    <string name="month_purnimanta">%s (পূর্ণিমান্ত)</string>
+    <string name="month_amanta">%s (অমান্ত)</string>
+    <string name="samvat_vikram">বিক্রম %s</string>
+    <string name="samvat_shaka">শকাব্দ %s</string>
+    <string name="sun_muhurta">সূর্য ও মুহূর্ত</string>
+    <string name="lbl_sunrise">সূর্যোদয়</string>
+    <string name="lbl_sunset">সূর্যাস্ত</string>
+    <string name="lbl_brahma">ব্রাহ্ম মুহূর্ত</string>
+    <string name="lbl_abhijit">অভিজিৎ</string>
+    <string name="lbl_rahu">রাহুকাল</string>
+    <string name="lbl_yamaganda">যমগণ্ড</string>
+    <string name="lbl_gulika">গুলিক</string>
+    <string name="lbl_day_length">দিনমান</string>
+    <string name="duration_hm">%1$d ঘ %2$d মি</string>
+    <string name="coming_up">আসন্ন</string>
+    <string name="with_vrat">%s · ব্রত</string>
+    <string name="calc_footer">%1$s (%2$s)-এর জন্য আপনার ফোনে গণনা · লাহিড়ী অয়নাংশ · উদয় তিথি</string>
+    <string name="tag_vrat">ব্রত</string>
+    <string name="paksha_tithi">%1$s %2$s</string>
+    <string name="adhika_month">অধিক %s</string>
+    <string name="settings_title">সেটিংস</string>
+    <string name="settings_sub">সন্ধ্যাকে নিজের মতো করুন</string>
+    <string name="appearance">রূপ</string>
+    <string name="theme_light">হালকা</string>
+    <string name="theme_dark">গাঢ়</string>
+    <string name="theme_system">সিস্টেম</string>
+    <string name="location">স্থান</string>
+    <string name="month_system">মাস পদ্ধতি</string>
+    <string name="month_system_desc">পূর্ণিমান্ত (উত্তর ভারত) পদ্ধতিতে মাস পূর্ণিমায় শেষ হয়; অমান্ত (দক্ষিণ ও পশ্চিম) পদ্ধতিতে অমাবস্যায়।</string>
+    <string name="purnimanta">পূর্ণিমান্ত</string>
+    <string name="amanta">অমান্ত</string>
+    <string name="notifications">বিজ্ঞপ্তি</string>
+    <string name="fest_reminders">উৎসব ও ব্রতের স্মরণ</string>
+    <string name="fest_reminders_sub">ব্রত-উৎসবের দিনে %s-এ একটি কোমল বার্তা</string>
+    <string name="connected_accounts">যুক্ত অ্যাকাউন্ট</string>
+    <string name="not_connected">যুক্ত নয়</string>
+    <string name="edit">বদলান</string>
+    <string name="connect">যুক্ত করুন</string>
+    <string name="about">পরিচিতি</string>
+    <string name="about_body">সন্ধ্যা আপনার ফোনেই পঞ্জিকা গণনা করে — মিউসের Astronomical Algorithms অনুযায়ী সূর্য ও চন্দ্রের অবস্থান, লাহিড়ী অয়নাংশ, স্থানীয় সূর্যোদয়ের তিথি, আর উৎসব তাদের শাস্ত্রীয় কাল (সূর্যোদয়, মধ্যাহ্ন, প্রদোষ বা মধ্যরাত্রি) অনুযায়ী। আঞ্চলিক প্রথা ভিন্ন হয়; সন্দেহ হলে পারিবারিক রীতি মানুন।</string>
+    <string name="version">সংস্করণ %s</string>
+    <string name="sign_out">সাইন আউট</string>
+    <string name="your_profile">আপনার প্রোফাইল</string>
+    <string name="save">সংরক্ষণ</string>
+    <string name="panchang_location">পঞ্জিকার স্থান</string>
+    <string name="panchang_location_sub">সূর্যোদয় — আর তাই দিনের তিথি — আপনি কোথায় আছেন তার উপর নির্ভর করে।</string>
+    <string name="connect_title">%s যুক্ত করুন</string>
+    <string name="connect_body">উৎসবের শুভেচ্ছা ও আপনার সাধনার ধারাবাহিকতা শেয়ার করতে আপনার হ্যান্ডেল যোগ করুন। শুধু এই ডিভাইসেই সংরক্ষিত।</string>
+    <string name="disconnect">বিচ্ছিন্ন করুন</string>
+    <string name="sign_out_q">সাইন আউট করবেন?</string>
+    <string name="sign_out_body">আপনার প্রোফাইল এই ফোন থেকে মুছে যাবে। অ্যালার্ম, উপবাসের ইতিহাস ও সেটিংস থেকে যাবে।</string>
+    <string name="alarms_title">অ্যালার্ম</string>
+    <string name="alarms_sub">ভক্তি নিয়ে দিনে জেগে উঠুন</string>
+    <string name="default_alarm_label">প্রভাতী প্রার্থনা</string>
+    <string name="sacred_tomorrow">আগামীকালের পবিত্র সময় · %s</string>
+    <string name="lbl_sandhya_evening">সন্ধ্যা</string>
+    <string name="exact_title">নির্ভুল সময়ের অ্যালার্মের অনুমতি দিন</string>
+    <string name="exact_body">এটি ছাড়া Android কয়েক মিনিট দেরিতে বাজাতে পারে।</string>
+    <string name="open_settings">সেটিংস খুলুন</string>
+    <string name="your_alarms">আপনার অ্যালার্ম</string>
+    <string name="no_alarms">এখনও কোনো অ্যালার্ম নেই</string>
+    <string name="no_alarms_hint">উপরের কোনো পবিত্র সময় বেছে নিন, অথবা নিজের সময় দিতে + চাপুন।</string>
+    <string name="tracks_note">লাইসেন্সপ্রাপ্ত ভক্তিগীতি যোগ না হওয়া পর্যন্ত এগুলি নমুনা ট্র্যাক; এখন অ্যালার্ম আপনার ফোনের অ্যালার্ম-সুরে বাজে।</string>
+    <string name="in_hm">%1$d ঘ %2$d মি পরে</string>
+    <string name="in_m">%d মি পরে</string>
+    <string name="new_alarm">নতুন অ্যালার্ম</string>
+    <string name="edit_alarm">অ্যালার্ম বদলান</string>
+    <string name="repeat">পুনরাবৃত্তি</string>
+    <string name="rings_once">একবার বাজবে</string>
+    <string name="every_day">প্রতিদিন</string>
+    <string name="selected_days">বাছাই করা দিন</string>
+    <string name="label">নাম</string>
+    <string name="wake_to">কোন সুরে জাগবেন</string>
+    <string name="save_alarm">অ্যালার্ম সংরক্ষণ</string>
+    <string name="preview">শুনুন</string>
+    <string name="song_gayatri">গায়ত্রী মন্ত্র</string>
+    <string name="song_gayatri_sub">প্রভাতী রাগ · 108 জপ</string>
+    <string name="song_bells">ভোরের মন্দিরের ঘণ্টা</string>
+    <string name="song_bells_sub">ঘণ্টা ও শঙ্খ, পরিবেশ ধ্বনি</string>
+    <string name="song_suprabhatam">বেঙ্কটেশ সুপ্রভাতম্</string>
+    <string name="song_suprabhatam_sub">জাগরণ স্তোত্র</string>
+    <string name="song_shiva_dhun">ওঁ নমঃ শিবায়</string>
+    <string name="song_shiva_dhun_sub">তানপুরার সঙ্গে ধীর ধুন</string>
+    <string name="song_hanuman">হনুমান চালিসা</string>
+    <string name="song_hanuman_sub">সাহসের 40টি শ্লোক</string>
+    <string name="song_mrityunjaya">মহামৃত্যুঞ্জয় মন্ত্র</string>
+    <string name="song_mrityunjaya_sub">আরোগ্যের জপ</string>
+    <string name="song_flute">কৃষ্ণের বাঁশি — প্রভাতী</string>
+    <string name="song_flute_sub">রাগ ভৈরবে বাঁশি</string>
+    <string name="song_vishnu">বিষ্ণু সহস্রনাম</string>
+    <string name="song_vishnu_sub">সহস্র নাম</string>
+    <string name="ch_alarms">আধ্যাত্মিক অ্যালার্ম</string>
+    <string name="ch_alarms_desc">জাগরণ ও সন্ধ্যার অ্যালার্ম</string>
+    <string name="ch_festivals">উৎসবের স্মরণ</string>
+    <string name="ch_festivals_desc">উৎসব ও ব্রতের জন্য সকালের স্মরণ</string>
+    <string name="notif_rise">ওঠার সময়</string>
+    <string name="notif_alarm_body">%s — সন্ধ্যায় আপনার সকাল শুরু করতে ট্যাপ করুন।</string>
+    <string name="notif_today">আজ সন্ধ্যায়</string>
+    <string name="astro_title">জ্যোতিষ পরিকল্পনা</string>
+    <string name="astro_sub">আজকের জন্য ছোট, স্থির প্রতিকার</string>
+    <string name="change_rashi">রাশি বদলান</string>
+    <string name="forget_rashi">আমার রাশি মুছুন</string>
+    <string name="rashi_intro">আপনার রাশি (চন্দ্র রাশি) দেখে সন্ধ্যা রোজকার রং, সেবা ও সতর্কতা জানায়।</string>
+    <string name="know_rashi">আমি আমার রাশি জানি</string>
+    <string name="from_birth">জন্মের বিবরণ থেকে</string>
+    <string name="time_of_birth">জন্মের সময়</string>
+    <string name="place_of_birth">জন্মস্থান (নিকটতম)</string>
+    <string name="find_rashi">আমার রাশি খুঁজুন</string>
+    <string name="rashi_calc_note">আপনার জন্মের সময় চন্দ্রের নিরয়ণ অবস্থান (লাহিড়ী) থেকে গণনা।</string>
+    <string name="rashi_title">%s রাশি</string>
+    <string name="rashi_ruled">%1$s · অধিপতি %2$s</string>
+    <string name="change">বদলান</string>
+    <string name="wear_today">আজ পরুন · %s</string>
+    <string name="colours_or">%1$s, অথবা %2$s</string>
+    <string name="today_belongs">আজ %1$s-এর দিন। আপনার রাশির অধিপতি %4$s-এর জন্য একটু %3$s রংও যোগ করুন।</string>
+    <string name="chandra_bala">চন্দ্রবল</string>
+    <string name="moon_from_you">চন্দ্র %1$s রাশিতে — আপনার রাশি থেকে %2$s ভাবে</string>
+    <string name="seva_today">আজকের সেবা</string>
+    <string name="moon_house_remedy">চন্দ্র আপনার রাশি থেকে %s ভাবে আছেন, তাই দুপুরের আগে শিবলিঙ্গে জল বা দুধ অর্পণ করুন এবং কোনো পথের প্রাণীকে খাওয়ান।</string>
+    <string name="mantra_108">মন্ত্র · 108×</string>
+    <string name="number">সংখ্যা</string>
+    <string name="week_colours">এই সপ্তাহের রং</string>
+    <string name="astro_disclaimer">বারের অধিপতি ও চন্দ্রবল ভিত্তিক প্রথাগত নির্দেশনা — সাধনা হিসেবে, ভবিষ্যদ্বাণী হিসেবে নয়।</string>
+    <string name="verdict_favourable">অনুকূল</string>
+    <string name="verdict_mixed">মিশ্র</string>
+    <string name="verdict_gentle_caution">একটু সতর্কতা</string>
+    <string name="verdict_caution">সতর্কতা</string>
+    <string name="cb_1">চন্দ্র আপনার নিজের রাশিতে — নতুন শুরু ও ভক্তির জন্য শুভ।</string>
+    <string name="cb_2">কথা ও খরচে সংযম রাখুন; পরিবার ও হিসাবের জন্য শান্ত দিন।</string>
+    <string name="cb_3">সাহস ও উদ্যোগ সহায়তা পায় — পরিশ্রম ও যাত্রার জন্য ভালো দিন।</string>
+    <string name="cb_4">মন অস্থির লাগতে পারে; ঘর, মা ও সহজ রুটিনের কাছে থাকুন।</string>
+    <string name="cb_5">তাড়াহুড়োর সিদ্ধান্ত এড়ান; পড়াশোনা, প্রার্থনা ও সৃজনশীল কাজ ভালো চলে।</string>
+    <string name="cb_6">বাধা সরে যায়; স্বাস্থ্যের রুটিন ও জমে থাকা কাজ সারার জন্য ভালো।</string>
+    <string name="cb_7">অংশীদারি ও সাক্ষাৎ সহায়তা পায়।</string>
+    <string name="cb_8">চন্দ্রাষ্টম — নতুন উদ্যোগ পিছিয়ে দিন, বিবাদ এড়ান ও ভালো করে বিশ্রাম নিন।</string>
+    <string name="cb_9">গুরুজনের আশীর্বাদ নিন; দান বিশেষ পুণ্যদায়ক।</string>
+    <string name="cb_10">কাজ ও দায়িত্ব সহজে চলে; আত্মবিশ্বাসের সঙ্গে করুন।</string>
+    <string name="cb_11">লাভ ও সুখবর; মিষ্টি ও কৃতজ্ঞতা ভাগ করে নিন।</string>
+    <string name="cb_12">খরচ ও ক্লান্তি; ধ্যান করুন, তাড়াতাড়ি ঘুমোন ও দান করুন।</string>
+    <string name="seva_sun">উদীয়মান সূর্যকে তামার পাত্রে জল (অর্ঘ্য) দিন এবং বাবা বা কোনো গুরুজনকে প্রণাম করুন।</string>
+    <string name="seva_mon">শিবলিঙ্গে দুধ বা জল ঢালুন এবং কোনো অভাবীকে সাদা চাল বা দুধ দিন।</string>
+    <string name="seva_tue">হনুমান চালিসা পাঠ করুন এবং লাল মসুর ডাল দান করুন।</string>
+    <string name="seva_wed">গরুকে টাটকা সবুজ ঘাস খাওয়ান এবং গণেশকে দূর্বা অর্পণ করুন।</string>
+    <string name="seva_thu">ছোলার ডাল ও গুড় অর্পণ করুন, কলাগাছে জল দিন এবং কোনো শিক্ষককে ধন্যবাদ জানান।</string>
+    <string name="seva_fri">কুমারী মেয়েদের পায়েস বা সাদা মিষ্টি দিন এবং গরুকে রুটি খাওয়ান।</string>
+    <string name="seva_sat">কোনো পথের কুকুরকে খাওয়ান (প্রথা অনুযায়ী কালো), অশ্বত্থ গাছের নিচে সর্ষের তেলের প্রদীপ জ্বালুন এবং কোনো শ্রমজীবীকে সাহায্য করুন।</string>
+    <string name="colour_saffron">গেরুয়া</string>
+    <string name="colour_ruby_red">চুনি লাল</string>
+    <string name="colour_white">সাদা</string>
+    <string name="colour_silver">রুপোলি</string>
+    <string name="colour_red">লাল</string>
+    <string name="colour_coral">প্রবাল</string>
+    <string name="colour_green">সবুজ</string>
+    <string name="colour_emerald">পান্না সবুজ</string>
+    <string name="colour_yellow">হলুদ</string>
+    <string name="colour_turmeric">হলুদ-সোনালি</string>
+    <string name="colour_pastel_pink">হালকা গোলাপি</string>
+    <string name="colour_ivory">হাতির দাঁত রং</string>
+    <string name="colour_navy_blue">গাঢ় নীল</string>
+    <string name="colour_black">কালো</string>
+    <string name="colour_pink">গোলাপি</string>
+    <string name="colour_maroon">মেরুন</string>
+    <string name="colour_blue">নীল</string>
+    <string name="fasting_title">উপবাস ট্র্যাকার</string>
+    <string name="fasting_sub">উপবাস — ঈশ্বরের কাছে বাস</string>
+    <string name="fast_phalahar">ফলাহার</string>
+    <string name="fast_phalahar_d">ফল, দুধ, বাদাম ও উপবাসের আটা</string>
+    <string name="fast_nirjala">নির্জলা</string>
+    <string name="fast_nirjala_d">অন্ন নয়, জলও নয়</string>
+    <string name="fast_ekabhukta">একভুক্ত</string>
+    <string name="fast_ekabhukta_d">একবার সাত্ত্বিক আহার</string>
+    <string name="fast_jala">জল</string>
+    <string name="fast_jala_d">শুধু জল</string>
+    <string name="fasts_in_year">%s-এ উপবাস</string>
+    <string name="hours_tapas">তপস্যার ঘণ্টা</string>
+    <string name="planned">পরিকল্পিত</string>
+    <string name="hours_suffix">\u0020ঘ</string>
+    <string name="next_ekadashi">পরের একাদশী</string>
+    <string name="day_today">আজ</string>
+    <string name="day_tomorrow">আগামীকাল</string>
+    <string name="parana_line">পারণ (উপবাস ভাঙা): %s</string>
+    <string name="parana_after_sunrise">%s সূর্যোদয়ের পরে</string>
+    <string name="upcoming_vrats">আসন্ন ব্রত · পরিকল্পনার জন্য ট্যাপ করুন</string>
+    <string name="foods_title">ব্রতের খাবার</string>
+    <string name="usually_kept">সাধারণত খাওয়া হয়</string>
+    <string name="kept_list">ফল, দুধ, দই, ছানা, মাখানা, বাদাম, সাবু, আলু ও রাঙা আলু, কুট্টু · সিঙাড়া · রাজগিরা · সামক আটা, সৈন্ধব লবণ, ঘি।</string>
+    <string name="usually_avoided">সাধারণত বর্জিত</string>
+    <string name="avoided_list">চাল, গম ও অন্যান্য শস্য, ডাল, পেঁয়াজ, রসুন, সাধারণ লবণ, মদ ও আমিষ।</string>
+    <string name="fasting_health_note">পরিবার ও অঞ্চলভেদে প্রথা আলাদা। গর্ভাবস্থা, ডায়াবেটিস, ওষুধ চলা বা অসুস্থতায় হালকা উপবাস বেছে নিন এবং ডাক্তারের পরামর্শ নিন।</string>
+    <string name="your_fasts">আপনার উপবাস</string>
+    <string name="today_vrat">আজ · %s</string>
+    <string name="begin_a_fast">উপবাস শুরু করুন</string>
+    <string name="keep_todays_vrat">আজকের ব্রত পালন করুন</string>
+    <string name="set_intention">সংকল্প নিন</string>
+    <string name="begin_fast">উপবাস শুরু</string>
+    <string name="personal_vrat">ব্যক্তিগত ব্রত</string>
+    <string name="of_24h">24 ঘণ্টার দিনের মধ্যে</string>
+    <string name="break_fast">উপবাস ভাঙুন — আমি সম্পূর্ণ করেছি</string>
+    <string name="cancel">বাতিল</string>
+    <string name="ai_title">সন্ধ্যা AI</string>
+    <string name="ai_sub">পূজা ও সাধনার কোমল পথপ্রদর্শক</string>
+    <string name="ai_greeting">হরি ওঁ, %s 🙏\nআমি সন্ধ্যা। কোনো পূজা, মন্ত্র, উৎসবের তারিখ বা আজকের পঞ্জিকা নিয়ে আমাকে জিজ্ঞাসা করুন।</string>
+    <string name="ask_hint">সন্ধ্যাকে জিজ্ঞাসা করুন…</string>
+    <string name="ai_disclaimer">অফলাইন পথপ্রদর্শক · শুধু আধ্যাত্মিক সাধনার জন্য, চিকিৎসা, আইনি বা আর্থিক পরামর্শ নয়।</string>
+    <string name="ai_crisis">আপনি কথা বলেছেন, তাতে আমি সত্যিই খুশি। এই ভার আপনাকে একা বইতে হবে না। ভারতে আপনি টেলি-মানস-এ **14416** (বিনামূল্যে, 24×7) বা কিরণ-এ **1800-599-0019** নম্বরে ফোন করতে পারেন; অন্য দেশে অনুগ্রহ করে আপনার স্থানীয় জরুরি নম্বরে যোগাযোগ করুন। চাইলে আমরা একসঙ্গে একটি ছোট শ্বাস-প্রার্থনা নিয়ে চুপচাপ বসতে পারি।</string>
+    <string name="ai_hateful">সনাতন ধর্ম শেখায় যে প্রতিটি প্রাণীতে একই আত্মা বাস করেন — *বসুধৈব কুটুম্বকম্*, সমগ্র পৃথিবী এক পরিবার। এতে আমি সাহায্য করতে পারব না, তবে গীতার (5.18) সমদর্শিতার শিক্ষা নিয়ে কথা বলতে পারলে খুশি হব।</string>
+    <string name="ai_off_topic">এটি আমার পথনির্দেশের বাইরে — আমি পূজা, মন্ত্র, উৎসব, উপবাস ও হিন্দু পঞ্জিকার মধ্যে থাকি। স্বাস্থ্য, অর্থ বা আইনি বিষয়ে অনুগ্রহ করে যোগ্য বিশেষজ্ঞের পরামর্শ নিন। তার বদলে আজকের পঞ্জিকা বলব?</string>
+    <string name="ai_blank">কোনো পূজা, মন্ত্র, উৎসব বা আজকের তিথি নিয়ে আমাকে জিজ্ঞাসা করুন।</string>
+    <string name="ai_hello">হরি ওঁ 🙏 আমি সন্ধ্যা। আমি আপনাকে পূজার বিধি বোঝাতে পারি, মন্ত্রের অর্থ বলতে পারি, উৎসব কবে জানাতে পারি, বা আজকের পঞ্জিকা পড়ে শোনাতে পারি। আপনার মনে কী আছে?</string>
+    <string name="ai_fallback">এটি আমি এখনও শিখছি। এখন আমি সাহায্য করতে পারি: **পূজা বিধি** (গণেশ, লক্ষ্মী, শিব, সত্যনারায়ণ, নিত্যপূজা), **মন্ত্র** (গায়ত্রী, মহামৃত্যুঞ্জয়, ওঁ নমঃ শিবায়, হরে কৃষ্ণ), **উপবাসের নিয়ম** (একাদশী, নবরাত্রি, করবা চৌথ) ও **উৎসবের তারিখ** — জিজ্ঞাসা করে দেখুন “When is Diwali?”</string>
+    <string name="ai_today_date">**%1$s** · %2$s</string>
+    <string name="ai_today_tithi">তিথি: **%1$s** — %2$s পর্যন্ত</string>
+    <string name="ai_today_nakshatra">নক্ষত্র: **%1$s** — %2$s পর্যন্ত</string>
+    <string name="ai_today_yoga">যোগ: %1$s · করণ: %2$s</string>
+    <string name="ai_today_month">মাস: %1$s (পূর্ণিমান্ত) · বিক্রম সংবৎ %2$s</string>
+    <string name="ai_today_sun">সূর্যোদয় %1$s · সূর্যাস্ত %2$s</string>
+    <string name="ai_today_rahu">রাহুকাল %1$s–%2$s</string>
+    <string name="ai_today_observed">আজকের উৎসব/ব্রত: **%s**</string>
+    <string name="ai_today_place">_%s-এর জন্য।_</string>
+    <string name="ai_festival">**%1$s** পড়েছে **%2$s** (%3$s-এর জন্য)।</string>
+    <string name="ai_english_only">_এই পথপ্রদর্শিকা আপাতত শুধু ইংরেজিতে লেখা।_</string>
+    <string name="ekadashi_named">%s একাদশী</string>
+    <string name="ekadashi_d">ভগবান বিষ্ণুর জন্য উপবাস: শস্য ও ডাল এড়িয়ে চলুন, তাঁর নাম জপ করুন এবং দ্বাদশীতে সূর্যোদয়ের পরে পারণ করুন।</string>
+    <string name="ekadashi_nirjala_d">সবচেয়ে কঠোর একাদশী — এক সূর্যোদয় থেকে পরের সূর্যোদয় পর্যন্ত অন্ন-জল নেই; পুণ্যে সমস্ত 24টি একাদশীর সমান।</string>
+    <string name="ekadashi_devshayani_d">বিষ্ণু যোগনিদ্রায় যান; চাতুর্মাস্য শুরু। আষাঢ়ী একাদশী — আজ পান্ধারপুরের বারী সম্পূর্ণ হয়।</string>
+    <string name="ekadashi_prabodhini_d">বিষ্ণু জাগেন এবং চাতুর্মাস্য শেষ হয়; তুলসী বিবাহ শুরু ও বিয়ের মরসুম খোলে।</string>
+    <string name="ekadashi_mokshada_d">গীতা জয়ন্তীও — যেদিন শ্রীকৃষ্ণ কুরুক্ষেত্রে ভগবদ্গীতা বলেছিলেন।</string>
+    <string name="fest_holi">দোলযাত্রা · হোলি</string>
+    <string name="fest_holi_d">রং, বসন্ত ও ক্ষমার উৎসব। আবির খেলুন, মিষ্টি ভাগ করুন এবং পুরনো বিরোধীদেরও আলিঙ্গন করুন।</string>
+    <string name="fest_navratri_day">নবরাত্রি · দিন %d</string>
+    <string name="fest_navratri_day_d">নবদুর্গার দিন %1$d — %2$s।</string>
+    <string name="fest_pradosh">প্রদোষ ব্রত</string>
+    <string name="fest_pradosh_soma">সোম প্রদোষ ব্রত</string>
+    <string name="fest_pradosh_bhauma">ভৌম প্রদোষ ব্রত</string>
+    <string name="fest_pradosh_shani">শনি প্রদোষ ব্রত</string>
+    <string name="fest_pradosh_d">ত্রয়োদশীর প্রদোষকালে (গোধূলিতে) সারাদিনের উপবাসের সঙ্গে শিবপূজা করুন।</string>
+    <string name="fest_masik_shivaratri">মাসিক শিবরাত্রি</string>
+    <string name="fest_masik_shivaratri_d">কৃষ্ণ চতুর্দশীতে শিবের মাসিক রাত্রি।</string>
+    <string name="fest_sankashti">সংকষ্টী চতুর্থী</string>
+    <string name="fest_sankashti_angaraki">অঙ্গারকী সংকষ্টী চতুর্থী</string>
+    <string name="fest_sankashti_d">গণেশের জন্য উপবাস করুন এবং চন্দ্রোদয়ে অর্ঘ্য দিয়ে তা ভাঙুন।</string>
+    <string name="fest_vinayaka">বিনায়ক চতুর্থী</string>
+    <string name="fest_vinayaka_d">মধ্যাহ্নে গণেশের মাসিক পূজা।</string>
+    <string name="fest_purnima">পূর্ণিমা</string>
+    <string name="fest_purnima_d">পূর্ণচন্দ্র — সত্যনারায়ণের কথা, দান ও পবিত্র স্নানের প্রথা।</string>
+    <string name="fest_amavasya">অমাবস্যা</string>
+    <string name="fest_amavasya_somvati">সোমবতী অমাবস্যা</string>
+    <string name="fest_amavasya_shani">শনি অমাবস্যা</string>
+    <string name="fest_amavasya_d">নবচন্দ্র — পিতৃপুরুষের তর্পণ ও শান্ত আত্মচিন্তার দিন।</string>
+    <string name="fest_sankranti">%s সংক্রান্তি</string>
+    <string name="fest_sankranti_d">সূর্য %1$s রাশিতে প্রবেশ করেন। দান ও পবিত্র স্নানের দিন।</string>
+    <string name="fest_sankranti_mesha">মেষ সংক্রান্তি · পয়লা বৈশাখ</string>
+    <string name="fest_sankranti_mesha_d">সূর্য মেষে প্রবেশ করেন — পাঞ্জাব, বাংলা (পয়লা বৈশাখ), তামিলনাড়ু (পুথান্ডু), কেরালা (বিষু) ও ওড়িশায় সৌর নববর্ষ।</string>
+    <string name="fest_sankranti_karka">কর্কট সংক্রান্তি</string>
+    <string name="fest_sankranti_karka_d">সূর্য দক্ষিণমুখী হন (দক্ষিণায়ন শুরু)।</string>
+    <string name="fest_sankranti_makar">মকর সংক্রান্তি · পৌষ পার্বণ</string>
+    <string name="fest_sankranti_makar_d">সূর্য মকরে প্রবেশ করে উত্তরমুখী যাত্রা শুরু করেন (উত্তরায়ণ)। তিল-গুড়, ঘুড়ি, পবিত্র স্নান ও পিঠেপুলি।</string>
+    <string name="fest_lohri">লোহরি</string>
+    <string name="fest_lohri_d">মকর সংক্রান্তির আগের রাতে পাঞ্জাবের শীতকালীন আগুন জ্বালানোর উৎসব; তিল, রেউড়ি ও খই নিবেদন করা হয়।</string>
+    <string name="fest_nava_varsha">গুড়ি পাড়ওয়া · উগাদি · চৈত্র নবরাত্রি শুরু</string>
+    <string name="fest_nava_varsha_d">ভারতের বড় অংশে হিন্দু নববর্ষ (বিক্রম সংবৎ)। ঘরে ঘরে গুড়ি তোলা হয় বা উগাদি পচ্চড়ি তৈরি হয় — জীবনের ছয় স্বাদের জন্য ছয় রস — এবং চৈত্র নবরাত্রির ঘটস্থাপনা হয়।</string>
+    <string name="fest_ram_navami">রাম নবমী</string>
+    <string name="fest_ram_navami_d">চৈত্র শুক্ল নবমীর মধ্যাহ্নে শ্রীরামের জন্ম। ভক্তরা উপবাস করেন, রামচরিতমানস পড়েন এবং জন্মক্ষণে, দুপুরে উৎসব করেন।</string>
+    <string name="fest_hanuman_jayanti">হনুমান জয়ন্তী</string>
+    <string name="fest_hanuman_jayanti_d">চৈত্র পূর্ণিমায় হনুমানের জন্ম। হনুমান চালিসা পাঠ করুন, সিঁদুর ও চামেলি তেল অর্পণ করুন এবং ভোরে হনুমান মন্দিরে যান।</string>
+    <string name="fest_akshaya_tritiya">অক্ষয় তৃতীয়া</string>
+    <string name="fest_akshaya_tritiya_d">‘যার ক্ষয় নেই এমন তৃতীয়া।’ নতুন শুরু, দান ও সোনা কেনার শুভ দিন; পরশুরাম জয়ন্তীও পালিত হয়।</string>
+    <string name="fest_narasimha_jayanti">নৃসিংহ জয়ন্তী</string>
+    <string name="fest_narasimha_jayanti_d">প্রহ্লাদকে রক্ষা করতে ভগবান বিষ্ণু গোধূলিতে নৃসিংহ রূপে আবির্ভূত হন। সারাদিন উপবাস করুন ও সন্ধ্যায় পূজা করুন।</string>
+    <string name="fest_buddha_purnima">বুদ্ধ পূর্ণিমা</string>
+    <string name="fest_buddha_purnima_d">বৈশাখী পূর্ণিমা বুদ্ধের জন্ম, বোধিলাভ ও মহাপরিনির্বাণের দিন; বহু হিন্দু ঐতিহ্যে তিনি বিষ্ণুর অবতার রূপে পূজিত।</string>
+    <string name="fest_vat_savitri">বট সাবিত্রী ব্রত · শনি জয়ন্তী</string>
+    <string name="fest_vat_savitri_d">বিবাহিত মহিলারা উপবাস করে বটগাছে সুতো বাঁধেন এবং সত্যবানের প্রাণ ফিরিয়ে আনা সাবিত্রীকে স্মরণ করেন। শনিদেবের জন্মদিনও।</string>
+    <string name="fest_ganga_dussehra">গঙ্গা দশহরা</string>
+    <string name="fest_ganga_dussehra_d">গঙ্গার মর্ত্যে অবতরণ। পবিত্র স্নান, দশটি দ্রব্য দান ও গঙ্গা আরতি দশ প্রকার পাপ ধুয়ে দেয়।</string>
+    <string name="fest_vat_purnima">বট পূর্ণিমা</string>
+    <string name="fest_vat_purnima_d">বট সাবিত্রীর পূর্ণিমা রূপ, মহারাষ্ট্র, গুজরাট ও দক্ষিণে পালিত।</string>
+    <string name="fest_rath_yatra">জগন্নাথ রথযাত্রা</string>
+    <string name="fest_rath_yatra_d">প্রভু জগন্নাথ, বলভদ্র ও সুভদ্রা রথে চড়ে পুরী থেকে গুণ্ডিচা মন্দিরে যান।</string>
+    <string name="fest_guru_purnima">গুরু পূর্ণিমা</string>
+    <string name="fest_guru_purnima_d">ব্যাস পূর্ণিমা — গুরু ও ঐতিহ্য বহনকারী শিক্ষকদের সম্মান জানান। চাতুর্মাস্যের নিয়ম শুরু করুন।</string>
+    <string name="fest_hariyali_teej">হরিয়ালি তীজ</string>
+    <string name="fest_hariyali_teej_d">শিবের সঙ্গে পার্বতীর মিলনের বর্ষার উৎসব। মহিলারা সবুজ পোশাক পরেন, মেহেন্দি লাগান, দোলনায় দোলেন ও উপবাস করেন।</string>
+    <string name="fest_nag_panchami">নাগ পঞ্চমী</string>
+    <string name="fest_nag_panchami_d">দুধ ও ফুলে নাগদেবতার পূজা হয়; মাটি খোঁড়া এড়ানো হয়।</string>
+    <string name="fest_raksha_bandhan">রাখী বন্ধন</string>
+    <string name="fest_raksha_bandhan_d">বোনেরা রাখী বেঁধে ভাইদের মঙ্গল কামনা করেন। ভদ্রা (বিষ্টি করণ) কালে রাখী বাঁধবেন না।</string>
+    <string name="fest_janmashtami">জন্মাষ্টমী</string>
+    <string name="fest_janmashtami_d">অষ্টমীর মধ্যরাতে শ্রীকৃষ্ণের জন্ম। সারাদিন উপবাস করুন, ভজন গান এবং মধ্যরাতের পূজার পরে উপবাস ভাঙুন।</string>
+    <string name="fest_hartalika_teej">হরতালিকা তীজ</string>
+    <string name="fest_hartalika_teej_d">পার্বতীর শিবভক্তির স্মরণে মহিলাদের নির্জলা উপবাস, শিব-পার্বতীর মাটির মূর্তির সারারাত পূজাসহ।</string>
+    <string name="fest_ganesh_chaturthi">গণেশ চতুর্থী</string>
+    <string name="fest_ganesh_chaturthi_d">মধ্যাহ্নে গণপতির প্রতিষ্ঠা হয় এবং দেড় থেকে দশ দিন পূজা চলে। আজ রাতে চাঁদ দেখবেন না (মিথ্যা দোষ)।</string>
+    <string name="fest_rishi_panchami">ঋষি পঞ্চমী</string>
+    <string name="fest_rishi_panchami_d">সপ্তর্ষির প্রতি শ্রদ্ধা; প্রথাগতভাবে মহিলাদের শুদ্ধির উপবাস।</string>
+    <string name="fest_anant_chaturdashi">অনন্ত চতুর্দশী · গণেশ বিসর্জন</string>
+    <string name="fest_anant_chaturdashi_d">চোদ্দ গিঁটের সুতো দিয়ে অনন্ত (বিষ্ণু) পূজা এবং গণেশ মূর্তি বিসর্জন।</string>
+    <string name="fest_pitru_paksha">পিতৃপক্ষ শুরু</string>
+    <string name="fest_pitru_paksha_d">পিতৃপুরুষকে তর্পণ ও শ্রাদ্ধ নিবেদনের ষোলো চান্দ্র দিন। নতুন কেনাকাটা ও উৎসব সাধারণত স্থগিত থাকে।</string>
+    <string name="fest_mahalaya">মহালয়া · সর্বপিতৃ অমাবস্যা</string>
+    <string name="fest_mahalaya_d">সমস্ত পিতৃপুরুষের শ্রাদ্ধ, বিশেষত যাঁদের তিথি অজানা। বাংলায় মহালয়ায় দেবী দুর্গার আবাহন হয়।</string>
+    <string name="fest_navratri">শারদীয় নবরাত্রি · ঘটস্থাপনা</string>
+    <string name="fest_navratri_d">জগন্মাতার নয় রাত্রি ঘটস্থাপনা ও যব বোনার মধ্য দিয়ে শুরু হয়। প্রতিদিন নবদুর্গার এক রূপের উদ্দেশে।</string>
+    <string name="fest_durga_ashtami">মহাষ্টমী · দুর্গাষ্টমী</string>
+    <string name="fest_durga_ashtami_d">মহাষ্টমী — কুমারী পূজা, এবং অষ্টমী-নবমীর সন্ধিক্ষণে সন্ধিপূজা।</string>
+    <string name="fest_maha_navami">মহানবমী</string>
+    <string name="fest_maha_navami_d">নবরাত্রির শেষ দিন; দক্ষিণে আয়ুধ পূজা ও নয় রাত্রির সমাপ্তিতে হোম।</string>
+    <string name="fest_dussehra">বিজয়া দশমী · দশেরা</string>
+    <string name="fest_dussehra_d">রাবণের উপর শ্রীরামের ও মহিষাসুরের উপর দুর্গার বিজয়। শমী পূজা, রাবণ দহন ও বিদ্যারম্ভ।</string>
+    <string name="fest_sharad_purnima">কোজাগরী লক্ষ্মী পূজা · শরৎ পূর্ণিমা</string>
+    <string name="fest_sharad_purnima_d">বছরের উজ্জ্বলতম পূর্ণিমা। পায়েস চাঁদের আলোয় রাখা হয় এবং সারারাত লক্ষ্মীর পূজা হয় (কোজাগরী)।</string>
+    <string name="fest_karva_chauth">করবা চৌথ</string>
+    <string name="fest_karva_chauth_d">বিবাহিত মহিলারা সূর্যোদয় থেকে নির্জলা উপবাস করেন এবং চাঁদ দেখে অর্ঘ্য দিয়ে তা ভাঙেন।</string>
+    <string name="fest_ahoi_ashtami">অহোই অষ্টমী</string>
+    <string name="fest_ahoi_ashtami_d">মায়েরা সন্তানের মঙ্গলে উপবাস করেন এবং তারা দেখে উপবাস ভাঙেন।</string>
+    <string name="fest_dhanteras">ধনতেরাস</string>
+    <string name="fest_dhanteras_d">ধন্বন্তরি জয়ন্তী ও দীপাবলির প্রথম দিন। যমদীপ জ্বালান এবং নতুন ধাতু বা বাসন ঘরে আনুন।</string>
+    <string name="fest_narak_chaturdashi">ভূত চতুর্দশী · নরক চতুর্দশী</string>
+    <string name="fest_narak_chaturdashi_d">সূর্যোদয়ের আগে অভ্যঙ্গ স্নান নরকাসুরের উপর শ্রীকৃষ্ণের বিজয় স্মরণ করায়।</string>
+    <string name="fest_diwali">দীপাবলি · কালীপূজা · লক্ষ্মীপূজা</string>
+    <string name="fest_diwali_d">আলোর উৎসব। প্রদোষকালে লক্ষ্মী ও গণেশের পূজা হয়; প্রদীপ সমৃদ্ধিকে স্বাগত জানায় ও অন্ধকার দূর করে। বাংলায় কালীপূজা।</string>
+    <string name="fest_govardhan">গোবর্ধন পূজা · অন্নকূট</string>
+    <string name="fest_govardhan_d">শ্রীকৃষ্ণ ব্রজকে রক্ষা করতে গোবর্ধন পর্বত তুলেছিলেন। অন্নের পাহাড় (অন্নকূট) নিবেদিত হয়; গুজরাটি নববর্ষ।</string>
+    <string name="fest_bhai_dooj">ভাইফোঁটা</string>
+    <string name="fest_bhai_dooj_d">যম দ্বিতীয়া — বোনেরা ফোঁটা দিয়ে ভাইদের দীর্ঘায়ু কামনা করেন।</string>
+    <string name="fest_chhath">ছট পূজা</string>
+    <string name="fest_chhath_d">সূর্য ও ছঠী মাইয়ার উপাসনা, অস্তগামী ও উদীয়মান সূর্যকে অর্ঘ্যসহ, 36 ঘণ্টার কঠোর উপবাসে।</string>
+    <string name="fest_kartik_purnima">কার্তিক পূর্ণিমা · রাস পূর্ণিমা</string>
+    <string name="fest_kartik_purnima_d">বলা হয় দেবতারা কাশীর ঘাটে দীপাবলি পালন করেন; পবিত্র স্নান ও প্রদীপ দান। গুরু নানক জয়ন্তীও।</string>
+    <string name="fest_vivah_panchami">বিবাহ পঞ্চমী</string>
+    <string name="fest_vivah_panchami_d">শ্রীরাম ও সীতার বিবাহ উৎসব।</string>
+    <string name="fest_dattatreya_jayanti">দত্তাত্রেয় জয়ন্তী</string>
+    <string name="fest_dattatreya_jayanti_d">ভগবান দত্তাত্রেয়র জন্ম — ব্রহ্মা, বিষ্ণু ও শিবের মিলিত রূপ।</string>
+    <string name="fest_mauni_amavasya">মৌনী অমাবস্যা</string>
+    <string name="fest_mauni_amavasya_d">মৌন ও পবিত্র স্নানের দিন, বিশেষত ত্রিবেণী সঙ্গমে।</string>
+    <string name="fest_vasant_panchami">বসন্ত পঞ্চমী · সরস্বতী পূজা</string>
+    <string name="fest_vasant_panchami_d">বসন্তের আগমন। হলুদ বসনে সরস্বতীর পূজা হয়; শিশুদের হাতেখড়ি হয়।</string>
+    <string name="fest_ratha_saptami">রথ সপ্তমী</string>
+    <string name="fest_ratha_saptami_d">সূর্য জয়ন্তী — সূর্য তাঁর রথ উত্তরমুখী করেন। সূর্যোদয়ে স্নান করে অর্ঘ্য দিন।</string>
+    <string name="fest_maha_shivaratri">মহাশিবরাত্রি</string>
+    <string name="fest_maha_shivaratri_d">শিবের মহারাত্রি। উপবাস করুন, রাত জাগুন, ওঁ নমঃ শিবায় জপ করুন এবং চার প্রহরে লিঙ্গে বেলপাতা, দুধ ও জল অর্পণ করুন।</string>
+    <string name="fest_holika_dahan">হোলিকা দহন · ন্যাড়া পোড়া</string>
+    <string name="fest_holika_dahan_d">আগুন প্রহ্লাদের রক্ষা ও হোলিকার দহনের স্মৃতি — অহংকারের উপর ভক্তির জয়।</string>
+    <string-array name="tithi">
+        <item>প্রতিপদ</item>
+        <item>দ্বিতীয়া</item>
+        <item>তৃতীয়া</item>
+        <item>চতুর্থী</item>
+        <item>পঞ্চমী</item>
+        <item>ষষ্ঠী</item>
+        <item>সপ্তমী</item>
+        <item>অষ্টমী</item>
+        <item>নবমী</item>
+        <item>দশমী</item>
+        <item>একাদশী</item>
+        <item>দ্বাদশী</item>
+        <item>ত্রয়োদশী</item>
+        <item>চতুর্দশী</item>
+        <item>পূর্ণিমা</item>
+        <item>অমাবস্যা</item>
+    </string-array>
+    <string-array name="paksha">
+        <item>শুক্ল</item>
+        <item>কৃষ্ণ</item>
+    </string-array>
+    <string-array name="nakshatra">
+        <item>অশ্বিনী</item>
+        <item>ভরণী</item>
+        <item>কৃত্তিকা</item>
+        <item>রোহিণী</item>
+        <item>মৃগশিরা</item>
+        <item>আর্দ্রা</item>
+        <item>পুনর্বসু</item>
+        <item>পুষ্যা</item>
+        <item>অশ্লেষা</item>
+        <item>মঘা</item>
+        <item>পূর্বফাল্গুনী</item>
+        <item>উত্তরফাল্গুনী</item>
+        <item>হস্তা</item>
+        <item>চিত্রা</item>
+        <item>স্বাতী</item>
+        <item>বিশাখা</item>
+        <item>অনুরাধা</item>
+        <item>জ্যেষ্ঠা</item>
+        <item>মূলা</item>
+        <item>পূর্বাষাঢ়া</item>
+        <item>উত্তরাষাঢ়া</item>
+        <item>শ্রবণা</item>
+        <item>ধনিষ্ঠা</item>
+        <item>শতভিষা</item>
+        <item>পূর্বভাদ্রপদ</item>
+        <item>উত্তরভাদ্রপদ</item>
+        <item>রেবতী</item>
+    </string-array>
+    <string-array name="yoga">
+        <item>বিষ্কম্ভ</item>
+        <item>প্রীতি</item>
+        <item>আয়ুষ্মান</item>
+        <item>সৌভাগ্য</item>
+        <item>শোভন</item>
+        <item>অতিগণ্ড</item>
+        <item>সুকর্মা</item>
+        <item>ধৃতি</item>
+        <item>শূল</item>
+        <item>গণ্ড</item>
+        <item>বৃদ্ধি</item>
+        <item>ধ্রুব</item>
+        <item>ব্যাঘাত</item>
+        <item>হর্ষণ</item>
+        <item>বজ্র</item>
+        <item>সিদ্ধি</item>
+        <item>ব্যতীপাত</item>
+        <item>বরীয়ান</item>
+        <item>পরিঘ</item>
+        <item>শিব</item>
+        <item>সিদ্ধ</item>
+        <item>সাধ্য</item>
+        <item>শুভ</item>
+        <item>শুক্ল</item>
+        <item>ব্রহ্ম</item>
+        <item>ইন্দ্র</item>
+        <item>বৈধৃতি</item>
+    </string-array>
+    <string-array name="karana">
+        <item>বব</item>
+        <item>বালব</item>
+        <item>কৌলব</item>
+        <item>তৈতিল</item>
+        <item>গর</item>
+        <item>বণিজ</item>
+        <item>বিষ্টি (ভদ্রা)</item>
+        <item>কিংস্তুঘ্ন</item>
+        <item>শকুনি</item>
+        <item>চতুষ্পদ</item>
+        <item>নাগ</item>
+    </string-array>
+    <string-array name="rashi">
+        <item>মেষ</item>
+        <item>বৃষ</item>
+        <item>মিথুন</item>
+        <item>কর্কট</item>
+        <item>সিংহ</item>
+        <item>কন্যা</item>
+        <item>তুলা</item>
+        <item>বৃশ্চিক</item>
+        <item>ধনু</item>
+        <item>মকর</item>
+        <item>কুম্ভ</item>
+        <item>মীন</item>
+    </string-array>
+    <string-array name="lunar_month">
+        <item>চৈত্র</item>
+        <item>বৈশাখ</item>
+        <item>জ্যৈষ্ঠ</item>
+        <item>আষাঢ়</item>
+        <item>শ্রাবণ</item>
+        <item>ভাদ্র</item>
+        <item>আশ্বিন</item>
+        <item>কার্তিক</item>
+        <item>অগ্রহায়ণ</item>
+        <item>পৌষ</item>
+        <item>মাঘ</item>
+        <item>ফাল্গুন</item>
+    </string-array>
+    <string-array name="vara">
+        <item>রবিবার</item>
+        <item>সোমবার</item>
+        <item>মঙ্গলবার</item>
+        <item>বুধবার</item>
+        <item>বৃহস্পতিবার</item>
+        <item>শুক্রবার</item>
+        <item>শনিবার</item>
+    </string-array>
+    <string-array name="graha">
+        <item>সূর্য</item>
+        <item>চন্দ্র</item>
+        <item>মঙ্গল</item>
+        <item>বুধ</item>
+        <item>বৃহস্পতি</item>
+        <item>শুক্র</item>
+        <item>শনি</item>
+    </string-array>
+    <string-array name="graha_mantra">
+        <item>ওঁ সূর্যায় নমঃ</item>
+        <item>ওঁ সোমায় নমঃ</item>
+        <item>ওঁ অঙ্গারকায় নমঃ</item>
+        <item>ওঁ বুধায় নমঃ</item>
+        <item>ওঁ বৃহস্পতয়ে নমঃ</item>
+        <item>ওঁ শুক্রায় নমঃ</item>
+        <item>ওঁ শনৈশ্চরায় নমঃ</item>
+    </string-array>
+    <string-array name="ekadashi">
+        <item>কামদা</item>
+        <item>বরূথিনী</item>
+        <item>মোহিনী</item>
+        <item>অপরা</item>
+        <item>নির্জলা</item>
+        <item>যোগিনী</item>
+        <item>শয়নী</item>
+        <item>কামিকা</item>
+        <item>শ্রাবণ পুত্রদা</item>
+        <item>অজা</item>
+        <item>পার্শ্ব পরিবর্তিনী</item>
+        <item>ইন্দিরা</item>
+        <item>পাপাঙ্কুশা</item>
+        <item>রমা</item>
+        <item>উত্থান (প্রবোধিনী)</item>
+        <item>উৎপন্না</item>
+        <item>মোক্ষদা</item>
+        <item>সফলা</item>
+        <item>পৌষ পুত্রদা</item>
+        <item>ষটতিলা</item>
+        <item>জয়া</item>
+        <item>বিজয়া</item>
+        <item>আমলকী</item>
+        <item>পাপমোচনী</item>
+        <item>পদ্মিনী</item>
+        <item>পরমা</item>
+    </string-array>
+    <string-array name="navadurga">
+        <item>শৈলপুত্রী</item>
+        <item>ব্রহ্মচারিণী</item>
+        <item>চন্দ্রঘণ্টা</item>
+        <item>কুষ্মাণ্ডা</item>
+        <item>স্কন্দমাতা</item>
+        <item>কাত্যায়নী</item>
+        <item>কালরাত্রি</item>
+        <item>মহাগৌরী</item>
+        <item>সিদ্ধিদাত্রী</item>
+    </string-array>
+    <string-array name="house_ordinal">
+        <item>প্রথম</item>
+        <item>দ্বিতীয়</item>
+        <item>তৃতীয়</item>
+        <item>চতুর্থ</item>
+        <item>পঞ্চম</item>
+        <item>ষষ্ঠ</item>
+        <item>সপ্তম</item>
+        <item>অষ্টম</item>
+        <item>নবম</item>
+        <item>দশম</item>
+        <item>একাদশ</item>
+        <item>দ্বাদশ</item>
+    </string-array>
+    <string-array name="place_name">
+        <item>উজ্জয়িনী</item>
+        <item>নতুন দিল্লি</item>
+        <item>মুম্বই</item>
+        <item>বারাণসী</item>
+        <item>কলকাতা</item>
+        <item>চেন্নাই</item>
+        <item>বেঙ্গালুরু</item>
+        <item>হায়দরাবাদ</item>
+        <item>আহমেদাবাদ</item>
+        <item>পুনে</item>
+        <item>জয়পুর</item>
+        <item>হরিদ্বার</item>
+        <item>কাঠমান্ডু</item>
+        <item>লন্ডন</item>
+        <item>নিউ ইয়র্ক</item>
+        <item>টরন্টো</item>
+        <item>দুবাই</item>
+        <item>সিঙ্গাপুর</item>
+        <item>সিডনি</item>
+    </string-array>
+    <string-array name="place_region">
+        <item>মধ্যপ্রদেশ</item>
+        <item>দিল্লি</item>
+        <item>মহারাষ্ট্র</item>
+        <item>উত্তরপ্রদেশ</item>
+        <item>পশ্চিমবঙ্গ</item>
+        <item>তামিলনাড়ু</item>
+        <item>কর্ণাটক</item>
+        <item>তেলেঙ্গানা</item>
+        <item>গুজরাট</item>
+        <item>মহারাষ্ট্র</item>
+        <item>রাজস্থান</item>
+        <item>উত্তরাখণ্ড</item>
+        <item>নেপাল</item>
+        <item>যুক্তরাজ্য</item>
+        <item>মার্কিন যুক্তরাষ্ট্র</item>
+        <item>কানাডা</item>
+        <item>সংযুক্ত আরব আমিরাত</item>
+        <item>সিঙ্গাপুর</item>
+        <item>অস্ট্রেলিয়া</item>
+    </string-array>
+    <string-array name="ai_suggestions">
+        <item>আজকের তিথি কী?</item>
+        <item>গণেশ পূজা কীভাবে করব?</item>
+        <item>দীপাবলি কবে?</item>
+        <item>গায়ত্রী মন্ত্রের অর্থ</item>
+        <item>একাদশী উপবাসের নিয়ম</item>
+        <item>ব্রাহ্ম মুহূর্ত কী?</item>
+    </string-array>
+    <plurals name="in_days">
+        <item quantity="one">%d দিন পরে</item>
+        <item quantity="other">%d দিন পরে</item>
+    </plurals>
+</resources>

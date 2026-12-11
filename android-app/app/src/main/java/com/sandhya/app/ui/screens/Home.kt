@@ -66,7 +66,17 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.annotation.StringRes
+import androidx.compose.ui.res.stringResource
+import com.sandhya.app.R
 import com.sandhya.app.astro.DayPanchang
+import com.sandhya.app.l10n.Fmt
+import com.sandhya.app.l10n.Loc
+import com.sandhya.app.l10n.currentLocale
+import com.sandhya.app.l10n.isEnglishUi
+import com.sandhya.app.l10n.placeName
+import com.sandhya.app.l10n.str
+import kotlin.math.floor
 import com.sandhya.app.astro.Names
 import com.sandhya.app.astro.ObsKind
 import com.sandhya.app.astro.Observance
@@ -98,7 +108,6 @@ import java.time.YearMonth
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 
-private val timeFmt = DateTimeFormatter.ofPattern("h:mm a")
 private const val PAGES = 2400
 private const val MID = 1200
 
@@ -157,14 +166,14 @@ fun HomeScreen(state: AppState, onNavigate: (Route) -> Unit) {
 
 // ─── Sidebar ─────────────────────────────────────────────────────────────────
 
-private data class NavItem(val g: G, val title: String, val sub: String, val route: Route)
+private data class NavItem(val g: G, @StringRes val title: Int, @StringRes val sub: Int, val route: Route)
 
 private val NAV_ITEMS = listOf(
-    NavItem(G.ALARM, "Alarms", "Wake to devotion", Route.ALARMS),
-    NavItem(G.ASTRO, "Astro planning", "Colour & seva for today", Route.ASTRO),
-    NavItem(G.FAST, "Fasting tracker", "Ekadashi, vrats & parana", Route.FASTING),
-    NavItem(G.CHAT, "Talk with Sandhya AI", "Puja, mantras, festivals", Route.AI),
-    NavItem(G.SETTINGS, "Settings", "Profile, theme, location", Route.SETTINGS),
+    NavItem(G.ALARM, R.string.nav_alarms, R.string.nav_alarms_sub, Route.ALARMS),
+    NavItem(G.ASTRO, R.string.nav_astro, R.string.nav_astro_sub, Route.ASTRO),
+    NavItem(G.FAST, R.string.nav_fasting, R.string.nav_fasting_sub, Route.FASTING),
+    NavItem(G.CHAT, R.string.nav_ai, R.string.nav_ai_sub, Route.AI),
+    NavItem(G.SETTINGS, R.string.nav_settings, R.string.nav_settings_sub, Route.SETTINGS),
 )
 
 @Composable
@@ -178,11 +187,11 @@ private fun Sidebar(state: AppState, progress: Float, onSelect: (Route?) -> Unit
     ) {
         Emblem(56.dp)
         Gap(16.dp)
-        Text("Namaste,", style = serif(22.sp, p.inkSoft, italic = true))
-        Text(state.profile?.name?.split(" ")?.first() ?: "friend", style = serif(36.sp, p.ink, FontWeight.Medium))
+        Text(stringResource(R.string.namaste), style = serif(22.sp, p.inkSoft, italic = true))
+        Text(state.profile?.name?.split(" ")?.first() ?: stringResource(R.string.friend), style = serif(36.sp, p.ink, FontWeight.Medium))
         today.value?.let { d ->
             Gap(6.dp)
-            Text("${d.headline} · ${if (state.settings.purnimanta) d.purnimantaMonthName else d.month.name}", style = sans(13.sp, p.muted))
+            Text("${d.headlineLoc.str()} · ${d.monthLoc(state.settings.purnimanta).str()}", style = sans(13.sp, p.muted))
         }
         Gap(36.dp)
         NAV_ITEMS.forEachIndexed { i, item ->
@@ -195,13 +204,13 @@ private fun Sidebar(state: AppState, progress: Float, onSelect: (Route?) -> Unit
                 Box(Modifier.size(42.dp).clip(CircleShape).background(p.surface2), contentAlignment = Alignment.Center) { Glyph(item.g, 22.dp, p.ink) }
                 HGap(14.dp)
                 Column {
-                    Text(item.title, style = serif(21.sp, p.ink, FontWeight.Medium))
-                    Text(item.sub, style = sans(12.sp, p.muted))
+                    Text(stringResource(item.title), style = serif(21.sp, p.ink, FontWeight.Medium))
+                    Text(stringResource(item.sub), style = sans(12.sp, p.muted))
                 }
             }
         }
         Box(Modifier.weight(1f))
-        Text("Panchang for ${state.place.name}", style = sans(12.sp, p.muted))
+        Text(stringResource(R.string.sidebar_place, placeName(state.place)), style = sans(12.sp, p.muted))
         Text("Sandhya 1.0", style = sans(11.sp, p.muted.copy(alpha = 0.7f)))
     }
 }
@@ -260,7 +269,7 @@ private fun CalendarHome(state: AppState, onMenu: () -> Unit) {
                     Box(
                         Modifier.clip(RoundedCornerShape(50)).background(bg).border(1.dp, p.ink, RoundedCornerShape(50))
                             .pressable(pressedScale = 0.92f) { goTo(LocalDate.now()) }.padding(horizontal = 14.dp, vertical = 7.dp)
-                    ) { Text("Today", style = sans(13.sp, if (isToday) p.ink else p.onInk, FontWeight.Medium)) }
+                    ) { Text(stringResource(R.string.today), style = sans(13.sp, if (isToday) p.ink else p.onInk, FontWeight.Medium)) }
                 }
                 // Month header
                 MonthHeader(engine, visible, state.settings.purnimanta,
@@ -282,14 +291,17 @@ private fun CalendarHome(state: AppState, onMenu: () -> Unit) {
 @Composable
 private fun MonthHeader(engine: PanchangEngine, ym: YearMonth, purnimanta: Boolean, onPrev: () -> Unit, onNext: () -> Unit) {
     val p = pal
-    val lunar by produceState("", engine, ym, purnimanta) {
+    val locale = currentLocale()
+    val months by produceState<Triple<Loc, Loc, Int>?>(null, engine, ym, purnimanta) {
         value = withContext(Dispatchers.Default) {
             val first = engine.day(ym.atDay(1)); val last = engine.day(ym.atEndOfMonth())
-            val a = if (purnimanta) first.purnimantaMonthName else first.month.name
-            val b = if (purnimanta) last.purnimantaMonthName else last.month.name
-            (if (a == b) a else "$a – $b") + " · Vikram Samvat ${last.vikramSamvat}"
+            Triple(first.monthLoc(purnimanta), last.monthLoc(purnimanta), last.vikramSamvat)
         }
     }
+    val lunar = months?.let { (first, last, vs) ->
+        val a = first.str(); val b = last.str()
+        (if (a == b) a else "$a – $b") + " · " + stringResource(R.string.vikram_samvat, Fmt.num(vs, locale))
+    } ?: ""
     Row(Modifier.fillMaxWidth().padding(horizontal = 22.dp).padding(top = 6.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
         AnimatedContent(ym, transitionSpec = {
             val d = if (targetState > initialState) 1 else -1
@@ -297,9 +309,9 @@ private fun MonthHeader(engine: PanchangEngine, ym: YearMonth, purnimanta: Boole
         }, modifier = Modifier.weight(1f), label = "month") { m ->
             Column {
                 Row(verticalAlignment = Alignment.Bottom) {
-                    Text(m.month.getDisplayName(java.time.format.TextStyle.FULL, java.util.Locale.ENGLISH), style = serif(40.sp, p.ink, FontWeight.Medium))
+                    Text(Fmt.date(m, "LLLL", locale), style = serif(40.sp, p.ink, FontWeight.Medium))
                     HGap(8.dp)
-                    Text("${m.year}", style = serif(24.sp, p.muted, FontWeight.Normal), modifier = Modifier.padding(bottom = 5.dp))
+                    Text(Fmt.num(m.year, locale), style = serif(24.sp, p.muted, FontWeight.Normal), modifier = Modifier.padding(bottom = 5.dp))
                 }
                 Text(lunar, style = sans(12.sp, p.inkSoft), maxLines = 1)
             }
@@ -312,11 +324,16 @@ private fun MonthHeader(engine: PanchangEngine, ym: YearMonth, purnimanta: Boole
 @Composable
 private fun WeekdayRow() {
     val p = pal
+    val locale = currentLocale()
+    val english = isEnglishUi()
     Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp).padding(bottom = 4.dp)) {
-        listOf("S" to "र", "M" to "सो", "T" to "मं", "W" to "बु", "T" to "गु", "F" to "शु", "S" to "श").forEachIndexed { i, (en, dev) ->
+        // Sunday first. English shows the Devanagari vara above the letter; other languages show their own short name.
+        listOf("र", "सो", "मं", "बु", "गु", "शु", "श").forEachIndexed { i, dev ->
+            val day = java.time.DayOfWeek.of(if (i == 0) 7 else i)
             Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(dev, style = sans(10.sp, if (i == 0) p.accent else p.muted))
-                Text(en, style = sans(12.sp, if (i == 0) p.accent else p.inkSoft, FontWeight.Medium))
+                if (english) Text(dev, style = sans(10.sp, if (i == 0) p.accent else p.muted))
+                Text(day.getDisplayName(if (english) java.time.format.TextStyle.NARROW else java.time.format.TextStyle.SHORT, locale),
+                    style = sans(12.sp, if (i == 0) p.accent else p.inkSoft, FontWeight.Medium), maxLines = 1)
             }
         }
     }
@@ -356,12 +373,12 @@ private fun DayCell(date: LocalDate, d: DayPanchang?, selected: Boolean, today: 
         Box(Modifier.size(circle).graphicsLayer { scaleX = sel; scaleY = sel; alpha = sel }.clip(CircleShape).background(p.ink))
         if (today && !selected) Box(Modifier.size(circle).border(1.4.dp, p.accent, CircleShape))
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text("${date.dayOfMonth}", style = serif(20.sp, numColor, FontWeight.SemiBold, lineHeight = 20.sp))
+            Text(Fmt.num(date.dayOfMonth, currentLocale()), style = serif(20.sp, numColor, FontWeight.SemiBold, lineHeight = 20.sp))
             if (d != null) {
                 when (d.tithi) {
                     15, 30 -> MoonPhase(if (d.tithi == 15) 1f else 0f, true, 9.dp, lit = if (selected) p.onInk else p.gold,
                         dark = if (selected) p.onInk.copy(alpha = 0.25f) else p.line)
-                    else -> Text("${if (d.tithi <= 15) "S" else "K"}${(d.tithi - 1) % 15 + 1}",
+                    else -> Text(stringResource(if (d.tithi <= 15) R.string.cell_shukla else R.string.cell_krishna, Fmt.num((d.tithi - 1) % 15 + 1, currentLocale())),
                         style = sans(9.sp, if (selected) p.onInk.copy(alpha = 0.8f) else p.muted, lineHeight = 10.sp))
                 }
             }
@@ -382,6 +399,10 @@ private fun DayCell(date: LocalDate, d: DayPanchang?, selected: Boolean, today: 
 private fun DaySheet(state: AppState, date: LocalDate, onPick: (LocalDate) -> Unit) {
     val p = pal
     val engine = state.engine
+    val locale = currentLocale()
+    val english = isEnglishUi()
+    fun t(z: java.time.temporal.TemporalAccessor) = Fmt.time(z, locale)
+    fun span(a: java.time.temporal.TemporalAccessor, b: java.time.temporal.TemporalAccessor) = "${t(a)} – ${t(b)}"
     val day by produceState<DayPanchang?>(null, engine, date) { value = withContext(Dispatchers.Default) { engine.day(date) } }
     val upcoming by produceState<List<Observance>>(emptyList(), engine, date) {
         value = withContext(Dispatchers.Default) { engine.upcoming(date.plusDays(1), 60).filter { it.kind != ObsKind.MONTHLY || it.fasting }.take(8) }
@@ -392,66 +413,71 @@ private fun DaySheet(state: AppState, date: LocalDate, onPick: (LocalDate) -> Un
             if (d == null) Box(Modifier.fillMaxWidth().height(180.dp))
             else Column {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("${d.date.dayOfMonth}", style = serif(60.sp, p.ink, FontWeight.Medium, lineHeight = 60.sp))
+                    Text(Fmt.num(d.date.dayOfMonth, locale), style = serif(60.sp, p.ink, FontWeight.Medium, lineHeight = 60.sp))
                     HGap(14.dp)
                     Column(Modifier.weight(1f)) {
-                        Text(d.date.format(DateTimeFormatter.ofPattern("EEEE")), style = serif(22.sp, p.ink))
-                        Text("${d.date.format(DateTimeFormatter.ofPattern("MMMM yyyy"))} · ${Names.varaDev(d.date.dayOfWeek)}", style = sans(13.sp, p.muted))
+                        Text(Fmt.date(d.date, "EEEE", locale), style = serif(22.sp, p.ink))
+                        // English adds the Devanagari vara; in Indic languages the weekday above already is the vara.
+                        Text(if (english) "${Fmt.date(d.date, "MMMMy", locale)} · ${Names.varaDev(d.date.dayOfWeek)}" else Fmt.date(d.date, "MMMMy", locale), style = sans(13.sp, p.muted))
                     }
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         MoonPhase(d.moonIllumination.toFloat(), d.waxing, 34.dp)
                         Gap(3.dp)
-                        Text("${(d.moonIllumination * 100).toInt()}%", style = sans(10.sp, p.muted))
+                        Text(Fmt.percent(floor(d.moonIllumination * 100) / 100, locale), style = sans(10.sp, p.muted))
                     }
                 }
                 Gap(14.dp)
-                Eyebrow("Tithi at sunrise")
+                Eyebrow(stringResource(R.string.tithi_at_sunrise))
                 Gap(2.dp)
-                Text(d.headline, style = serif(30.sp, p.ink, FontWeight.SemiBold))
-                Text("${Names.pakshaDev(d.tithi)} ${Names.tithiDev(d.tithi)} · until ${d.tithiEnds.format(timeFmt)}${if (d.tithiEnds.toLocalDate() != d.date) " (next day)" else ""}, then ${Names.tithiName(d.nextTithi)}",
+                Text(d.headlineLoc.str(), style = serif(30.sp, p.ink, FontWeight.SemiBold))
+                val until = stringResource(if (d.tithiEnds.toLocalDate() != d.date) R.string.tithi_until_next_day else R.string.tithi_until,
+                    t(d.tithiEnds), Names.tithiLoc(d.nextTithi).str())
+                Text(if (english) "${Names.pakshaDev(d.tithi)} ${Names.tithiDev(d.tithi)} · $until" else until,
                     style = sans(13.sp, p.inkSoft))
                 Gap(12.dp)
                 if (d.observances.isEmpty()) {
-                    Text("${if (state.settings.purnimanta) d.purnimantaMonthName else d.month.name} masa · a quiet day for steady practice.",
+                    Text(stringResource(R.string.quiet_day, d.monthLoc(state.settings.purnimanta).str()),
                         style = serif(17.sp, p.inkSoft, italic = true))
                 } else d.observances.forEachIndexed { i, o -> ObservanceCard(o, Modifier.reveal(i, step = 70)) }
             }
         }
         day?.let { d ->
             Gap(22.dp); Hairline(); Gap(18.dp)
-            Eyebrow("Panchang")
+            Eyebrow(stringResource(R.string.panchang))
             Gap(10.dp)
             InfoGrid(
                 listOf(
-                    "Nakshatra" to "${Names.NAKSHATRA[d.nakshatra]}\nuntil ${d.nakshatraEnds.format(timeFmt)}",
-                    "Yoga" to Names.YOGA[d.yoga],
-                    "Karana" to d.karana,
-                    "Paksha" to "${d.paksha} paksha",
-                    "Lunar month" to "${d.purnimantaMonthName} (pūrṇimānta)\n${d.month.name} (amānta)",
-                    "Samvat" to "Vikram ${d.vikramSamvat}\nShaka ${d.date.year - 78 - if (d.vikramSamvat == d.date.year + 56) 1 else 0}",
-                    "Moon in" to "${Names.RASHI[d.moonRashi]} ${Names.RASHI_GLYPH[d.moonRashi]}",
-                    "Sun in" to "${Names.RASHI[d.sunRashi]} ${Names.RASHI_GLYPH[d.sunRashi]}",
+                    stringResource(R.string.lbl_nakshatra) to "${Names.nakshatraLoc(d.nakshatra).str()}\n${stringResource(R.string.until_time, t(d.nakshatraEnds))}",
+                    stringResource(R.string.lbl_yoga) to Names.yogaLoc(d.yoga).str(),
+                    stringResource(R.string.lbl_karana) to Names.karanaLoc(d.karanaIndex).str(),
+                    stringResource(R.string.lbl_paksha) to stringResource(R.string.paksha_value, d.pakshaLoc.str()),
+                    stringResource(R.string.lbl_lunar_month) to stringResource(R.string.month_purnimanta, d.purnimantaMonthLoc.str()) + "\n" +
+                        stringResource(R.string.month_amanta, d.month.loc.str()),
+                    stringResource(R.string.lbl_samvat) to stringResource(R.string.samvat_vikram, Fmt.num(d.vikramSamvat, locale)) + "\n" +
+                        stringResource(R.string.samvat_shaka, Fmt.num(d.date.year - 78 - if (d.vikramSamvat == d.date.year + 56) 1 else 0, locale)),
+                    stringResource(R.string.lbl_moon_in) to "${Names.rashiLoc(d.moonRashi).str()} ${Names.RASHI_GLYPH[d.moonRashi]}",
+                    stringResource(R.string.lbl_sun_in) to "${Names.rashiLoc(d.sunRashi).str()} ${Names.RASHI_GLYPH[d.sunRashi]}",
                 )
             )
             Gap(20.dp)
-            Eyebrow("Sun & muhurta")
+            Eyebrow(stringResource(R.string.sun_muhurta))
             Gap(10.dp)
             InfoGrid(
                 listOf(
-                    "Sunrise" to d.sunrise.format(timeFmt),
-                    "Sunset" to d.sunset.format(timeFmt),
-                    "Brahma muhurta" to "${d.brahmaMuhurta.start.format(timeFmt)} – ${d.brahmaMuhurta.end.format(timeFmt)}",
-                    "Abhijit" to "${d.abhijit.start.format(timeFmt)} – ${d.abhijit.end.format(timeFmt)}",
-                    "Rahu kaal" to "${d.rahuKaal.start.format(timeFmt)} – ${d.rahuKaal.end.format(timeFmt)}",
-                    "Yamaganda" to "${d.yamaganda.start.format(timeFmt)} – ${d.yamaganda.end.format(timeFmt)}",
-                    "Gulika" to "${d.gulika.start.format(timeFmt)} – ${d.gulika.end.format(timeFmt)}",
-                    "Day length" to engine.durationText(d.sunrise, d.sunset),
-                ), warnKey = "Rahu kaal"
+                    stringResource(R.string.lbl_sunrise) to t(d.sunrise),
+                    stringResource(R.string.lbl_sunset) to t(d.sunset),
+                    stringResource(R.string.lbl_brahma) to span(d.brahmaMuhurta.start, d.brahmaMuhurta.end),
+                    stringResource(R.string.lbl_abhijit) to span(d.abhijit.start, d.abhijit.end),
+                    stringResource(R.string.lbl_rahu) to span(d.rahuKaal.start, d.rahuKaal.end),
+                    stringResource(R.string.lbl_yamaganda) to span(d.yamaganda.start, d.yamaganda.end),
+                    stringResource(R.string.lbl_gulika) to span(d.gulika.start, d.gulika.end),
+                    stringResource(R.string.lbl_day_length) to engine.durationText(d.sunrise, d.sunset).str(),
+                ), warnKey = stringResource(R.string.lbl_rahu)
             )
         }
         if (upcoming.isNotEmpty()) {
             Gap(24.dp)
-            Eyebrow("Coming up")
+            Eyebrow(stringResource(R.string.coming_up))
             Gap(6.dp)
             upcoming.forEach { o ->
                 Row(
@@ -459,22 +485,22 @@ private fun DaySheet(state: AppState, date: LocalDate, onPick: (LocalDate) -> Un
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(Modifier.widthIn(min = 52.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text("${o.date.dayOfMonth}", style = serif(24.sp, p.ink, FontWeight.SemiBold, lineHeight = 24.sp))
-                        Text(o.date.format(DateTimeFormatter.ofPattern("MMM")).uppercase(), style = sans(10.sp, p.muted, spacing = 1.sp))
+                        Text(Fmt.num(o.date.dayOfMonth, locale), style = serif(24.sp, p.ink, FontWeight.SemiBold, lineHeight = 24.sp))
+                        Text(Fmt.date(o.date, "LLL", locale).uppercase(locale), style = sans(10.sp, p.muted, spacing = 1.sp))
                     }
                     HGap(12.dp)
                     Box(Modifier.size(8.dp).clip(CircleShape).background(kindColor(p, o)))
                     HGap(10.dp)
                     Column(Modifier.weight(1f)) {
-                        Text(o.name, style = serif(18.sp, p.ink, FontWeight.Medium), maxLines = 1)
-                        Text(o.date.format(DateTimeFormatter.ofPattern("EEEE")) + if (o.fasting) " · vrat" else "", style = sans(12.sp, p.muted))
+                        Text(o.name.str(), style = serif(18.sp, p.ink, FontWeight.Medium), maxLines = 1)
+                        Text(Fmt.date(o.date, "EEEE", locale).let { if (o.fasting) stringResource(R.string.with_vrat, it) else it }, style = sans(12.sp, p.muted))
                     }
                     Glyph(G.CHEVRON, 16.dp, p.muted)
                 }
             }
         }
         Gap(18.dp)
-        Text("Calculated on your phone for ${engine.place.name} (${engine.place.zone}) · Lahiri ayanamsha · udaya tithi",
+        Text(stringResource(R.string.calc_footer, placeName(engine.place), engine.place.zone),
             style = sans(11.sp, p.muted), textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
     }
 }
@@ -488,11 +514,11 @@ fun ObservanceCard(o: Observance, modifier: Modifier = Modifier) {
         HGap(12.dp)
         Column(Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(o.name, style = serif(20.sp, p.ink, FontWeight.SemiBold), modifier = Modifier.weight(1f, fill = false))
-                if (o.fasting) { HGap(8.dp); Tag("Vrat", c) }
+                Text(o.name.str(), style = serif(20.sp, p.ink, FontWeight.SemiBold), modifier = Modifier.weight(1f, fill = false))
+                if (o.fasting) { HGap(8.dp); Tag(stringResource(R.string.tag_vrat), c) }
             }
             Gap(3.dp)
-            Text(o.description, style = sans(13.sp, p.inkSoft, lineHeight = 19.sp))
+            Text(o.description.str(), style = sans(13.sp, p.inkSoft, lineHeight = 19.sp))
         }
     }
 }
