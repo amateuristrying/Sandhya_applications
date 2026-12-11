@@ -45,7 +45,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringArrayResource
+import androidx.compose.ui.res.stringResource
+import com.sandhya.app.R
 import com.sandhya.app.ai.LocalSandhya
+import com.sandhya.app.l10n.Lang
 import com.sandhya.app.data.AppState
 import com.sandhya.app.ui.components.Emblem
 import com.sandhya.app.ui.components.Field
@@ -67,25 +72,29 @@ import kotlinx.coroutines.withContext
 
 private data class Msg(val id: Long, val fromUser: Boolean, val text: String)
 
-private val SUGGESTIONS = listOf("What's today's tithi?", "How do I do Ganesh puja?", "When is Diwali?", "Meaning of Gayatri mantra", "Ekadashi fasting rules", "What is Brahma muhurta?")
 
 @Composable
 fun AiScreen(state: AppState, onBack: () -> Unit) {
     val p = pal
-    val brain = remember(state.engine) { LocalSandhya(state.engine) }
-    val first = state.profile?.name?.split(" ")?.first() ?: "friend"
-    var messages by remember { mutableStateOf(listOf(Msg(0, false, "Hari Om, $first 🙏\nI'm Sandhya. Ask me about a puja, a mantra, a festival date or today's Panchang."))) }
+    val ctx = LocalContext.current
+    val brain = remember(state.engine, ctx) { LocalSandhya(state.engine, ctx.resources, Lang.english(ctx)) }
+    val first = state.profile?.name?.split(" ")?.first() ?: stringResource(R.string.friend)
+    val greeting = stringResource(R.string.ai_greeting, first)
+    var messages by remember { mutableStateOf(listOf(Msg(0, false, greeting))) }
+    // Chips show the question in the app language but ask the curated library in English, which it understands.
+    val suggestions = stringArrayResource(R.array.ai_suggestions)
+    val suggestionQueries = remember(ctx) { Lang.english(ctx).getStringArray(R.array.ai_suggestions) }
     var input by remember { mutableStateOf("") }
     var thinking by remember { mutableStateOf(false) }
     val list = rememberLazyListState()
     val scope = rememberCoroutineScope()
     LaunchedEffect(messages.size, thinking) { list.animateScrollToItem(messages.size) }
 
-    fun send(t: String) {
+    fun send(t: String, query: String = t) {
         val q = t.trim(); if (q.isEmpty() || thinking) return
         messages = messages + Msg(System.nanoTime(), true, q); input = ""; thinking = true
         scope.launch {
-            val r = withContext(Dispatchers.Default) { brain.reply(messages.map { it.fromUser to it.text }, q) }
+            val r = withContext(Dispatchers.Default) { brain.reply(messages.map { it.fromUser to it.text }, query.trim()) }
             delay(450)
             messages = messages + Msg(System.nanoTime(), false, r); thinking = false
         }
@@ -93,28 +102,28 @@ fun AiScreen(state: AppState, onBack: () -> Unit) {
 
     Paper {
         Column(Modifier.fillMaxSize().imePadding()) {
-            PageHeader("Sandhya AI", "A gentle guide to puja and practice", onBack)
+            PageHeader(stringResource(R.string.ai_title), stringResource(R.string.ai_sub), onBack)
             LazyColumn(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 16.dp), state = list) {
                 items(messages, key = { it.id }) { m -> Bubble(m) }
                 item { if (thinking) Typing() else Gap(6.dp) }
             }
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                SUGGESTIONS.forEach { s ->
+                suggestions.forEachIndexed { i, s ->
                     Box(Modifier.clip(RoundedCornerShape(50)).border(1.dp, p.line, RoundedCornerShape(50)).background(p.surface)
-                        .pressable(pressedScale = 0.94f) { send(s) }.padding(horizontal = 14.dp, vertical = 9.dp)) {
+                        .pressable(pressedScale = 0.94f) { send(s, suggestionQueries.getOrElse(i) { s }) }.padding(horizontal = 14.dp, vertical = 9.dp)) {
                         Text(s, style = sans(13.sp, p.inkSoft))
                     }
                 }
             }
             Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Field(input, { input = it }, "Ask Sandhya…", Modifier.weight(1f), onDone = { send(input) })
+                Field(input, { input = it }, stringResource(R.string.ask_hint), Modifier.weight(1f), onDone = { send(input) })
                 HGap(10.dp)
                 Box(Modifier.size(52.dp).clip(CircleShape).background(if (input.isBlank()) p.line else p.ink)
                     .pressable(enabled = input.isNotBlank(), pressedScale = 0.88f) { send(input) }, contentAlignment = Alignment.Center) {
                     Glyph(G.SEND, 20.dp, p.onInk)
                 }
             }
-            Text("Offline guide · answers for spiritual practice only, not medical, legal or financial advice.",
+            Text(stringResource(R.string.ai_disclaimer),
                 style = sans(10.sp, p.muted), modifier = Modifier.padding(start = 20.dp, end = 20.dp, bottom = 8.dp))
         }
     }

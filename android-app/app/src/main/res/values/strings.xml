@@ -1,3 +1,678 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from one table per language; every values-xx/strings.xml has the same keys. -->
 <resources>
-    <string name="app_name">Sandhya</string>
+    <string name="app_name" translatable="false">Sandhya</string>
+    <string name="emblem_cd">Sandhya emblem</string>
+    <string name="language">Language</string>
+    <string name="language_sub">Choose the language Sandhya speaks</string>
+    <string name="language_system">Phone’s language</string>
+    <string name="language_note">Sanskrit names — tithis, nakshatras, festivals and mantras — are written in your language’s script.</string>
+    <string name="language_action">Change language</string>
+    <string name="welcome_tagline">Find peace. Within you.</string>
+    <string name="welcome_continue">Continue with email or phone</string>
+    <string name="welcome_privacy">Your profile stays on this device.</string>
+    <string name="help_title">What is Sandhya?</string>
+    <string name="help_body">Sandhya means the meeting of times — dawn, noon and dusk — when the day pauses and prayer comes naturally. This app keeps your Hindu calendar close: every tithi, nakshatra, festival and vrat, calculated on your phone for your city.</string>
+    <string name="help_f1">Panchang &amp; festival calendar</string>
+    <string name="help_f2">Wake to devotional sound at Brahma Muhurta</string>
+    <string name="help_f3">Daily colour and seva for your rashi</string>
+    <string name="help_f4">Track Ekadashi and every vrat</string>
+    <string name="help_f5">Ask Sandhya about pujas and mantras</string>
+    <string name="signup_title">Begin your\nsadhana</string>
+    <string name="signup_sub">A name and one way to reach you is all Sandhya needs.</string>
+    <string name="email">Email</string>
+    <string name="phone">Phone</string>
+    <string name="name">Name</string>
+    <string name="your_name">Your name</string>
+    <string name="name_hint">e.g. Ananya Sharma</string>
+    <string name="mobile_number">Mobile number</string>
+    <string name="err_name">Please tell us your name.</string>
+    <string name="err_email">That email doesn’t look right.</string>
+    <string name="err_phone">Enter a 10-digit mobile number.</string>
+    <string name="enter_sandhya">Enter Sandhya</string>
+    <string name="signup_privacy">No password, no tracking — your details are stored only on this phone.</string>
+    <string name="namaste">Namaste,</string>
+    <string name="friend">friend</string>
+    <string name="nav_alarms">Alarms</string>
+    <string name="nav_alarms_sub">Wake to devotion</string>
+    <string name="nav_astro">Astro planning</string>
+    <string name="nav_astro_sub">Colour &amp; seva for today</string>
+    <string name="nav_fasting">Fasting tracker</string>
+    <string name="nav_fasting_sub">Ekadashi, vrats &amp; parana</string>
+    <string name="nav_ai">Talk with Sandhya AI</string>
+    <string name="nav_ai_sub">Puja, mantras, festivals</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_settings_sub">Profile, theme, language, location</string>
+    <string name="sidebar_place">Panchang for %s</string>
+    <string name="today">Today</string>
+    <string name="vikram_samvat">Vikram Samvat %s</string>
+    <string name="cell_shukla">S%s</string>
+    <string name="cell_krishna">K%s</string>
+    <string name="tithi_at_sunrise">Tithi at sunrise</string>
+    <string name="tithi_until">until %1$s, then %2$s</string>
+    <string name="tithi_until_next_day">until %1$s (next day), then %2$s</string>
+    <string name="quiet_day">%s masa · a quiet day for steady practice.</string>
+    <string name="panchang">Panchang</string>
+    <string name="lbl_nakshatra">Nakshatra</string>
+    <string name="lbl_yoga">Yoga</string>
+    <string name="lbl_karana">Karana</string>
+    <string name="lbl_paksha">Paksha</string>
+    <string name="lbl_lunar_month">Lunar month</string>
+    <string name="lbl_samvat">Samvat</string>
+    <string name="lbl_moon_in">Moon in</string>
+    <string name="lbl_sun_in">Sun in</string>
+    <string name="until_time">until %s</string>
+    <string name="paksha_value">%s paksha</string>
+    <string name="month_purnimanta">%s (pūrṇimānta)</string>
+    <string name="month_amanta">%s (amānta)</string>
+    <string name="samvat_vikram">Vikram %s</string>
+    <string name="samvat_shaka">Shaka %s</string>
+    <string name="sun_muhurta">Sun &amp; muhurta</string>
+    <string name="lbl_sunrise">Sunrise</string>
+    <string name="lbl_sunset">Sunset</string>
+    <string name="lbl_brahma">Brahma muhurta</string>
+    <string name="lbl_abhijit">Abhijit</string>
+    <string name="lbl_rahu">Rahu kaal</string>
+    <string name="lbl_yamaganda">Yamaganda</string>
+    <string name="lbl_gulika">Gulika</string>
+    <string name="lbl_day_length">Day length</string>
+    <string name="duration_hm">%1$dh %2$dm</string>
+    <string name="coming_up">Coming up</string>
+    <string name="with_vrat">%s · vrat</string>
+    <string name="calc_footer">Calculated on your phone for %1$s (%2$s) · Lahiri ayanamsha · udaya tithi</string>
+    <string name="tag_vrat">Vrat</string>
+    <string name="paksha_tithi">%1$s %2$s</string>
+    <string name="adhika_month">Adhika %s</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_sub">Make Sandhya yours</string>
+    <string name="appearance">Appearance</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_system">System</string>
+    <string name="location">Location</string>
+    <string name="month_system">Month system</string>
+    <string name="month_system_desc">Pūrṇimānta (North India) ends months on the full moon; Amānta (South &amp; West) on the new moon.</string>
+    <string name="purnimanta">Pūrṇimānta</string>
+    <string name="amanta">Amānta</string>
+    <string name="notifications">Notifications</string>
+    <string name="fest_reminders">Festival &amp; vrat reminders</string>
+    <string name="fest_reminders_sub">A gentle note at %s on observance days</string>
+    <string name="connected_accounts">Connected accounts</string>
+    <string name="not_connected">Not connected</string>
+    <string name="edit">Edit</string>
+    <string name="connect">Connect</string>
+    <string name="about">About</string>
+    <string name="about_body">Sandhya calculates the Panchang on your phone — Sun and Moon positions after Meeus’ Astronomical Algorithms, Lahiri ayanamsha, tithi at local sunrise, and festivals by their classical kāla (sunrise, midday, pradosh or midnight). Regional customs vary; when in doubt, follow your family tradition.</string>
+    <string name="version">Version %s</string>
+    <string name="sign_out">Sign out</string>
+    <string name="your_profile">Your profile</string>
+    <string name="save">Save</string>
+    <string name="panchang_location">Panchang location</string>
+    <string name="panchang_location_sub">Sunrise — and so the tithi of the day — depends on where you are.</string>
+    <string name="connect_title">Connect %s</string>
+    <string name="connect_body">Add your handle to share festival greetings and your sadhana streak. Stored on this device only.</string>
+    <string name="disconnect">Disconnect</string>
+    <string name="sign_out_q">Sign out?</string>
+    <string name="sign_out_body">Your profile is removed from this phone. Alarms, fasting history and settings stay.</string>
+    <string name="alarms_title">Alarms</string>
+    <string name="alarms_sub">Wake into the day with devotion</string>
+    <string name="default_alarm_label">Morning prayer</string>
+    <string name="sacred_tomorrow">Sacred times tomorrow · %s</string>
+    <string name="lbl_sandhya_evening">Sandhya</string>
+    <string name="exact_title">Allow on-the-minute alarms</string>
+    <string name="exact_body">Without this, Android may ring a few minutes late.</string>
+    <string name="open_settings">Open settings</string>
+    <string name="your_alarms">Your alarms</string>
+    <string name="no_alarms">No alarms yet</string>
+    <string name="no_alarms_hint">Tap a sacred time above, or + to set your own.</string>
+    <string name="tracks_note">Sample tracks are placeholders until licensed devotional recordings are added; alarms currently ring with your phone’s alarm tone.</string>
+    <string name="in_hm">in %1$dh %2$dm</string>
+    <string name="in_m">in %dm</string>
+    <string name="new_alarm">New alarm</string>
+    <string name="edit_alarm">Edit alarm</string>
+    <string name="repeat">Repeat</string>
+    <string name="rings_once">Rings once</string>
+    <string name="every_day">Every day</string>
+    <string name="selected_days">Selected days</string>
+    <string name="label">Label</string>
+    <string name="wake_to">Wake to</string>
+    <string name="save_alarm">Save alarm</string>
+    <string name="preview">preview</string>
+    <string name="song_gayatri">Gayatri Mantra</string>
+    <string name="song_gayatri_sub">Morning raga · 108 chants</string>
+    <string name="song_bells">Temple Bells at Dawn</string>
+    <string name="song_bells_sub">Ghanta &amp; conch, ambient</string>
+    <string name="song_suprabhatam">Venkatesa Suprabhatam</string>
+    <string name="song_suprabhatam_sub">Awakening hymn</string>
+    <string name="song_shiva_dhun">Om Namah Shivaya</string>
+    <string name="song_shiva_dhun_sub">Slow dhun with tanpura</string>
+    <string name="song_hanuman">Hanuman Chalisa</string>
+    <string name="song_hanuman_sub">40 verses of courage</string>
+    <string name="song_mrityunjaya">Mahamrityunjaya Mantra</string>
+    <string name="song_mrityunjaya_sub">Healing chant</string>
+    <string name="song_flute">Krishna’s Flute — Prabhat</string>
+    <string name="song_flute_sub">Bansuri in Raag Bhairav</string>
+    <string name="song_vishnu">Vishnu Sahasranama</string>
+    <string name="song_vishnu_sub">Thousand names</string>
+    <string name="ch_alarms">Spiritual alarms</string>
+    <string name="ch_alarms_desc">Wake-up and sandhya alarms</string>
+    <string name="ch_festivals">Festival reminders</string>
+    <string name="ch_festivals_desc">Morning reminders for festivals and vrats</string>
+    <string name="notif_rise">Time to rise</string>
+    <string name="notif_alarm_body">%s — tap to begin your morning in Sandhya.</string>
+    <string name="notif_today">Today in Sandhya</string>
+    <string name="astro_title">Astro planning</string>
+    <string name="astro_sub">Small, steady remedies for today</string>
+    <string name="change_rashi">Change rashi</string>
+    <string name="forget_rashi">Forget my rashi</string>
+    <string name="rashi_intro">Your rashi (moon sign) personalises the colour, seva and caution Sandhya suggests each day.</string>
+    <string name="know_rashi">I know my rashi</string>
+    <string name="from_birth">From birth details</string>
+    <string name="time_of_birth">Time of birth</string>
+    <string name="place_of_birth">Place of birth (nearest)</string>
+    <string name="find_rashi">Find my rashi</string>
+    <string name="rashi_calc_note">Calculated from the Moon’s sidereal position at your birth (Lahiri).</string>
+    <string name="rashi_title">%s rashi</string>
+    <string name="rashi_ruled">%1$s · ruled by %2$s</string>
+    <string name="change">Change</string>
+    <string name="wear_today">Wear today · %s</string>
+    <string name="colours_or">%1$s, or %2$s</string>
+    <string name="today_belongs">Today belongs to %1$s (%2$s). Add a touch of %3$s for your lord %4$s.</string>
+    <string name="chandra_bala">Chandra bala</string>
+    <string name="moon_from_you">Moon in %1$s — %2$s from you</string>
+    <string name="seva_today">Seva for today</string>
+    <string name="moon_house_remedy">Because the Moon is in your %s house, offer water or milk to a Shivling and feed a stray animal before noon.</string>
+    <string name="mantra_108">Mantra · 108×</string>
+    <string name="number">Number</string>
+    <string name="week_colours">This week’s colours</string>
+    <string name="astro_disclaimer">Traditional guidance drawn from the weekday lords and Chandra bala — offered as practice, not prediction.</string>
+    <string name="verdict_favourable">Favourable</string>
+    <string name="verdict_mixed">Mixed</string>
+    <string name="verdict_gentle_caution">Gentle caution</string>
+    <string name="verdict_caution">Caution</string>
+    <string name="cb_1">The Moon is in your own sign — good for beginnings and devotion.</string>
+    <string name="cb_2">Guard speech and spending; a quiet day for family and accounts.</string>
+    <string name="cb_3">Courage and initiative are supported — a good day for effort and travel.</string>
+    <string name="cb_4">Mind may feel restless; keep to home, mother and simple routines.</string>
+    <string name="cb_5">Avoid hasty decisions; study, prayer and creative work go well.</string>
+    <string name="cb_6">Obstacles yield; good for health routines and clearing pending work.</string>
+    <string name="cb_7">Partnerships and meetings are supported.</string>
+    <string name="cb_8">Chandrashtama — postpone new ventures, avoid arguments and rest well.</string>
+    <string name="cb_9">Seek blessings of elders; charity is especially meritorious.</string>
+    <string name="cb_10">Work and responsibilities flow; act with confidence.</string>
+    <string name="cb_11">Gains and good news; share sweets and gratitude.</string>
+    <string name="cb_12">Expenses and fatigue; meditate, sleep early and give in charity.</string>
+    <string name="seva_sun">Offer water (arghya) to the rising sun from a copper vessel and greet your father or an elder.</string>
+    <string name="seva_mon">Pour milk or water on a Shivling and give white rice or milk to someone in need.</string>
+    <string name="seva_tue">Recite the Hanuman Chalisa and donate red lentils (masoor dal).</string>
+    <string name="seva_wed">Feed fresh green grass to a cow and offer durva to Ganesha.</string>
+    <string name="seva_thu">Offer chana dal and jaggery, water a banana plant, and thank a teacher.</string>
+    <string name="seva_fri">Offer kheer or white sweets to young girls and feed a cow a roti.</string>
+    <string name="seva_sat">Feed a stray dog (a black one is traditional), light a mustard-oil lamp under a peepal tree, and help someone who labours.</string>
+    <string name="colour_saffron">Saffron</string>
+    <string name="colour_ruby_red">Ruby red</string>
+    <string name="colour_white">White</string>
+    <string name="colour_silver">Silver</string>
+    <string name="colour_red">Red</string>
+    <string name="colour_coral">Coral</string>
+    <string name="colour_green">Green</string>
+    <string name="colour_emerald">Emerald</string>
+    <string name="colour_yellow">Yellow</string>
+    <string name="colour_turmeric">Turmeric</string>
+    <string name="colour_pastel_pink">Pastel pink</string>
+    <string name="colour_ivory">Ivory</string>
+    <string name="colour_navy_blue">Navy blue</string>
+    <string name="colour_black">Black</string>
+    <string name="colour_pink">Pink</string>
+    <string name="colour_maroon">Maroon</string>
+    <string name="colour_blue">Blue</string>
+    <string name="fasting_title">Fasting tracker</string>
+    <string name="fasting_sub">Upavasa — to dwell near the divine</string>
+    <string name="fast_phalahar">Phalahar</string>
+    <string name="fast_phalahar_d">Fruit, milk, nuts and vrat flours</string>
+    <string name="fast_nirjala">Nirjala</string>
+    <string name="fast_nirjala_d">No food or water</string>
+    <string name="fast_ekabhukta">Ekabhukta</string>
+    <string name="fast_ekabhukta_d">One sattvic meal</string>
+    <string name="fast_jala">Jala</string>
+    <string name="fast_jala_d">Water only</string>
+    <string name="fasts_in_year">Fasts in %s</string>
+    <string name="hours_tapas">Hours of tapas</string>
+    <string name="planned">Planned</string>
+    <string name="hours_suffix">h</string>
+    <string name="next_ekadashi">Next Ekadashi</string>
+    <string name="day_today">today</string>
+    <string name="day_tomorrow">tomorrow</string>
+    <string name="parana_line">Parana (break fast): %s</string>
+    <string name="parana_after_sunrise">after sunrise on %s</string>
+    <string name="upcoming_vrats">Upcoming vrats · tap to plan</string>
+    <string name="foods_title">Foods for a vrat</string>
+    <string name="usually_kept">Usually kept</string>
+    <string name="kept_list">Fruits, milk, curd, paneer, makhana, nuts, sabudana, potato &amp; sweet potato, kuttu · singhara · rajgira · samak flours, sendha namak, ghee.</string>
+    <string name="usually_avoided">Usually avoided</string>
+    <string name="avoided_list">Rice, wheat and other grains, lentils, onion, garlic, regular salt, alcohol and non-vegetarian food.</string>
+    <string name="fasting_health_note">Customs differ by family and region. If you are pregnant, diabetic, on medication or unwell, choose a gentle fast and check with your doctor.</string>
+    <string name="your_fasts">Your fasts</string>
+    <string name="today_vrat">Today · %s</string>
+    <string name="begin_a_fast">Begin a fast</string>
+    <string name="keep_todays_vrat">Keep today’s vrat</string>
+    <string name="set_intention">Set an intention</string>
+    <string name="begin_fast">Begin fast</string>
+    <string name="personal_vrat">Personal vrat</string>
+    <string name="of_24h">of a 24-hour day</string>
+    <string name="break_fast">Break fast — I completed it</string>
+    <string name="cancel">Cancel</string>
+    <string name="ai_title">Sandhya AI</string>
+    <string name="ai_sub">A gentle guide to puja and practice</string>
+    <string name="ai_greeting">Hari Om, %s 🙏\nI’m Sandhya. Ask me about a puja, a mantra, a festival date or today’s Panchang.</string>
+    <string name="ask_hint">Ask Sandhya…</string>
+    <string name="ai_disclaimer">Offline guide · answers for spiritual practice only, not medical, legal or financial advice.</string>
+    <string name="ai_crisis">I’m really glad you reached out. You don’t have to carry this alone. In India you can call Tele-MANAS on **14416** (free, 24×7) or KIRAN on **1800-599-0019**; elsewhere, please contact your local emergency number. If you’d like, we can sit quietly with a short breathing prayer together.</string>
+    <string name="ai_hateful">Sanatana Dharma teaches that the same Atman dwells in every being — *Vasudhaiva Kutumbakam*, the world is one family. I can’t help with that, but I’d be glad to talk about the teachings on equality in the Gita (5.18).</string>
+    <string name="ai_off_topic">That’s outside what I can guide you on — I keep to puja, mantras, festivals, fasting and the Hindu calendar. For health, money or legal matters please consult a qualified professional. Shall I tell you about today’s Panchang instead?</string>
+    <string name="ai_blank">Ask me about a puja, a mantra, a festival or today’s tithi.</string>
+    <string name="ai_hello">Hari Om 🙏 I’m Sandhya. I can walk you through a puja, explain a mantra, tell you when a festival falls, or read today’s Panchang. What’s on your mind?</string>
+    <string name="ai_fallback">I’m still learning that one. Right now I can help with: **puja vidhi** (Ganesh, Lakshmi, Shiva, Satyanarayan, daily puja), **mantras** (Gayatri, Mahamrityunjaya, Om Namah Shivaya, Hare Krishna), **fasting rules** (Ekadashi, Navratri, Karva Chauth), and **festival dates** — try “When is Diwali?”</string>
+    <string name="ai_today_date">**%1$s** · %2$s</string>
+    <string name="ai_today_tithi">Tithi: **%1$s** until %2$s</string>
+    <string name="ai_today_nakshatra">Nakshatra: **%1$s** until %2$s</string>
+    <string name="ai_today_yoga">Yoga: %1$s · Karana: %2$s</string>
+    <string name="ai_today_month">Month: %1$s (pūrṇimānta) · Vikram Samvat %2$s</string>
+    <string name="ai_today_sun">Sunrise %1$s · Sunset %2$s</string>
+    <string name="ai_today_rahu">Rahu Kaal %1$s–%2$s</string>
+    <string name="ai_today_observed">Observed today: **%s**</string>
+    <string name="ai_today_place">_For %s._</string>
+    <string name="ai_festival">**%1$s** falls on **%2$s** (for %3$s).</string>
+    <string name="ai_english_only">_This guide is written in English for now._</string>
+    <string name="ekadashi_named">%s Ekadashi</string>
+    <string name="ekadashi_d">Fast for Lord Vishnu: avoid grains and beans, chant his names, and break the fast (parana) on Dwadashi after sunrise.</string>
+    <string name="ekadashi_nirjala_d">The most austere Ekadashi — no food or water from sunrise to the next sunrise; equal in merit to all 24 Ekadashis.</string>
+    <string name="ekadashi_devshayani_d">Vishnu enters yoga-nidra; Chaturmas begins. Ashadhi Ekadashi, the Pandharpur Wari, culminates today.</string>
+    <string name="ekadashi_prabodhini_d">Vishnu awakens and Chaturmas ends; Tulsi Vivah begins and the wedding season opens.</string>
+    <string name="ekadashi_mokshada_d">Also Gita Jayanti — the day Shri Krishna spoke the Bhagavad Gita at Kurukshetra.</string>
+    <string name="fest_holi">Holi</string>
+    <string name="fest_holi_d">Festival of colours, spring and forgiveness. Play with gulal, share gujiya and greet even old rivals.</string>
+    <string name="fest_navratri_day">Navratri · Day %d</string>
+    <string name="fest_navratri_day_d">Navadurga day %1$d — %2$s.</string>
+    <string name="fest_pradosh">Pradosh Vrat</string>
+    <string name="fest_pradosh_soma">Soma Pradosh Vrat</string>
+    <string name="fest_pradosh_bhauma">Bhauma Pradosh Vrat</string>
+    <string name="fest_pradosh_shani">Shani Pradosh Vrat</string>
+    <string name="fest_pradosh_d">Worship Shiva in the twilight (pradosh kaal) of Trayodashi with a day-long fast.</string>
+    <string name="fest_masik_shivaratri">Masik Shivaratri</string>
+    <string name="fest_masik_shivaratri_d">The monthly night of Shiva on Krishna Chaturdashi.</string>
+    <string name="fest_sankashti">Sankashti Chaturthi</string>
+    <string name="fest_sankashti_angaraki">Angaraki Sankashti Chaturthi</string>
+    <string name="fest_sankashti_d">Fast for Ganesha and break it after offering arghya to the rising moon.</string>
+    <string name="fest_vinayaka">Vinayaka Chaturthi</string>
+    <string name="fest_vinayaka_d">Monthly worship of Ganesha at midday.</string>
+    <string name="fest_purnima">Purnima</string>
+    <string name="fest_purnima_d">Full moon — Satyanarayan katha, charity and a holy dip are customary.</string>
+    <string name="fest_amavasya">Amavasya</string>
+    <string name="fest_amavasya_somvati">Somvati Amavasya</string>
+    <string name="fest_amavasya_shani">Shani Amavasya</string>
+    <string name="fest_amavasya_d">New moon — a day for tarpan to the ancestors and quiet introspection.</string>
+    <string name="fest_sankranti">%s Sankranti</string>
+    <string name="fest_sankranti_d">The Sun enters %1$s (%2$s). A day for charity and a holy dip.</string>
+    <string name="fest_sankranti_mesha">Mesha Sankranti · Baisakhi</string>
+    <string name="fest_sankranti_mesha_d">The Sun enters Mesha — solar new year in Punjab, Bengal (Pohela Boishakh), Tamil Nadu (Puthandu), Kerala (Vishu) and Odisha.</string>
+    <string name="fest_sankranti_karka">Karka Sankranti</string>
+    <string name="fest_sankranti_karka_d">The Sun turns south (Dakshinayana begins).</string>
+    <string name="fest_sankranti_makar">Makar Sankranti · Pongal</string>
+    <string name="fest_sankranti_makar_d">The Sun enters Makara and begins its northward journey (Uttarayana). Til-gud, kites, holy dips and Pongal.</string>
+    <string name="fest_lohri">Lohri</string>
+    <string name="fest_lohri_d">Punjabi winter bonfire festival on the eve of Makar Sankranti; offerings of til, rewri and popcorn.</string>
+    <string name="fest_nava_varsha">Gudi Padwa · Ugadi · Chaitra Navratri begins</string>
+    <string name="fest_nava_varsha_d">Hindu New Year (Vikram Samvat) in much of India. Homes raise the Gudi or prepare Ugadi pachadi — six tastes for the six flavours of life — and Chaitra Navratri\'s Ghatasthapana is performed.</string>
+    <string name="fest_ram_navami">Ram Navami</string>
+    <string name="fest_ram_navami_d">Birth of Shri Ram at midday on Chaitra Shukla Navami. Devotees fast, read the Ramcharitmanas and celebrate at noon, the hour of his birth.</string>
+    <string name="fest_hanuman_jayanti">Hanuman Jayanti</string>
+    <string name="fest_hanuman_jayanti_d">Birth of Hanuman on Chaitra Purnima. Recite the Hanuman Chalisa, offer sindoor and jasmine oil, and visit a Hanuman temple at dawn.</string>
+    <string name="fest_akshaya_tritiya">Akshaya Tritiya</string>
+    <string name="fest_akshaya_tritiya_d">‘The undiminishing third.’ An auspicious day for new beginnings, charity and buying gold; Parashurama Jayanti is also observed.</string>
+    <string name="fest_narasimha_jayanti">Narasimha Jayanti</string>
+    <string name="fest_narasimha_jayanti_d">Lord Vishnu appeared as Narasimha at dusk to protect Prahlada. Fast through the day and worship at sandhya.</string>
+    <string name="fest_buddha_purnima">Buddha Purnima</string>
+    <string name="fest_buddha_purnima_d">Vaishakha Purnima marks the birth, enlightenment and passing of the Buddha, revered as an avatar of Vishnu in many Hindu traditions.</string>
+    <string name="fest_vat_savitri">Vat Savitri Vrat · Shani Jayanti</string>
+    <string name="fest_vat_savitri_d">Married women fast and tie threads around the banyan tree, remembering Savitri who won back Satyavan\'s life. Shani Dev\'s birth is also honoured.</string>
+    <string name="fest_ganga_dussehra">Ganga Dussehra</string>
+    <string name="fest_ganga_dussehra_d">Descent of the Ganga to earth. A holy dip, offerings of ten items and the Ganga aarti cleanse ten kinds of sin.</string>
+    <string name="fest_vat_purnima">Vat Purnima</string>
+    <string name="fest_vat_purnima_d">The Purnima form of Vat Savitri observed in Maharashtra, Gujarat and the south.</string>
+    <string name="fest_rath_yatra">Jagannath Rath Yatra</string>
+    <string name="fest_rath_yatra_d">Lord Jagannath, Balabhadra and Subhadra ride their chariots through Puri to the Gundicha temple.</string>
+    <string name="fest_guru_purnima">Guru Purnima</string>
+    <string name="fest_guru_purnima_d">Vyasa Purnima — honour the guru and the teachers who carry the tradition. Begin Chaturmasya observances.</string>
+    <string name="fest_hariyali_teej">Hariyali Teej</string>
+    <string name="fest_hariyali_teej_d">Monsoon festival of Parvati\'s union with Shiva. Women dress in green, apply mehendi, swing on jhoolas and fast.</string>
+    <string name="fest_nag_panchami">Nag Panchami</string>
+    <string name="fest_nag_panchami_d">Serpent deities are worshipped with milk and flowers; digging the earth is avoided.</string>
+    <string name="fest_raksha_bandhan">Raksha Bandhan</string>
+    <string name="fest_raksha_bandhan_d">Sisters tie the rakhi and pray for their brothers\' wellbeing. Avoid tying it during Bhadra (Vishti karana).</string>
+    <string name="fest_janmashtami">Krishna Janmashtami</string>
+    <string name="fest_janmashtami_d">Birth of Shri Krishna at midnight on Ashtami. Fast through the day, sing bhajans and break the fast after the midnight puja.</string>
+    <string name="fest_hartalika_teej">Hartalika Teej</string>
+    <string name="fest_hartalika_teej_d">A nirjala fast kept by women for Parvati\'s devotion to Shiva, with night-long worship of clay idols of Shiva-Parvati.</string>
+    <string name="fest_ganesh_chaturthi">Ganesh Chaturthi</string>
+    <string name="fest_ganesh_chaturthi_d">Ganapati is installed at midday and worshipped for 1½ to 10 days. Avoid looking at the moon tonight (Mithya Dosha).</string>
+    <string name="fest_rishi_panchami">Rishi Panchami</string>
+    <string name="fest_rishi_panchami_d">Homage to the Saptarishis; a purifying fast traditionally kept by women.</string>
+    <string name="fest_anant_chaturdashi">Anant Chaturdashi · Ganesh Visarjan</string>
+    <string name="fest_anant_chaturdashi_d">Worship of Anant (Vishnu) with the 14-knotted thread, and immersion of Ganesh idols.</string>
+    <string name="fest_pitru_paksha">Pitru Paksha begins</string>
+    <string name="fest_pitru_paksha_d">Sixteen lunar days for offering tarpan and shraddha to the ancestors. New purchases and celebrations are usually deferred.</string>
+    <string name="fest_mahalaya">Sarva Pitru Amavasya · Mahalaya</string>
+    <string name="fest_mahalaya_d">Shraddha for all ancestors, especially those whose tithi is unknown. In Bengal, Mahalaya invokes Devi Durga.</string>
+    <string name="fest_navratri">Sharad Navratri · Ghatasthapana</string>
+    <string name="fest_navratri_d">Nine nights of the Divine Mother begin with the kalash and sowing of barley. Each day honours one of the Navadurga.</string>
+    <string name="fest_durga_ashtami">Durga Ashtami</string>
+    <string name="fest_durga_ashtami_d">Maha Ashtami — Kanya puja and Sandhi puja at the junction of Ashtami and Navami.</string>
+    <string name="fest_maha_navami">Maha Navami</string>
+    <string name="fest_maha_navami_d">Final day of Navratri; Ayudha puja in the south and havan to conclude the nine nights.</string>
+    <string name="fest_dussehra">Vijayadashami · Dussehra</string>
+    <string name="fest_dussehra_d">Victory of Shri Ram over Ravana and of Durga over Mahishasura. Shami puja, Ravan Dahan and Vidyarambham.</string>
+    <string name="fest_sharad_purnima">Sharad Purnima</string>
+    <string name="fest_sharad_purnima_d">The brightest full moon of the year. Kheer is left in the moonlight and Lakshmi is worshipped through the night (Kojagari).</string>
+    <string name="fest_karva_chauth">Karva Chauth</string>
+    <string name="fest_karva_chauth_d">Married women keep a nirjala fast from sunrise and break it after sighting the moon and offering arghya.</string>
+    <string name="fest_ahoi_ashtami">Ahoi Ashtami</string>
+    <string name="fest_ahoi_ashtami_d">Mothers fast for their children\'s wellbeing and break the fast on sighting the stars.</string>
+    <string name="fest_dhanteras">Dhanteras</string>
+    <string name="fest_dhanteras_d">Dhanvantari Jayanti and the first day of Deepavali. Light the Yama deepa and bring home new metal or utensils.</string>
+    <string name="fest_narak_chaturdashi">Narak Chaturdashi · Choti Diwali</string>
+    <string name="fest_narak_chaturdashi_d">Abhyanga snan before sunrise remembers Krishna\'s victory over Narakasura.</string>
+    <string name="fest_diwali">Diwali · Lakshmi Puja</string>
+    <string name="fest_diwali_d">The festival of lights. Lakshmi and Ganesha are worshipped in pradosh kaal; diyas welcome prosperity and dispel darkness. Kali Puja in Bengal.</string>
+    <string name="fest_govardhan">Govardhan Puja · Annakut</string>
+    <string name="fest_govardhan_d">Krishna lifted Govardhan hill to shelter Vraja. A mountain of food (Annakut) is offered; Gujarati New Year.</string>
+    <string name="fest_bhai_dooj">Bhai Dooj</string>
+    <string name="fest_bhai_dooj_d">Yama Dwitiya — sisters apply tilak and pray for their brothers\' long life.</string>
+    <string name="fest_chhath">Chhath Puja</string>
+    <string name="fest_chhath_d">Worship of Surya and Chhathi Maiya with arghya to the setting and rising sun, kept with a rigorous 36-hour fast.</string>
+    <string name="fest_kartik_purnima">Kartik Purnima · Dev Deepawali</string>
+    <string name="fest_kartik_purnima_d">Gods are said to celebrate Diwali on the ghats of Kashi; a holy dip and lamp offerings. Guru Nanak Jayanti too.</string>
+    <string name="fest_vivah_panchami">Vivah Panchami</string>
+    <string name="fest_vivah_panchami_d">Celebrates the wedding of Shri Ram and Sita.</string>
+    <string name="fest_dattatreya_jayanti">Dattatreya Jayanti</string>
+    <string name="fest_dattatreya_jayanti_d">Birth of Lord Dattatreya, the combined form of Brahma, Vishnu and Shiva.</string>
+    <string name="fest_mauni_amavasya">Mauni Amavasya</string>
+    <string name="fest_mauni_amavasya_d">A day of silence (mauna) and holy dips, especially at the Triveni Sangam.</string>
+    <string name="fest_vasant_panchami">Vasant Panchami · Saraswati Puja</string>
+    <string name="fest_vasant_panchami_d">Spring arrives. Saraswati is worshipped in yellow; children begin learning their letters.</string>
+    <string name="fest_ratha_saptami">Ratha Saptami</string>
+    <string name="fest_ratha_saptami_d">Surya Jayanti — the Sun turns his chariot northward. Bathe at sunrise and offer arghya.</string>
+    <string name="fest_maha_shivaratri">Maha Shivaratri</string>
+    <string name="fest_maha_shivaratri_d">The great night of Shiva. Fast, keep vigil, chant Om Namah Shivaya and offer bilva, milk and water to the lingam in four prahars.</string>
+    <string name="fest_holika_dahan">Holika Dahan</string>
+    <string name="fest_holika_dahan_d">The bonfire recalls Prahlada\'s protection and Holika\'s burning — the triumph of devotion over arrogance.</string>
+    <string-array name="tithi">
+        <item>Pratipada</item>
+        <item>Dwitiya</item>
+        <item>Tritiya</item>
+        <item>Chaturthi</item>
+        <item>Panchami</item>
+        <item>Shashthi</item>
+        <item>Saptami</item>
+        <item>Ashtami</item>
+        <item>Navami</item>
+        <item>Dashami</item>
+        <item>Ekadashi</item>
+        <item>Dwadashi</item>
+        <item>Trayodashi</item>
+        <item>Chaturdashi</item>
+        <item>Purnima</item>
+        <item>Amavasya</item>
+    </string-array>
+    <string-array name="paksha">
+        <item>Shukla</item>
+        <item>Krishna</item>
+    </string-array>
+    <string-array name="nakshatra">
+        <item>Ashwini</item>
+        <item>Bharani</item>
+        <item>Krittika</item>
+        <item>Rohini</item>
+        <item>Mrigashira</item>
+        <item>Ardra</item>
+        <item>Punarvasu</item>
+        <item>Pushya</item>
+        <item>Ashlesha</item>
+        <item>Magha</item>
+        <item>Purva Phalguni</item>
+        <item>Uttara Phalguni</item>
+        <item>Hasta</item>
+        <item>Chitra</item>
+        <item>Swati</item>
+        <item>Vishakha</item>
+        <item>Anuradha</item>
+        <item>Jyeshtha</item>
+        <item>Mula</item>
+        <item>Purva Ashadha</item>
+        <item>Uttara Ashadha</item>
+        <item>Shravana</item>
+        <item>Dhanishtha</item>
+        <item>Shatabhisha</item>
+        <item>Purva Bhadrapada</item>
+        <item>Uttara Bhadrapada</item>
+        <item>Revati</item>
+    </string-array>
+    <string-array name="yoga">
+        <item>Vishkambha</item>
+        <item>Priti</item>
+        <item>Ayushman</item>
+        <item>Saubhagya</item>
+        <item>Shobhana</item>
+        <item>Atiganda</item>
+        <item>Sukarma</item>
+        <item>Dhriti</item>
+        <item>Shula</item>
+        <item>Ganda</item>
+        <item>Vriddhi</item>
+        <item>Dhruva</item>
+        <item>Vyaghata</item>
+        <item>Harshana</item>
+        <item>Vajra</item>
+        <item>Siddhi</item>
+        <item>Vyatipata</item>
+        <item>Variyana</item>
+        <item>Parigha</item>
+        <item>Shiva</item>
+        <item>Siddha</item>
+        <item>Sadhya</item>
+        <item>Shubha</item>
+        <item>Shukla</item>
+        <item>Brahma</item>
+        <item>Indra</item>
+        <item>Vaidhriti</item>
+    </string-array>
+    <string-array name="karana">
+        <item>Bava</item>
+        <item>Balava</item>
+        <item>Kaulava</item>
+        <item>Taitila</item>
+        <item>Garaja</item>
+        <item>Vanija</item>
+        <item>Vishti (Bhadra)</item>
+        <item>Kimstughna</item>
+        <item>Shakuni</item>
+        <item>Chatushpada</item>
+        <item>Naga</item>
+    </string-array>
+    <string-array name="rashi">
+        <item>Mesha</item>
+        <item>Vrishabha</item>
+        <item>Mithuna</item>
+        <item>Karka</item>
+        <item>Simha</item>
+        <item>Kanya</item>
+        <item>Tula</item>
+        <item>Vrishchika</item>
+        <item>Dhanu</item>
+        <item>Makara</item>
+        <item>Kumbha</item>
+        <item>Meena</item>
+    </string-array>
+    <string-array name="lunar_month">
+        <item>Chaitra</item>
+        <item>Vaishakha</item>
+        <item>Jyeshtha</item>
+        <item>Ashadha</item>
+        <item>Shravana</item>
+        <item>Bhadrapada</item>
+        <item>Ashwin</item>
+        <item>Kartika</item>
+        <item>Margashirsha</item>
+        <item>Pausha</item>
+        <item>Magha</item>
+        <item>Phalguna</item>
+    </string-array>
+    <string-array name="vara">
+        <item>Ravivara</item>
+        <item>Somavara</item>
+        <item>Mangalavara</item>
+        <item>Budhavara</item>
+        <item>Guruvara</item>
+        <item>Shukravara</item>
+        <item>Shanivara</item>
+    </string-array>
+    <string-array name="graha">
+        <item>Surya</item>
+        <item>Chandra</item>
+        <item>Mangala</item>
+        <item>Budha</item>
+        <item>Guru</item>
+        <item>Shukra</item>
+        <item>Shani</item>
+    </string-array>
+    <string-array name="graha_mantra">
+        <item>Om Suryaya Namah</item>
+        <item>Om Somaya Namah</item>
+        <item>Om Angarakaya Namah</item>
+        <item>Om Budhaya Namah</item>
+        <item>Om Brihaspataye Namah</item>
+        <item>Om Shukraya Namah</item>
+        <item>Om Shanaischaraya Namah</item>
+    </string-array>
+    <string-array name="ekadashi">
+        <item>Kamada</item>
+        <item>Varuthini</item>
+        <item>Mohini</item>
+        <item>Apara</item>
+        <item>Nirjala</item>
+        <item>Yogini</item>
+        <item>Devshayani</item>
+        <item>Kamika</item>
+        <item>Shravana Putrada</item>
+        <item>Aja</item>
+        <item>Parivartini</item>
+        <item>Indira</item>
+        <item>Papankusha</item>
+        <item>Rama</item>
+        <item>Prabodhini (Dev Uthani)</item>
+        <item>Utpanna</item>
+        <item>Mokshada</item>
+        <item>Saphala</item>
+        <item>Pausha Putrada</item>
+        <item>Shattila</item>
+        <item>Jaya</item>
+        <item>Vijaya</item>
+        <item>Amalaki</item>
+        <item>Papmochani</item>
+        <item>Padmini</item>
+        <item>Parama</item>
+    </string-array>
+    <string-array name="navadurga">
+        <item>Shailaputri</item>
+        <item>Brahmacharini</item>
+        <item>Chandraghanta</item>
+        <item>Kushmanda</item>
+        <item>Skandamata</item>
+        <item>Katyayani</item>
+        <item>Kalaratri</item>
+        <item>Mahagauri</item>
+        <item>Siddhidatri</item>
+    </string-array>
+    <string-array name="house_ordinal">
+        <item>1st</item>
+        <item>2nd</item>
+        <item>3rd</item>
+        <item>4th</item>
+        <item>5th</item>
+        <item>6th</item>
+        <item>7th</item>
+        <item>8th</item>
+        <item>9th</item>
+        <item>10th</item>
+        <item>11th</item>
+        <item>12th</item>
+    </string-array>
+    <string-array name="place_name">
+        <item>Ujjain</item>
+        <item>New Delhi</item>
+        <item>Mumbai</item>
+        <item>Varanasi</item>
+        <item>Kolkata</item>
+        <item>Chennai</item>
+        <item>Bengaluru</item>
+        <item>Hyderabad</item>
+        <item>Ahmedabad</item>
+        <item>Pune</item>
+        <item>Jaipur</item>
+        <item>Haridwar</item>
+        <item>Kathmandu</item>
+        <item>London</item>
+        <item>New York</item>
+        <item>Toronto</item>
+        <item>Dubai</item>
+        <item>Singapore</item>
+        <item>Sydney</item>
+    </string-array>
+    <string-array name="place_region">
+        <item>Madhya Pradesh</item>
+        <item>Delhi</item>
+        <item>Maharashtra</item>
+        <item>Uttar Pradesh</item>
+        <item>West Bengal</item>
+        <item>Tamil Nadu</item>
+        <item>Karnataka</item>
+        <item>Telangana</item>
+        <item>Gujarat</item>
+        <item>Maharashtra</item>
+        <item>Rajasthan</item>
+        <item>Uttarakhand</item>
+        <item>Nepal</item>
+        <item>United Kingdom</item>
+        <item>United States</item>
+        <item>Canada</item>
+        <item>UAE</item>
+        <item>Singapore</item>
+        <item>Australia</item>
+    </string-array>
+    <string-array name="ai_suggestions">
+        <item>What’s today’s tithi?</item>
+        <item>How do I do Ganesh puja?</item>
+        <item>When is Diwali?</item>
+        <item>Meaning of Gayatri mantra</item>
+        <item>Ekadashi fasting rules</item>
+        <item>What is Brahma muhurta?</item>
+    </string-array>
+    <string-array name="rashi_western" translatable="false">
+        <item>Aries</item>
+        <item>Taurus</item>
+        <item>Gemini</item>
+        <item>Cancer</item>
+        <item>Leo</item>
+        <item>Virgo</item>
+        <item>Libra</item>
+        <item>Scorpio</item>
+        <item>Sagittarius</item>
+        <item>Capricorn</item>
+        <item>Aquarius</item>
+        <item>Pisces</item>
+    </string-array>
+    <plurals name="in_days">
+        <item quantity="one">in %d day</item>
+        <item quantity="other">in %d days</item>
+    </plurals>
 </resources>

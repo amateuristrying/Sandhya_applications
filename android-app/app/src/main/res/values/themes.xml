@@ -1,5 +1,6 @@
 <resources>
-    <style name="Theme.Sandhya" parent="android:Theme.Material.Light.NoActionBar">
+    <!-- AppCompat parent: MainActivity is an AppCompatActivity so per-app language works on every API level. -->
+    <style name="Theme.Sandhya" parent="Theme.AppCompat.Light.NoActionBar">
         <item name="android:windowBackground">@color/paper</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>

@@ -1,62 +1,66 @@
 package com.sandhya.app.data
 
+import androidx.annotation.StringRes
+import com.sandhya.app.R
+
 /**
  * Placeholder devotional tracks for the alarm picker. No audio ships yet — licensed
  * recordings will replace these (see the React app's PHASE_1_STATUS "Waiting on content").
  */
-data class Song(val id: String, val title: String, val subtitle: String, val minutes: String)
+data class Song(val id: String, @StringRes val title: Int, @StringRes val subtitle: Int, val minutes: String)
 
 val SONGS = listOf(
-    Song("gayatri", "Gayatri Mantra", "Morning raga · 108 chants", "11:20"),
-    Song("bells", "Temple Bells at Dawn", "Ghanta & conch, ambient", "6:05"),
-    Song("suprabhatam", "Venkatesa Suprabhatam", "Awakening hymn", "20:14"),
-    Song("shiva_dhun", "Om Namah Shivaya", "Slow dhun with tanpura", "9:48"),
-    Song("hanuman", "Hanuman Chalisa", "40 verses of courage", "8:31"),
-    Song("mrityunjaya", "Mahamrityunjaya Mantra", "Healing chant", "12:00"),
-    Song("flute", "Krishna's Flute — Prabhat", "Bansuri in Raag Bhairav", "7:42"),
-    Song("vishnu", "Vishnu Sahasranama", "Thousand names", "24:10"),
+    Song("gayatri", R.string.song_gayatri, R.string.song_gayatri_sub, "11:20"),
+    Song("bells", R.string.song_bells, R.string.song_bells_sub, "6:05"),
+    Song("suprabhatam", R.string.song_suprabhatam, R.string.song_suprabhatam_sub, "20:14"),
+    Song("shiva_dhun", R.string.song_shiva_dhun, R.string.song_shiva_dhun_sub, "9:48"),
+    Song("hanuman", R.string.song_hanuman, R.string.song_hanuman_sub, "8:31"),
+    Song("mrityunjaya", R.string.song_mrityunjaya, R.string.song_mrityunjaya_sub, "12:00"),
+    Song("flute", R.string.song_flute, R.string.song_flute_sub, "7:42"),
+    Song("vishnu", R.string.song_vishnu, R.string.song_vishnu_sub, "24:10"),
 )
 
-/** Vedic weekday lords and their traditional colours, offerings and mantras. */
-data class Graha(val name: String, val dev: String, val colors: List<Pair<String, Long>>, val seva: String, val mantra: String, val number: Int)
+/**
+ * Vedic weekday lords and their traditional colours, offerings and mantras. [graha] indexes R.array.graha and
+ * R.array.graha_mantra (0 Surya … 6 Shani); [dev] is the Devanagari name shown beside it in the English UI.
+ */
+data class Graha(val graha: Int, val dev: String, val colors: List<Pair<Int, Long>>, @StringRes val seva: Int, val number: Int)
 
 val DAY_LORD = mapOf(
-    java.time.DayOfWeek.SUNDAY to Graha("Surya", "सूर्य", listOf("Saffron" to 0xFFE07B1F, "Ruby red" to 0xFFB3262E),
-        "Offer water (arghya) to the rising sun from a copper vessel and greet your father or an elder.", "Om Suryaya Namah", 1),
-    java.time.DayOfWeek.MONDAY to Graha("Chandra", "चन्द्र", listOf("White" to 0xFFF7F3EA, "Silver" to 0xFFB9BCC2),
-        "Pour milk or water on a Shivling and give white rice or milk to someone in need.", "Om Somaya Namah", 2),
-    java.time.DayOfWeek.TUESDAY to Graha("Mangala", "मंगल", listOf("Red" to 0xFFB8322A, "Coral" to 0xFFE2725B),
-        "Recite the Hanuman Chalisa and donate red lentils (masoor dal).", "Om Angarakaya Namah", 9),
-    java.time.DayOfWeek.WEDNESDAY to Graha("Budha", "बुध", listOf("Green" to 0xFF3F7A4A, "Emerald" to 0xFF2E8B57),
-        "Feed fresh green grass to a cow and offer durva to Ganesha.", "Om Budhaya Namah", 5),
-    java.time.DayOfWeek.THURSDAY to Graha("Guru", "गुरु", listOf("Yellow" to 0xFFE8B931, "Turmeric" to 0xFFD9A21B),
-        "Offer chana dal and jaggery, water a banana plant, and thank a teacher.", "Om Brihaspataye Namah", 3),
-    java.time.DayOfWeek.FRIDAY to Graha("Shukra", "शुक्र", listOf("Pastel pink" to 0xFFF2B8C6, "Ivory" to 0xFFF4EBD9),
-        "Offer kheer or white sweets to young girls and feed a cow a roti.", "Om Shukraya Namah", 6),
-    java.time.DayOfWeek.SATURDAY to Graha("Shani", "शनि", listOf("Navy blue" to 0xFF1F2E56, "Black" to 0xFF1B1B1B),
-        "Feed a stray dog (a black one is traditional), light a mustard-oil lamp under a peepal tree, and help someone who labours.", "Om Shanaischaraya Namah", 8),
+    java.time.DayOfWeek.SUNDAY to Graha(0, "सूर्य", listOf(R.string.colour_saffron to 0xFFE07B1F, R.string.colour_ruby_red to 0xFFB3262E), R.string.seva_sun, 1),
+    java.time.DayOfWeek.MONDAY to Graha(1, "चन्द्र", listOf(R.string.colour_white to 0xFFF7F3EA, R.string.colour_silver to 0xFFB9BCC2), R.string.seva_mon, 2),
+    java.time.DayOfWeek.TUESDAY to Graha(2, "मंगल", listOf(R.string.colour_red to 0xFFB8322A, R.string.colour_coral to 0xFFE2725B), R.string.seva_tue, 9),
+    java.time.DayOfWeek.WEDNESDAY to Graha(3, "बुध", listOf(R.string.colour_green to 0xFF3F7A4A, R.string.colour_emerald to 0xFF2E8B57), R.string.seva_wed, 5),
+    java.time.DayOfWeek.THURSDAY to Graha(4, "गुरु", listOf(R.string.colour_yellow to 0xFFE8B931, R.string.colour_turmeric to 0xFFD9A21B), R.string.seva_thu, 3),
+    java.time.DayOfWeek.FRIDAY to Graha(5, "शुक्र", listOf(R.string.colour_pastel_pink to 0xFFF2B8C6, R.string.colour_ivory to 0xFFF4EBD9), R.string.seva_fri, 6),
+    java.time.DayOfWeek.SATURDAY to Graha(6, "शनि", listOf(R.string.colour_navy_blue to 0xFF1F2E56, R.string.colour_black to 0xFF1B1B1B), R.string.seva_sat, 8),
 )
 
-/** Ruling planet of each rashi (Mesha → Meena) with its colour. */
+/** Ruling planet of each rashi (Mesha → Meena), as an R.array.graha index, with its colour. */
 val RASHI_LORD = listOf(
-    "Mangala" to ("Red" to 0xFFB8322A), "Shukra" to ("White" to 0xFFF4EBD9), "Budha" to ("Green" to 0xFF3F7A4A),
-    "Chandra" to ("Silver" to 0xFFB9BCC2), "Surya" to ("Saffron" to 0xFFE07B1F), "Budha" to ("Green" to 0xFF3F7A4A),
-    "Shukra" to ("Pink" to 0xFFF2B8C6), "Mangala" to ("Maroon" to 0xFF7A1E24), "Guru" to ("Yellow" to 0xFFE8B931),
-    "Shani" to ("Blue" to 0xFF1F2E56), "Shani" to ("Blue" to 0xFF1F2E56), "Guru" to ("Yellow" to 0xFFE8B931),
+    2 to (R.string.colour_red to 0xFFB8322A), 5 to (R.string.colour_white to 0xFFF4EBD9), 3 to (R.string.colour_green to 0xFF3F7A4A),
+    1 to (R.string.colour_silver to 0xFFB9BCC2), 0 to (R.string.colour_saffron to 0xFFE07B1F), 3 to (R.string.colour_green to 0xFF3F7A4A),
+    5 to (R.string.colour_pink to 0xFFF2B8C6), 2 to (R.string.colour_maroon to 0xFF7A1E24), 4 to (R.string.colour_yellow to 0xFFE8B931),
+    6 to (R.string.colour_blue to 0xFF1F2E56), 6 to (R.string.colour_blue to 0xFF1F2E56), 4 to (R.string.colour_yellow to 0xFFE8B931),
 )
+
+enum class Verdict(@StringRes val label: Int) {
+    FAVOURABLE(R.string.verdict_favourable), MIXED(R.string.verdict_mixed),
+    GENTLE_CAUTION(R.string.verdict_gentle_caution), CAUTION(R.string.verdict_caution)
+}
 
 /** Chandra bala — the transiting Moon counted from one's own rashi. Favourable: 1, 3, 6, 7, 10, 11. */
 val CHANDRA_BALA = mapOf(
-    1 to ("Favourable" to "The Moon is in your own sign — good for beginnings and devotion."),
-    2 to ("Mixed" to "Guard speech and spending; a quiet day for family and accounts."),
-    3 to ("Favourable" to "Courage and initiative are supported — a good day for effort and travel."),
-    4 to ("Gentle caution" to "Mind may feel restless; keep to home, mother and simple routines."),
-    5 to ("Mixed" to "Avoid hasty decisions; study, prayer and creative work go well."),
-    6 to ("Favourable" to "Obstacles yield; good for health routines and clearing pending work."),
-    7 to ("Favourable" to "Partnerships and meetings are supported."),
-    8 to ("Caution" to "Chandrashtama — postpone new ventures, avoid arguments and rest well."),
-    9 to ("Mixed" to "Seek blessings of elders; charity is especially meritorious."),
-    10 to ("Favourable" to "Work and responsibilities flow; act with confidence."),
-    11 to ("Favourable" to "Gains and good news; share sweets and gratitude."),
-    12 to ("Gentle caution" to "Expenses and fatigue; meditate, sleep early and give in charity."),
+    1 to (Verdict.FAVOURABLE to R.string.cb_1),
+    2 to (Verdict.MIXED to R.string.cb_2),
+    3 to (Verdict.FAVOURABLE to R.string.cb_3),
+    4 to (Verdict.GENTLE_CAUTION to R.string.cb_4),
+    5 to (Verdict.MIXED to R.string.cb_5),
+    6 to (Verdict.FAVOURABLE to R.string.cb_6),
+    7 to (Verdict.FAVOURABLE to R.string.cb_7),
+    8 to (Verdict.CAUTION to R.string.cb_8),
+    9 to (Verdict.MIXED to R.string.cb_9),
+    10 to (Verdict.FAVOURABLE to R.string.cb_10),
+    11 to (Verdict.FAVOURABLE to R.string.cb_11),
+    12 to (Verdict.GENTLE_CAUTION to R.string.cb_12),
 )

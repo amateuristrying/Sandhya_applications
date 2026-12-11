@@ -1,5 +1,9 @@
 package com.sandhya.app.astro
 
+import com.sandhya.app.R
+import com.sandhya.app.l10n.Loc
+import com.sandhya.app.l10n.Term
+import com.sandhya.app.l10n.Txt
 import java.time.DayOfWeek
 import java.time.Duration
 import java.time.LocalDate
@@ -10,6 +14,9 @@ import kotlin.math.floor
 
 data class Place(val id: String, val name: String, val region: String, val lat: Double, val lon: Double, val zone: String) {
     val zoneId: ZoneId get() = ZoneId.of(zone)
+    /** City and region in the app language (R.array.place_name / place_region follow the order of [PLACES]). */
+    val nameLoc: Loc get() = Term(R.array.place_name, PLACES.indexOfFirst { it.id == id })
+    val regionLoc: Loc get() = Term(R.array.place_region, PLACES.indexOfFirst { it.id == id })
 }
 
 val PLACES = listOf(
@@ -37,16 +44,18 @@ val PLACES = listOf(
 /** An amānta lunar month: new moon to new moon. index 0 = Chaitra. */
 data class LunarMonth(val startJd: Double, val endJd: Double, val index: Int, val adhika: Boolean) {
     val name: String get() = (if (adhika) "Adhika " else "") + Names.MONTHS[index]
+    val loc: Loc get() = Names.monthLoc(index, adhika)
 }
 
 enum class ObsKind { FESTIVAL, VRAT, EKADASHI, SANKRANTI, MONTHLY }
 
+/** A festival or vrat. [name] and [description] are resolved in the app language when shown. */
 data class Observance(
     val key: String,
-    val name: String,
+    val name: Loc,
     val date: LocalDate,
     val kind: ObsKind,
-    val description: String,
+    val description: Loc,
     val fasting: Boolean = false,
 )
 
@@ -63,6 +72,7 @@ data class DayPanchang(
     val nakshatraEnds: ZonedDateTime,
     val yoga: Int,
     val karana: String,
+    val karanaIndex: Int,
     val month: LunarMonth,        // amānta month at sunrise
     val moonIllumination: Double,
     val waxing: Boolean,
@@ -82,6 +92,13 @@ data class DayPanchang(
     val purnimantaMonthName: String
         get() = if (tithi > 15 && !month.adhika) Names.MONTHS[(month.index + 1) % 12] else month.name
     val headline: String get() = "$paksha $tithiName".let { if (tithi == 15 || tithi == 30) tithiName else it }
+
+    // Same values in the app language's script.
+    val headlineLoc: Loc get() = Names.headlineLoc(tithi)
+    val pakshaLoc: Loc get() = Names.pakshaLoc(tithi)
+    val purnimantaMonthLoc: Loc
+        get() = if (tithi > 15 && !month.adhika) Names.monthLoc((month.index + 1) % 12) else month.loc
+    fun monthLoc(purnimanta: Boolean): Loc = if (purnimanta) purnimantaMonthLoc else month.loc
 }
 
 /**
@@ -185,6 +202,7 @@ class PanchangEngine(val place: Place) {
             nakshatra = nak, nakshatraEnds = zdt(nakshatraEnd(rise)),
             yoga = yoga,
             karana = Names.karana(floor(elong / 6).toInt()),
+            karanaIndex = Names.karanaIndex(floor(elong / 6).toInt()),
             month = month,
             moonIllumination = Astro.illumination(rise),
             waxing = elong < 180,
@@ -264,8 +282,8 @@ class PanchangEngine(val place: Place) {
         return if (s < rise) civilDate(s).minusDays(1) else civilDate(s)
     }
 
-    fun durationText(a: ZonedDateTime, b: ZonedDateTime): String {
+    fun durationText(a: ZonedDateTime, b: ZonedDateTime): Loc {
         val m = Duration.between(a, b).toMinutes()
-        return "${m / 60}h ${m % 60}m"
+        return Txt(R.string.duration_hm, m / 60, m % 60)
     }
 }

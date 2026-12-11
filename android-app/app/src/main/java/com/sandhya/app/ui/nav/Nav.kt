@@ -13,14 +13,16 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import com.sandhya.app.ui.motion.Ease
 
 enum class Route { WELCOME, SIGNUP, HOME, ALARMS, ASTRO, FASTING, AI, SETTINGS }
 
-class Navigator(start: Route) {
-    var stack by mutableStateOf(listOf(start)); private set
+class Navigator(initial: List<Route>) {
+    constructor(start: Route) : this(listOf(start))
+    var stack by mutableStateOf(initial); private set
     var forward by mutableStateOf(true); private set
     val current: Route get() = stack.last()
     fun push(r: Route) { forward = true; stack = stack + r }
@@ -28,8 +30,11 @@ class Navigator(start: Route) {
     fun reset(r: Route) { forward = r == Route.HOME; stack = listOf(r) }
 }
 
+/** Saved across Activity recreation (a language change recreates it), so the user stays on the same screen. */
 @Composable
-fun rememberNavigator(start: Route) = remember { Navigator(start) }
+fun rememberNavigator(start: Route) = rememberSaveable(
+    saver = Saver<Navigator, List<String>>(save = { n -> n.stack.map { it.name } }, restore = { names -> Navigator(names.map(Route::valueOf)) })
+) { Navigator(start) }
 
 /** Page transitions: a soft shared-axis slide with cross-fade; entering Home blooms in from 92%. */
 @Composable

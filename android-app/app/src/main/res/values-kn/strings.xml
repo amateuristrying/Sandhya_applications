@@ -1,0 +1,662 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="emblem_cd">ಸಂಧ್ಯಾ ಲಾಂಛನ</string>
+    <string name="language">ಭಾಷೆ</string>
+    <string name="language_sub">ಸಂಧ್ಯಾ ಯಾವ ಭಾಷೆಯಲ್ಲಿ ಮಾತನಾಡಬೇಕು ಎಂದು ಆರಿಸಿ</string>
+    <string name="language_system">ಫೋನ್‌ನ ಭಾಷೆ</string>
+    <string name="language_note">ತಿಥಿ, ನಕ್ಷತ್ರ, ಹಬ್ಬಗಳು ಮತ್ತು ಮಂತ್ರಗಳ ಸಂಸ್ಕೃತ ಹೆಸರುಗಳನ್ನು ನಿಮ್ಮ ಭಾಷೆಯ ಲಿಪಿಯಲ್ಲಿ ಬರೆಯಲಾಗುತ್ತದೆ.</string>
+    <string name="language_action">ಭಾಷೆ ಬದಲಿಸಿ</string>
+    <string name="welcome_tagline">ಶಾಂತಿಯನ್ನು ಕಂಡುಕೊಳ್ಳಿ. ನಿಮ್ಮೊಳಗೇ.</string>
+    <string name="welcome_continue">ಇಮೇಲ್ ಅಥವಾ ಫೋನ್ ಮೂಲಕ ಮುಂದುವರಿಯಿರಿ</string>
+    <string name="welcome_privacy">ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಈ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತದೆ.</string>
+    <string name="help_title">ಸಂಧ್ಯಾ ಎಂದರೇನು?</string>
+    <string name="help_body">ಸಂಧ್ಯಾ ಎಂದರೆ ಕಾಲಗಳ ಸಂಗಮ — ಬೆಳಗು, ಮಧ್ಯಾಹ್ನ ಮತ್ತು ಸಂಜೆ — ದಿನ ಸ್ವಲ್ಪ ನಿಂತು, ಪ್ರಾರ್ಥನೆ ಸಹಜವಾಗಿ ಬರುವ ಸಮಯ. ಈ ಆ್ಯಪ್ ನಿಮ್ಮ ಹಿಂದೂ ಪಂಚಾಂಗವನ್ನು ಹತ್ತಿರ ಇಡುತ್ತದೆ: ಪ್ರತಿ ತಿಥಿ, ನಕ್ಷತ್ರ, ಹಬ್ಬ ಮತ್ತು ವ್ರತ — ನಿಮ್ಮ ಊರಿಗಾಗಿ ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲೇ ಲೆಕ್ಕಿಸಲಾಗಿದೆ.</string>
+    <string name="help_f1">ಪಂಚಾಂಗ ಮತ್ತು ಹಬ್ಬಗಳ ಕ್ಯಾಲೆಂಡರ್</string>
+    <string name="help_f2">ಬ್ರಾಹ್ಮೀ ಮುಹೂರ್ತದಲ್ಲಿ ಭಕ್ತಿನಾದದೊಂದಿಗೆ ಏಳಿ</string>
+    <string name="help_f3">ನಿಮ್ಮ ರಾಶಿಗೆ ದಿನದ ಬಣ್ಣ ಮತ್ತು ಸೇವೆ</string>
+    <string name="help_f4">ಏಕಾದಶಿ ಮತ್ತು ಪ್ರತಿ ವ್ರತದ ಲೆಕ್ಕ</string>
+    <string name="help_f5">ಪೂಜೆ ಮತ್ತು ಮಂತ್ರಗಳ ಬಗ್ಗೆ ಸಂಧ್ಯಾಳನ್ನು ಕೇಳಿ</string>
+    <string name="signup_title">ನಿಮ್ಮ ಸಾಧನೆಯನ್ನು\nಆರಂಭಿಸಿ</string>
+    <string name="signup_sub">ಸಂಧ್ಯಾಗೆ ಬೇಕಿರುವುದು ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ನಿಮ್ಮನ್ನು ಸಂಪರ್ಕಿಸುವ ಒಂದು ದಾರಿ ಮಾತ್ರ.</string>
+    <string name="email">ಇಮೇಲ್</string>
+    <string name="phone">ಫೋನ್</string>
+    <string name="name">ಹೆಸರು</string>
+    <string name="your_name">ನಿಮ್ಮ ಹೆಸರು</string>
+    <string name="name_hint">ಉದಾ. ಅನನ್ಯಾ ಶರ್ಮಾ</string>
+    <string name="mobile_number">ಮೊಬೈಲ್ ಸಂಖ್ಯೆ</string>
+    <string name="err_name">ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರು ತಿಳಿಸಿ.</string>
+    <string name="err_email">ಈ ಇಮೇಲ್ ಸರಿಯಾಗಿ ಕಾಣುತ್ತಿಲ್ಲ.</string>
+    <string name="err_phone">10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ನಮೂದಿಸಿ.</string>
+    <string name="enter_sandhya">ಸಂಧ್ಯಾಗೆ ಪ್ರವೇಶಿಸಿ</string>
+    <string name="signup_privacy">ಪಾಸ್‌ವರ್ಡ್ ಇಲ್ಲ, ಟ್ರ್ಯಾಕಿಂಗ್ ಇಲ್ಲ — ನಿಮ್ಮ ವಿವರಗಳು ಈ ಫೋನ್‌ನಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತವೆ.</string>
+    <string name="namaste">ನಮಸ್ಕಾರ,</string>
+    <string name="friend">ಸ್ನೇಹಿತರೇ</string>
+    <string name="nav_alarms">ಅಲಾರಾಂಗಳು</string>
+    <string name="nav_alarms_sub">ಭಕ್ತಿಯೊಂದಿಗೆ ಎಚ್ಚರಗೊಳ್ಳಿ</string>
+    <string name="nav_astro">ಜ್ಯೋತಿಷ ಯೋಜನೆ</string>
+    <string name="nav_astro_sub">ಇಂದಿನ ಬಣ್ಣ ಮತ್ತು ಸೇವೆ</string>
+    <string name="nav_fasting">ಉಪವಾಸ ದಾಖಲೆ</string>
+    <string name="nav_fasting_sub">ಏಕಾದಶಿ, ವ್ರತಗಳು, ಪಾರಣೆ</string>
+    <string name="nav_ai">ಸಂಧ್ಯಾ AI ಜೊತೆ ಮಾತನಾಡಿ</string>
+    <string name="nav_ai_sub">ಪೂಜೆ, ಮಂತ್ರ, ಹಬ್ಬ</string>
+    <string name="nav_settings">ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
+    <string name="nav_settings_sub">ಪ್ರೊಫೈಲ್, ಥೀಮ್, ಭಾಷೆ, ಸ್ಥಳ</string>
+    <string name="sidebar_place">%s ಪಂಚಾಂಗ</string>
+    <string name="today">ಇಂದು</string>
+    <string name="vikram_samvat">ವಿಕ್ರಮ ಸಂವತ್ %s</string>
+    <string name="cell_shukla">ಶು%s</string>
+    <string name="cell_krishna">ಕೃ%s</string>
+    <string name="tithi_at_sunrise">ಸೂರ್ಯೋದಯದ ತಿಥಿ</string>
+    <string name="tithi_until">%1$s ವರೆಗೆ, ನಂತರ %2$s</string>
+    <string name="tithi_until_next_day">%1$s (ಮರುದಿನ) ವರೆಗೆ, ನಂತರ %2$s</string>
+    <string name="quiet_day">%s ಮಾಸ · ಸ್ಥಿರ ಸಾಧನೆಗೆ ಒಂದು ಶಾಂತ ದಿನ.</string>
+    <string name="panchang">ಪಂಚಾಂಗ</string>
+    <string name="lbl_nakshatra">ನಕ್ಷತ್ರ</string>
+    <string name="lbl_yoga">ಯೋಗ</string>
+    <string name="lbl_karana">ಕರಣ</string>
+    <string name="lbl_paksha">ಪಕ್ಷ</string>
+    <string name="lbl_lunar_month">ಚಾಂದ್ರ ಮಾಸ</string>
+    <string name="lbl_samvat">ಸಂವತ್</string>
+    <string name="lbl_moon_in">ಚಂದ್ರ ರಾಶಿ</string>
+    <string name="lbl_sun_in">ಸೂರ್ಯ ರಾಶಿ</string>
+    <string name="until_time">%s ವರೆಗೆ</string>
+    <string name="paksha_value">%s ಪಕ್ಷ</string>
+    <string name="month_purnimanta">%s (ಪೂರ್ಣಿಮಾಂತ)</string>
+    <string name="month_amanta">%s (ಅಮಾಂತ)</string>
+    <string name="samvat_vikram">ವಿಕ್ರಮ %s</string>
+    <string name="samvat_shaka">ಶಕ %s</string>
+    <string name="sun_muhurta">ಸೂರ್ಯ ಮತ್ತು ಮುಹೂರ್ತ</string>
+    <string name="lbl_sunrise">ಸೂರ್ಯೋದಯ</string>
+    <string name="lbl_sunset">ಸೂರ್ಯಾಸ್ತ</string>
+    <string name="lbl_brahma">ಬ್ರಾಹ್ಮೀ ಮುಹೂರ್ತ</string>
+    <string name="lbl_abhijit">ಅಭಿಜಿತ್</string>
+    <string name="lbl_rahu">ರಾಹು ಕಾಲ</string>
+    <string name="lbl_yamaganda">ಯಮಗಂಡ</string>
+    <string name="lbl_gulika">ಗುಳಿಕ</string>
+    <string name="lbl_day_length">ಹಗಲಿನ ಅವಧಿ</string>
+    <string name="duration_hm">%1$d ಗಂ %2$d ನಿ</string>
+    <string name="coming_up">ಮುಂಬರುವವು</string>
+    <string name="with_vrat">%s · ವ್ರತ</string>
+    <string name="calc_footer">%1$s (%2$s) ಗಾಗಿ ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ ಲೆಕ್ಕ · ಲಾಹಿರಿ ಅಯನಾಂಶ · ಉದಯ ತಿಥಿ</string>
+    <string name="tag_vrat">ವ್ರತ</string>
+    <string name="paksha_tithi">%1$s %2$s</string>
+    <string name="adhika_month">ಅಧಿಕ %s</string>
+    <string name="settings_title">ಸೆಟ್ಟಿಂಗ್‌ಗಳು</string>
+    <string name="settings_sub">ಸಂಧ್ಯಾಳನ್ನು ನಿಮ್ಮದಾಗಿಸಿಕೊಳ್ಳಿ</string>
+    <string name="appearance">ನೋಟ</string>
+    <string name="theme_light">ತಿಳಿ</string>
+    <string name="theme_dark">ಗಾಢ</string>
+    <string name="theme_system">ಸಿಸ್ಟಮ್</string>
+    <string name="location">ಸ್ಥಳ</string>
+    <string name="month_system">ಮಾಸ ಪದ್ಧತಿ</string>
+    <string name="month_system_desc">ಪೂರ್ಣಿಮಾಂತ (ಉತ್ತರ ಭಾರತ) ಪದ್ಧತಿಯಲ್ಲಿ ತಿಂಗಳು ಹುಣ್ಣಿಮೆಯಂದು ಮುಗಿಯುತ್ತದೆ; ಅಮಾಂತ (ದಕ್ಷಿಣ ಮತ್ತು ಪಶ್ಚಿಮ) ಪದ್ಧತಿಯಲ್ಲಿ ಅಮಾವಾಸ್ಯೆಯಂದು.</string>
+    <string name="purnimanta">ಪೂರ್ಣಿಮಾಂತ</string>
+    <string name="amanta">ಅಮಾಂತ</string>
+    <string name="notifications">ಅಧಿಸೂಚನೆಗಳು</string>
+    <string name="fest_reminders">ಹಬ್ಬ ಮತ್ತು ವ್ರತ ಜ್ಞಾಪನೆಗಳು</string>
+    <string name="fest_reminders_sub">ವ್ರತದ ದಿನಗಳಲ್ಲಿ %s ಕ್ಕೆ ಒಂದು ಸೌಮ್ಯ ಸೂಚನೆ</string>
+    <string name="connected_accounts">ಸಂಪರ್ಕಿತ ಖಾತೆಗಳು</string>
+    <string name="not_connected">ಸಂಪರ್ಕವಿಲ್ಲ</string>
+    <string name="edit">ಬದಲಿಸಿ</string>
+    <string name="connect">ಸಂಪರ್ಕಿಸಿ</string>
+    <string name="about">ಕುರಿತು</string>
+    <string name="about_body">ಸಂಧ್ಯಾ ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲೇ ಪಂಚಾಂಗವನ್ನು ಲೆಕ್ಕಿಸುತ್ತದೆ — ಮೀಯಸ್‌ರ Astronomical Algorithms ಪ್ರಕಾರ ಸೂರ್ಯ-ಚಂದ್ರರ ಸ್ಥಾನ, ಲಾಹಿರಿ ಅಯನಾಂಶ, ಸ್ಥಳೀಯ ಸೂರ್ಯೋದಯದ ತಿಥಿ, ಮತ್ತು ಹಬ್ಬಗಳನ್ನು ಅವುಗಳ ಶಾಸ್ತ್ರೀಯ ಕಾಲದ (ಸೂರ್ಯೋದಯ, ಮಧ್ಯಾಹ್ನ, ಪ್ರದೋಷ ಅಥವಾ ಮಧ್ಯರಾತ್ರಿ) ಪ್ರಕಾರ. ಪ್ರಾದೇಶಿಕ ಆಚರಣೆಗಳು ಬೇರೆಯಾಗಿರುತ್ತವೆ; ಸಂದೇಹವಿದ್ದರೆ ನಿಮ್ಮ ಕುಟುಂಬ ಸಂಪ್ರದಾಯವನ್ನು ಅನುಸರಿಸಿ.</string>
+    <string name="version">ಆವೃತ್ತಿ %s</string>
+    <string name="sign_out">ಸೈನ್ ಔಟ್</string>
+    <string name="your_profile">ನಿಮ್ಮ ಪ್ರೊಫೈಲ್</string>
+    <string name="save">ಉಳಿಸಿ</string>
+    <string name="panchang_location">ಪಂಚಾಂಗದ ಸ್ಥಳ</string>
+    <string name="panchang_location_sub">ಸೂರ್ಯೋದಯ — ಆದ್ದರಿಂದ ದಿನದ ತಿಥಿ — ನೀವು ಇರುವ ಸ್ಥಳವನ್ನು ಅವಲಂಬಿಸಿದೆ.</string>
+    <string name="connect_title">%s ಸಂಪರ್ಕಿಸಿ</string>
+    <string name="connect_body">ಹಬ್ಬದ ಶುಭಾಶಯಗಳು ಮತ್ತು ನಿಮ್ಮ ಸಾಧನೆಯ ನಿರಂತರತೆಯನ್ನು ಹಂಚಿಕೊಳ್ಳಲು ನಿಮ್ಮ ಹ್ಯಾಂಡಲ್ ಸೇರಿಸಿ. ಈ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ ಉಳಿಯುತ್ತದೆ.</string>
+    <string name="disconnect">ಸಂಪರ್ಕ ತೆಗೆಯಿರಿ</string>
+    <string name="sign_out_q">ಸೈನ್ ಔಟ್ ಮಾಡಬೇಕೆ?</string>
+    <string name="sign_out_body">ನಿಮ್ಮ ಪ್ರೊಫೈಲ್ ಈ ಫೋನ್‌ನಿಂದ ತೆಗೆಯಲ್ಪಡುತ್ತದೆ. ಅಲಾರಾಂಗಳು, ಉಪವಾಸದ ಇತಿಹಾಸ ಮತ್ತು ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಹಾಗೆಯೇ ಇರುತ್ತವೆ.</string>
+    <string name="alarms_title">ಅಲಾರಾಂಗಳು</string>
+    <string name="alarms_sub">ಭಕ್ತಿಯೊಂದಿಗೆ ದಿನವನ್ನು ಆರಂಭಿಸಿ</string>
+    <string name="default_alarm_label">ಪ್ರಾತಃ ಪ್ರಾರ್ಥನೆ</string>
+    <string name="sacred_tomorrow">ನಾಳೆಯ ಪವಿತ್ರ ಸಮಯಗಳು · %s</string>
+    <string name="lbl_sandhya_evening">ಸಂಧ್ಯಾ</string>
+    <string name="exact_title">ನಿಖರ ಸಮಯದ ಅಲಾರಾಂಗಳಿಗೆ ಅನುಮತಿ ನೀಡಿ</string>
+    <string name="exact_body">ಇದಿಲ್ಲದೆ Android ಕೆಲವು ನಿಮಿಷ ತಡವಾಗಿ ಬಾರಿಸಬಹುದು.</string>
+    <string name="open_settings">ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ</string>
+    <string name="your_alarms">ನಿಮ್ಮ ಅಲಾರಾಂಗಳು</string>
+    <string name="no_alarms">ಇನ್ನೂ ಅಲಾರಾಂಗಳಿಲ್ಲ</string>
+    <string name="no_alarms_hint">ಮೇಲಿನ ಪವಿತ್ರ ಸಮಯವನ್ನು ಒತ್ತಿ, ಅಥವಾ ನಿಮ್ಮದೇ ಸಮಯ ಹೊಂದಿಸಲು + ಒತ್ತಿ.</string>
+    <string name="tracks_note">ಪರವಾನಗಿ ಪಡೆದ ಭಕ್ತಿ ಧ್ವನಿಮುದ್ರಣಗಳು ಸೇರುವವರೆಗೆ ಇವು ಮಾದರಿ ಟ್ರ್ಯಾಕ್‌ಗಳು; ಈಗ ಅಲಾರಾಂಗಳು ನಿಮ್ಮ ಫೋನ್‌ನ ಅಲಾರಾಂ ಧ್ವನಿಯಲ್ಲಿ ಬಾರಿಸುತ್ತವೆ.</string>
+    <string name="in_hm">%1$d ಗಂ %2$d ನಿ ದಲ್ಲಿ</string>
+    <string name="in_m">%d ನಿ ದಲ್ಲಿ</string>
+    <string name="new_alarm">ಹೊಸ ಅಲಾರಾಂ</string>
+    <string name="edit_alarm">ಅಲಾರಾಂ ಬದಲಿಸಿ</string>
+    <string name="repeat">ಪುನರಾವರ್ತನೆ</string>
+    <string name="rings_once">ಒಮ್ಮೆ ಬಾರಿಸುತ್ತದೆ</string>
+    <string name="every_day">ಪ್ರತಿದಿನ</string>
+    <string name="selected_days">ಆಯ್ದ ದಿನಗಳು</string>
+    <string name="label">ಹೆಸರು</string>
+    <string name="wake_to">ಎಬ್ಬಿಸುವ ನಾದ</string>
+    <string name="save_alarm">ಅಲಾರಾಂ ಉಳಿಸಿ</string>
+    <string name="preview">ಮುನ್ನೋಟ</string>
+    <string name="song_gayatri">ಗಾಯತ್ರೀ ಮಂತ್ರ</string>
+    <string name="song_gayatri_sub">ಬೆಳಗಿನ ರಾಗ · 108 ಜಪ</string>
+    <string name="song_bells">ಮುಂಜಾನೆಯ ದೇವಾಲಯದ ಗಂಟೆಗಳು</string>
+    <string name="song_bells_sub">ಗಂಟೆ ಮತ್ತು ಶಂಖ, ಪರಿಸರ ಧ್ವನಿ</string>
+    <string name="song_suprabhatam">ವೆಂಕಟೇಶ ಸುಪ್ರಭಾತ</string>
+    <string name="song_suprabhatam_sub">ಜಾಗರಣ ಸ್ತೋತ್ರ</string>
+    <string name="song_shiva_dhun">ಓಂ ನಮಃ ಶಿವಾಯ</string>
+    <string name="song_shiva_dhun_sub">ತಂಬೂರಿಯೊಂದಿಗೆ ನಿಧಾನ ಧುನ್</string>
+    <string name="song_hanuman">ಹನುಮಾನ್ ಚಾಲೀಸಾ</string>
+    <string name="song_hanuman_sub">ಧೈರ್ಯದ 40 ಪದ್ಯಗಳು</string>
+    <string name="song_mrityunjaya">ಮಹಾಮೃತ್ಯುಂಜಯ ಮಂತ್ರ</string>
+    <string name="song_mrityunjaya_sub">ಆರೋಗ್ಯದ ಜಪ</string>
+    <string name="song_flute">ಕೃಷ್ಣನ ಕೊಳಲು — ಪ್ರಭಾತ</string>
+    <string name="song_flute_sub">ಭೈರವ ರಾಗದಲ್ಲಿ ಕೊಳಲು</string>
+    <string name="song_vishnu">ವಿಷ್ಣು ಸಹಸ್ರನಾಮ</string>
+    <string name="song_vishnu_sub">ಸಾವಿರ ನಾಮಗಳು</string>
+    <string name="ch_alarms">ಆಧ್ಯಾತ್ಮಿಕ ಅಲಾರಾಂಗಳು</string>
+    <string name="ch_alarms_desc">ಎಬ್ಬಿಸುವ ಮತ್ತು ಸಂಧ್ಯಾ ಅಲಾರಾಂಗಳು</string>
+    <string name="ch_festivals">ಹಬ್ಬದ ಜ್ಞಾಪನೆಗಳು</string>
+    <string name="ch_festivals_desc">ಹಬ್ಬ ಮತ್ತು ವ್ರತಗಳಿಗೆ ಬೆಳಗಿನ ಜ್ಞಾಪನೆ</string>
+    <string name="notif_rise">ಏಳುವ ಸಮಯ</string>
+    <string name="notif_alarm_body">%s — ಸಂಧ್ಯಾದಲ್ಲಿ ನಿಮ್ಮ ಬೆಳಗನ್ನು ಆರಂಭಿಸಲು ಒತ್ತಿ.</string>
+    <string name="notif_today">ಇಂದು ಸಂಧ್ಯಾದಲ್ಲಿ</string>
+    <string name="astro_title">ಜ್ಯೋತಿಷ ಯೋಜನೆ</string>
+    <string name="astro_sub">ಇಂದಿಗೆ ಚಿಕ್ಕ, ಸ್ಥಿರ ಪರಿಹಾರಗಳು</string>
+    <string name="change_rashi">ರಾಶಿ ಬದಲಿಸಿ</string>
+    <string name="forget_rashi">ನನ್ನ ರಾಶಿ ತೆಗೆಯಿರಿ</string>
+    <string name="rashi_intro">ನಿಮ್ಮ ರಾಶಿಯ (ಚಂದ್ರ ರಾಶಿ) ಆಧಾರದ ಮೇಲೆ ಸಂಧ್ಯಾ ಪ್ರತಿದಿನದ ಬಣ್ಣ, ಸೇವೆ ಮತ್ತು ಎಚ್ಚರಿಕೆಯನ್ನು ಸೂಚಿಸುತ್ತದೆ.</string>
+    <string name="know_rashi">ನನ್ನ ರಾಶಿ ನನಗೆ ಗೊತ್ತು</string>
+    <string name="from_birth">ಜನ್ಮ ವಿವರಗಳಿಂದ</string>
+    <string name="time_of_birth">ಜನ್ಮ ಸಮಯ</string>
+    <string name="place_of_birth">ಜನ್ಮ ಸ್ಥಳ (ಹತ್ತಿರದ)</string>
+    <string name="find_rashi">ನನ್ನ ರಾಶಿ ಹುಡುಕಿ</string>
+    <string name="rashi_calc_note">ನೀವು ಹುಟ್ಟಿದ ಸಮಯದಲ್ಲಿ ಚಂದ್ರನ ನಿರಯನ ಸ್ಥಾನದಿಂದ (ಲಾಹಿರಿ) ಲೆಕ್ಕಿಸಲಾಗಿದೆ.</string>
+    <string name="rashi_title">%s ರಾಶಿ</string>
+    <string name="rashi_ruled">%1$s · ಅಧಿಪತಿ %2$s</string>
+    <string name="change">ಬದಲಿಸಿ</string>
+    <string name="wear_today">ಇಂದು ಧರಿಸಿ · %s</string>
+    <string name="colours_or">%1$s, ಅಥವಾ %2$s</string>
+    <string name="today_belongs">ಇಂದು %1$s ನ ದಿನ. ನಿಮ್ಮ ರಾಶ್ಯಧಿಪತಿ %4$s ಗಾಗಿ ಸ್ವಲ್ಪ %3$s ಬಣ್ಣವನ್ನೂ ಸೇರಿಸಿ.</string>
+    <string name="chandra_bala">ಚಂದ್ರ ಬಲ</string>
+    <string name="moon_from_you">ಚಂದ್ರ %1$s ದಲ್ಲಿ — ನಿಮ್ಮ ರಾಶಿಯಿಂದ %2$s ಸ್ಥಾನದಲ್ಲಿ</string>
+    <string name="seva_today">ಇಂದಿನ ಸೇವೆ</string>
+    <string name="moon_house_remedy">ಚಂದ್ರ ನಿಮ್ಮ ರಾಶಿಯಿಂದ %s ಸ್ಥಾನದಲ್ಲಿರುವುದರಿಂದ, ಮಧ್ಯಾಹ್ನದ ಮೊದಲು ಶಿವಲಿಂಗಕ್ಕೆ ನೀರು ಅಥವಾ ಹಾಲು ಅರ್ಪಿಸಿ, ಬೀದಿ ಪ್ರಾಣಿಗೆ ಆಹಾರ ನೀಡಿ.</string>
+    <string name="mantra_108">ಮಂತ್ರ · 108×</string>
+    <string name="number">ಸಂಖ್ಯೆ</string>
+    <string name="week_colours">ಈ ವಾರದ ಬಣ್ಣಗಳು</string>
+    <string name="astro_disclaimer">ವಾರಾಧಿಪತಿಗಳು ಮತ್ತು ಚಂದ್ರ ಬಲ ಆಧಾರಿತ ಸಾಂಪ್ರದಾಯಿಕ ಮಾರ್ಗದರ್ಶನ — ಸಾಧನೆಯಾಗಿ, ಭವಿಷ್ಯವಾಣಿಯಾಗಿ ಅಲ್ಲ.</string>
+    <string name="verdict_favourable">ಅನುಕೂಲ</string>
+    <string name="verdict_mixed">ಮಿಶ್ರ</string>
+    <string name="verdict_gentle_caution">ಸ್ವಲ್ಪ ಎಚ್ಚರ</string>
+    <string name="verdict_caution">ಎಚ್ಚರಿಕೆ</string>
+    <string name="cb_1">ಚಂದ್ರ ನಿಮ್ಮದೇ ರಾಶಿಯಲ್ಲಿದ್ದಾನೆ — ಆರಂಭಗಳಿಗೂ ಭಕ್ತಿಗೂ ಶುಭ.</string>
+    <string name="cb_2">ಮಾತು ಮತ್ತು ಖರ್ಚಿನಲ್ಲಿ ಎಚ್ಚರ; ಕುಟುಂಬ ಮತ್ತು ಲೆಕ್ಕಗಳಿಗೆ ಶಾಂತ ದಿನ.</string>
+    <string name="cb_3">ಧೈರ್ಯ ಮತ್ತು ಉಪಕ್ರಮಕ್ಕೆ ಬಲ — ಶ್ರಮ ಮತ್ತು ಪ್ರಯಾಣಕ್ಕೆ ಒಳ್ಳೆಯ ದಿನ.</string>
+    <string name="cb_4">ಮನಸ್ಸು ಚಂಚಲವಾಗಿರಬಹುದು; ಮನೆ, ತಾಯಿ ಮತ್ತು ಸರಳ ದಿನಚರಿಯ ಹತ್ತಿರ ಇರಿ.</string>
+    <string name="cb_5">ಆತುರದ ನಿರ್ಧಾರ ಬೇಡ; ಓದು, ಪ್ರಾರ್ಥನೆ ಮತ್ತು ಸೃಜನಶೀಲ ಕೆಲಸ ಚೆನ್ನಾಗಿ ಸಾಗುತ್ತವೆ.</string>
+    <string name="cb_6">ಅಡ್ಡಿಗಳು ದೂರವಾಗುತ್ತವೆ; ಆರೋಗ್ಯ ದಿನಚರಿ ಮತ್ತು ಬಾಕಿ ಕೆಲಸಗಳಿಗೆ ಒಳ್ಳೆಯದು.</string>
+    <string name="cb_7">ಪಾಲುದಾರಿಕೆ ಮತ್ತು ಭೇಟಿಗಳಿಗೆ ಬಲ.</string>
+    <string name="cb_8">ಚಂದ್ರಾಷ್ಟಮ — ಹೊಸ ಕೆಲಸಗಳನ್ನು ಮುಂದೂಡಿ, ವಾದ ತಪ್ಪಿಸಿ, ಚೆನ್ನಾಗಿ ವಿಶ್ರಾಂತಿ ಪಡೆಯಿರಿ.</string>
+    <string name="cb_9">ಹಿರಿಯರ ಆಶೀರ್ವಾದ ಪಡೆಯಿರಿ; ದಾನ ವಿಶೇಷ ಪುಣ್ಯಕರ.</string>
+    <string name="cb_10">ಕೆಲಸ ಮತ್ತು ಜವಾಬ್ದಾರಿಗಳು ಸರಾಗವಾಗಿ ಸಾಗುತ್ತವೆ; ಆತ್ಮವಿಶ್ವಾಸದಿಂದ ಮಾಡಿ.</string>
+    <string name="cb_11">ಲಾಭ ಮತ್ತು ಶುಭ ಸುದ್ದಿ; ಸಿಹಿ ಮತ್ತು ಕೃತಜ್ಞತೆ ಹಂಚಿಕೊಳ್ಳಿ.</string>
+    <string name="cb_12">ಖರ್ಚು ಮತ್ತು ಆಯಾಸ; ಧ್ಯಾನ ಮಾಡಿ, ಬೇಗ ಮಲಗಿ, ದಾನ ನೀಡಿ.</string>
+    <string name="seva_sun">ಉದಯಿಸುವ ಸೂರ್ಯನಿಗೆ ತಾಮ್ರದ ಪಾತ್ರೆಯಿಂದ ಅರ್ಘ್ಯ ನೀಡಿ, ತಂದೆಗೆ ಅಥವಾ ಹಿರಿಯರಿಗೆ ನಮಸ್ಕರಿಸಿ.</string>
+    <string name="seva_mon">ಶಿವಲಿಂಗಕ್ಕೆ ಹಾಲು ಅಥವಾ ನೀರು ಎರೆದು, ಅಗತ್ಯವಿರುವವರಿಗೆ ಬಿಳಿ ಅಕ್ಕಿ ಅಥವಾ ಹಾಲು ನೀಡಿ.</string>
+    <string name="seva_tue">ಹನುಮಾನ್ ಚಾಲೀಸಾ ಪಠಿಸಿ, ಕೆಂಪು ಮಸೂರ್ ಬೇಳೆ ದಾನ ಮಾಡಿ.</string>
+    <string name="seva_wed">ಹಸುವಿಗೆ ತಾಜಾ ಹಸಿರು ಹುಲ್ಲು ತಿನ್ನಿಸಿ, ಗಣೇಶನಿಗೆ ಗರಿಕೆ ಅರ್ಪಿಸಿ.</string>
+    <string name="seva_thu">ಕಡಲೆಬೇಳೆ ಮತ್ತು ಬೆಲ್ಲ ಅರ್ಪಿಸಿ, ಬಾಳೆ ಗಿಡಕ್ಕೆ ನೀರೆರೆದು, ಒಬ್ಬ ಗುರುವಿಗೆ ಕೃತಜ್ಞತೆ ಹೇಳಿ.</string>
+    <string name="seva_fri">ಕನ್ಯೆಯರಿಗೆ ಪಾಯಸ ಅಥವಾ ಬಿಳಿ ಸಿಹಿ ನೀಡಿ, ಹಸುವಿಗೆ ರೊಟ್ಟಿ ತಿನ್ನಿಸಿ.</string>
+    <string name="seva_sat">ಬೀದಿ ನಾಯಿಗೆ ಆಹಾರ ನೀಡಿ (ಸಂಪ್ರದಾಯದಲ್ಲಿ ಕಪ್ಪು ನಾಯಿ), ಅರಳಿ ಮರದ ಕೆಳಗೆ ಸಾಸಿವೆ ಎಣ್ಣೆಯ ದೀಪ ಹಚ್ಚಿ, ಒಬ್ಬ ಶ್ರಮಜೀವಿಗೆ ಸಹಾಯ ಮಾಡಿ.</string>
+    <string name="colour_saffron">ಕೇಸರಿ</string>
+    <string name="colour_ruby_red">ಮಾಣಿಕ್ಯ ಕೆಂಪು</string>
+    <string name="colour_white">ಬಿಳಿ</string>
+    <string name="colour_silver">ಬೆಳ್ಳಿ</string>
+    <string name="colour_red">ಕೆಂಪು</string>
+    <string name="colour_coral">ಹವಳ</string>
+    <string name="colour_green">ಹಸಿರು</string>
+    <string name="colour_emerald">ಪಚ್ಚೆ ಹಸಿರು</string>
+    <string name="colour_yellow">ಹಳದಿ</string>
+    <string name="colour_turmeric">ಅರಿಶಿನ</string>
+    <string name="colour_pastel_pink">ತಿಳಿ ಗುಲಾಬಿ</string>
+    <string name="colour_ivory">ದಂತದ ಬಣ್ಣ</string>
+    <string name="colour_navy_blue">ಕಡು ನೀಲಿ</string>
+    <string name="colour_black">ಕಪ್ಪು</string>
+    <string name="colour_pink">ಗುಲಾಬಿ</string>
+    <string name="colour_maroon">ಮರೂನ್</string>
+    <string name="colour_blue">ನೀಲಿ</string>
+    <string name="fasting_title">ಉಪವಾಸ ದಾಖಲೆ</string>
+    <string name="fasting_sub">ಉಪವಾಸ — ದೈವದ ಸಮೀಪ ವಾಸ</string>
+    <string name="fast_phalahar">ಫಲಾಹಾರ</string>
+    <string name="fast_phalahar_d">ಹಣ್ಣು, ಹಾಲು, ಬೀಜಗಳು ಮತ್ತು ವ್ರತದ ಹಿಟ್ಟುಗಳು</string>
+    <string name="fast_nirjala">ನಿರ್ಜಲ</string>
+    <string name="fast_nirjala_d">ಆಹಾರವೂ ಇಲ್ಲ, ನೀರೂ ಇಲ್ಲ</string>
+    <string name="fast_ekabhukta">ಏಕಭುಕ್ತ</string>
+    <string name="fast_ekabhukta_d">ಒಂದು ಸಾತ್ವಿಕ ಊಟ</string>
+    <string name="fast_jala">ಜಲ</string>
+    <string name="fast_jala_d">ನೀರು ಮಾತ್ರ</string>
+    <string name="fasts_in_year">%s ರಲ್ಲಿ ಉಪವಾಸಗಳು</string>
+    <string name="hours_tapas">ತಪಸ್ಸಿನ ಗಂಟೆಗಳು</string>
+    <string name="planned">ಯೋಜಿತ</string>
+    <string name="hours_suffix">\u0020ಗಂ</string>
+    <string name="next_ekadashi">ಮುಂದಿನ ಏಕಾದಶಿ</string>
+    <string name="day_today">ಇಂದು</string>
+    <string name="day_tomorrow">ನಾಳೆ</string>
+    <string name="parana_line">ಪಾರಣೆ (ಉಪವಾಸ ಮುರಿಯುವುದು): %s</string>
+    <string name="parana_after_sunrise">%s ರಂದು ಸೂರ್ಯೋದಯದ ನಂತರ</string>
+    <string name="upcoming_vrats">ಮುಂಬರುವ ವ್ರತಗಳು · ಯೋಜಿಸಲು ಒತ್ತಿ</string>
+    <string name="foods_title">ವ್ರತದ ಆಹಾರ</string>
+    <string name="usually_kept">ಸಾಮಾನ್ಯವಾಗಿ ಸೇವಿಸುವವು</string>
+    <string name="kept_list">ಹಣ್ಣುಗಳು, ಹಾಲು, ಮೊಸರು, ಪನೀರ್, ಮಖಾನಾ, ಬೀಜಗಳು, ಸಬ್ಬಕ್ಕಿ, ಆಲೂಗಡ್ಡೆ, ಗೆಣಸು, ಕುಟ್ಟು · ಸಿಂಘಾಡ · ರಾಜಗಿರಿ · ಸಾಮೆ ಹಿಟ್ಟುಗಳು, ಸೈಂಧವ ಲವಣ, ತುಪ್ಪ.</string>
+    <string name="usually_avoided">ಸಾಮಾನ್ಯವಾಗಿ ತ್ಯಜಿಸುವವು</string>
+    <string name="avoided_list">ಅಕ್ಕಿ, ಗೋಧಿ ಮತ್ತು ಇತರ ಧಾನ್ಯಗಳು, ಬೇಳೆಕಾಳುಗಳು, ಈರುಳ್ಳಿ, ಬೆಳ್ಳುಳ್ಳಿ, ಸಾಮಾನ್ಯ ಉಪ್ಪು, ಮದ್ಯ ಮತ್ತು ಮಾಂಸಾಹಾರ.</string>
+    <string name="fasting_health_note">ಕುಟುಂಬ ಮತ್ತು ಪ್ರದೇಶಕ್ಕೆ ತಕ್ಕಂತೆ ಆಚರಣೆಗಳು ಬದಲಾಗುತ್ತವೆ. ಗರ್ಭಿಣಿಯಾಗಿದ್ದರೆ, ಮಧುಮೇಹವಿದ್ದರೆ, ಔಷಧಿ ಸೇವಿಸುತ್ತಿದ್ದರೆ ಅಥವಾ ಆರೋಗ್ಯ ಸರಿಯಿಲ್ಲದಿದ್ದರೆ ಸೌಮ್ಯ ಉಪವಾಸ ಆರಿಸಿ ವೈದ್ಯರನ್ನು ಸಂಪರ್ಕಿಸಿ.</string>
+    <string name="your_fasts">ನಿಮ್ಮ ಉಪವಾಸಗಳು</string>
+    <string name="today_vrat">ಇಂದು · %s</string>
+    <string name="begin_a_fast">ಉಪವಾಸ ಆರಂಭಿಸಿ</string>
+    <string name="keep_todays_vrat">ಇಂದಿನ ವ್ರತ ಆಚರಿಸಿ</string>
+    <string name="set_intention">ಸಂಕಲ್ಪ ಮಾಡಿ</string>
+    <string name="begin_fast">ಉಪವಾಸ ಆರಂಭ</string>
+    <string name="personal_vrat">ವೈಯಕ್ತಿಕ ವ್ರತ</string>
+    <string name="of_24h">24 ಗಂಟೆಯ ದಿನದಲ್ಲಿ</string>
+    <string name="break_fast">ಉಪವಾಸ ಮುರಿಯಿರಿ — ಪೂರ್ಣಗೊಳಿಸಿದೆ</string>
+    <string name="cancel">ರದ್ದು</string>
+    <string name="ai_title">ಸಂಧ್ಯಾ AI</string>
+    <string name="ai_sub">ಪೂಜೆ ಮತ್ತು ಸಾಧನೆಗೆ ಸೌಮ್ಯ ಮಾರ್ಗದರ್ಶಿ</string>
+    <string name="ai_greeting">ಹರಿ ಓಂ, %s 🙏\nನಾನು ಸಂಧ್ಯಾ. ಯಾವುದೇ ಪೂಜೆ, ಮಂತ್ರ, ಹಬ್ಬದ ದಿನಾಂಕ ಅಥವಾ ಇಂದಿನ ಪಂಚಾಂಗದ ಬಗ್ಗೆ ನನ್ನನ್ನು ಕೇಳಿ.</string>
+    <string name="ask_hint">ಸಂಧ್ಯಾಳನ್ನು ಕೇಳಿ…</string>
+    <string name="ai_disclaimer">ಆಫ್‌ಲೈನ್ ಮಾರ್ಗದರ್ಶಿ · ಆಧ್ಯಾತ್ಮಿಕ ಸಾಧನೆಗೆ ಮಾತ್ರ, ವೈದ್ಯಕೀಯ, ಕಾನೂನು ಅಥವಾ ಹಣಕಾಸು ಸಲಹೆ ಅಲ್ಲ.</string>
+    <string name="ai_crisis">ನೀವು ಮಾತನಾಡಲು ಮುಂದಾದದ್ದು ನನಗೆ ನಿಜಕ್ಕೂ ಸಂತೋಷ. ಈ ಭಾರವನ್ನು ನೀವು ಒಬ್ಬರೇ ಹೊರಬೇಕಿಲ್ಲ. ಭಾರತದಲ್ಲಿ ನೀವು ಟೆಲಿ-ಮಾನಸ್‌ಗೆ **14416** (ಉಚಿತ, 24×7) ಅಥವಾ ಕಿರಣ್‌ಗೆ **1800-599-0019** ಸಂಖ್ಯೆಗೆ ಕರೆ ಮಾಡಬಹುದು; ಬೇರೆ ದೇಶಗಳಲ್ಲಿ ದಯವಿಟ್ಟು ನಿಮ್ಮ ಸ್ಥಳೀಯ ತುರ್ತು ಸಂಖ್ಯೆಯನ್ನು ಸಂಪರ್ಕಿಸಿ. ನೀವು ಬಯಸಿದರೆ, ಒಂದು ಚಿಕ್ಕ ಉಸಿರಾಟದ ಪ್ರಾರ್ಥನೆಯೊಂದಿಗೆ ನಾವು ಜೊತೆಯಾಗಿ ಶಾಂತವಾಗಿ ಕುಳಿತುಕೊಳ್ಳಬಹುದು.</string>
+    <string name="ai_hateful">ಪ್ರತಿಯೊಂದು ಜೀವಿಯಲ್ಲೂ ಒಂದೇ ಆತ್ಮ ನೆಲೆಸಿದೆ ಎಂದು ಸನಾತನ ಧರ್ಮ ಕಲಿಸುತ್ತದೆ — *ವಸುಧೈವ ಕುಟುಂಬಕಮ್*, ಜಗತ್ತೇ ಒಂದು ಕುಟುಂಬ. ಇದಕ್ಕೆ ನಾನು ಸಹಾಯ ಮಾಡಲಾರೆ, ಆದರೆ ಗೀತೆಯ (5.18) ಸಮದರ್ಶನದ ಬೋಧನೆಯ ಬಗ್ಗೆ ಮಾತನಾಡಲು ಸಂತೋಷಪಡುತ್ತೇನೆ.</string>
+    <string name="ai_off_topic">ಇದು ನನ್ನ ಮಾರ್ಗದರ್ಶನದ ವ್ಯಾಪ್ತಿಯ ಹೊರಗಿದೆ — ನಾನು ಪೂಜೆ, ಮಂತ್ರ, ಹಬ್ಬ, ಉಪವಾಸ ಮತ್ತು ಹಿಂದೂ ಪಂಚಾಂಗಕ್ಕೆ ಸೀಮಿತ. ಆರೋಗ್ಯ, ಹಣ ಅಥವಾ ಕಾನೂನು ವಿಷಯಗಳಿಗೆ ದಯವಿಟ್ಟು ಅರ್ಹ ತಜ್ಞರನ್ನು ಸಂಪರ್ಕಿಸಿ. ಅದರ ಬದಲು ಇಂದಿನ ಪಂಚಾಂಗ ಹೇಳಲೇ?</string>
+    <string name="ai_blank">ಯಾವುದೇ ಪೂಜೆ, ಮಂತ್ರ, ಹಬ್ಬ ಅಥವಾ ಇಂದಿನ ತಿಥಿಯ ಬಗ್ಗೆ ನನ್ನನ್ನು ಕೇಳಿ.</string>
+    <string name="ai_hello">ಹರಿ ಓಂ 🙏 ನಾನು ಸಂಧ್ಯಾ. ಪೂಜಾ ವಿಧಾನ ಹೇಳಬಲ್ಲೆ, ಮಂತ್ರದ ಅರ್ಥ ವಿವರಿಸಬಲ್ಲೆ, ಹಬ್ಬ ಯಾವಾಗ ಎಂದು ತಿಳಿಸಬಲ್ಲೆ, ಅಥವಾ ಇಂದಿನ ಪಂಚಾಂಗ ಓದಬಲ್ಲೆ. ನಿಮ್ಮ ಮನಸ್ಸಿನಲ್ಲಿ ಏನಿದೆ?</string>
+    <string name="ai_fallback">ಇದನ್ನು ನಾನು ಇನ್ನೂ ಕಲಿಯುತ್ತಿದ್ದೇನೆ. ಈಗ ನಾನು ಇವುಗಳಲ್ಲಿ ಸಹಾಯ ಮಾಡಬಲ್ಲೆ: **ಪೂಜಾ ವಿಧಾನ** (ಗಣೇಶ, ಲಕ್ಷ್ಮಿ, ಶಿವ, ಸತ್ಯನಾರಾಯಣ, ನಿತ್ಯ ಪೂಜೆ), **ಮಂತ್ರಗಳು** (ಗಾಯತ್ರಿ, ಮಹಾಮೃತ್ಯುಂಜಯ, ಓಂ ನಮಃ ಶಿವಾಯ, ಹರೇ ಕೃಷ್ಣ), **ಉಪವಾಸದ ನಿಯಮಗಳು** (ಏಕಾದಶಿ, ನವರಾತ್ರಿ, ಕರ್ವಾ ಚೌತ್) ಮತ್ತು **ಹಬ್ಬದ ದಿನಾಂಕಗಳು** — ಕೇಳಿ ನೋಡಿ “When is Diwali?”</string>
+    <string name="ai_today_date">**%1$s** · %2$s</string>
+    <string name="ai_today_tithi">ತಿಥಿ: **%1$s** — %2$s ವರೆಗೆ</string>
+    <string name="ai_today_nakshatra">ನಕ್ಷತ್ರ: **%1$s** — %2$s ವರೆಗೆ</string>
+    <string name="ai_today_yoga">ಯೋಗ: %1$s · ಕರಣ: %2$s</string>
+    <string name="ai_today_month">ಮಾಸ: %1$s (ಪೂರ್ಣಿಮಾಂತ) · ವಿಕ್ರಮ ಸಂವತ್ %2$s</string>
+    <string name="ai_today_sun">ಸೂರ್ಯೋದಯ %1$s · ಸೂರ್ಯಾಸ್ತ %2$s</string>
+    <string name="ai_today_rahu">ರಾಹು ಕಾಲ %1$s–%2$s</string>
+    <string name="ai_today_observed">ಇಂದಿನ ಹಬ್ಬ/ವ್ರತ: **%s**</string>
+    <string name="ai_today_place">_%s ಗಾಗಿ._</string>
+    <string name="ai_festival">**%1$s** **%2$s** ರಂದು ಬರುತ್ತದೆ (%3$s ಗಾಗಿ).</string>
+    <string name="ai_english_only">_ಈ ಮಾರ್ಗದರ್ಶಿ ಸದ್ಯಕ್ಕೆ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಮಾತ್ರ ಬರೆಯಲಾಗಿದೆ._</string>
+    <string name="ekadashi_named">%s ಏಕಾದಶಿ</string>
+    <string name="ekadashi_d">ಶ್ರೀ ಮಹಾವಿಷ್ಣುವಿಗಾಗಿ ಉಪವಾಸ: ಧಾನ್ಯ ಮತ್ತು ಕಾಳುಗಳನ್ನು ತ್ಯಜಿಸಿ, ಅವನ ನಾಮ ಜಪಿಸಿ, ದ್ವಾದಶಿಯಂದು ಸೂರ್ಯೋದಯದ ನಂತರ ಪಾರಣೆ ಮಾಡಿ.</string>
+    <string name="ekadashi_nirjala_d">ಅತ್ಯಂತ ಕಠಿಣ ಏಕಾದಶಿ — ಒಂದು ಸೂರ್ಯೋದಯದಿಂದ ಮರುದಿನದ ಸೂರ್ಯೋದಯದವರೆಗೆ ಅನ್ನ-ನೀರು ಇಲ್ಲ; ಪುಣ್ಯದಲ್ಲಿ 24 ಏಕಾದಶಿಗಳಿಗೆ ಸಮ.</string>
+    <string name="ekadashi_devshayani_d">ವಿಷ್ಣು ಯೋಗನಿದ್ರೆಗೆ ಹೋಗುತ್ತಾನೆ; ಚಾತುರ್ಮಾಸ್ಯ ಆರಂಭ. ಆಷಾಢ ಏಕಾದಶಿ — ಪಂಢರಪುರದ ವಾರಿ ಇಂದು ಪೂರ್ಣಗೊಳ್ಳುತ್ತದೆ.</string>
+    <string name="ekadashi_prabodhini_d">ವಿಷ್ಣು ಎಚ್ಚರಗೊಳ್ಳುತ್ತಾನೆ, ಚಾತುರ್ಮಾಸ್ಯ ಮುಗಿಯುತ್ತದೆ; ತುಳಸಿ ವಿವಾಹ ಆರಂಭವಾಗಿ ಮದುವೆಯ ಕಾಲ ತೆರೆಯುತ್ತದೆ.</string>
+    <string name="ekadashi_mokshada_d">ವೈಕುಂಠ ಏಕಾದಶಿ, ಗೀತಾ ಜಯಂತಿಯೂ — ಕುರುಕ್ಷೇತ್ರದಲ್ಲಿ ಶ್ರೀಕೃಷ್ಣ ಭಗವದ್ಗೀತೆಯನ್ನು ಬೋಧಿಸಿದ ದಿನ.</string>
+    <string name="fest_holi">ಹೋಳಿ</string>
+    <string name="fest_holi_d">ಬಣ್ಣ, ವಸಂತ ಮತ್ತು ಕ್ಷಮೆಯ ಹಬ್ಬ. ಗುಲಾಲ್‌ನಿಂದ ಆಡಿ, ಸಿಹಿ ಹಂಚಿ, ಹಳೆಯ ವಿರೋಧಿಗಳನ್ನೂ ಅಪ್ಪಿಕೊಳ್ಳಿ.</string>
+    <string name="fest_navratri_day">ನವರಾತ್ರಿ · ದಿನ %d</string>
+    <string name="fest_navratri_day_d">ನವದುರ್ಗೆಯ ದಿನ %1$d — %2$s.</string>
+    <string name="fest_pradosh">ಪ್ರದೋಷ ವ್ರತ</string>
+    <string name="fest_pradosh_soma">ಸೋಮ ಪ್ರದೋಷ ವ್ರತ</string>
+    <string name="fest_pradosh_bhauma">ಭೌಮ ಪ್ರದೋಷ ವ್ರತ</string>
+    <string name="fest_pradosh_shani">ಶನಿ ಪ್ರದೋಷ ವ್ರತ</string>
+    <string name="fest_pradosh_d">ತ್ರಯೋದಶಿಯ ಪ್ರದೋಷ ಕಾಲದಲ್ಲಿ (ಸಂಜೆ) ದಿನವಿಡೀ ಉಪವಾಸದೊಂದಿಗೆ ಶಿವನನ್ನು ಪೂಜಿಸಿ.</string>
+    <string name="fest_masik_shivaratri">ಮಾಸ ಶಿವರಾತ್ರಿ</string>
+    <string name="fest_masik_shivaratri_d">ಕೃಷ್ಣ ಚತುರ್ದಶಿಯಂದು ಶಿವನ ಮಾಸಿಕ ರಾತ್ರಿ.</string>
+    <string name="fest_sankashti">ಸಂಕಷ್ಟಹರ ಚತುರ್ಥಿ</string>
+    <string name="fest_sankashti_angaraki">ಅಂಗಾರಕ ಸಂಕಷ್ಟಹರ ಚತುರ್ಥಿ</string>
+    <string name="fest_sankashti_d">ಗಣೇಶನಿಗಾಗಿ ಉಪವಾಸವಿದ್ದು, ಚಂದ್ರೋದಯದಲ್ಲಿ ಅರ್ಘ್ಯ ನೀಡಿ ಮುರಿಯಿರಿ.</string>
+    <string name="fest_vinayaka">ವಿನಾಯಕ ಚತುರ್ಥಿ (ಮಾಸಿಕ)</string>
+    <string name="fest_vinayaka_d">ಮಧ್ಯಾಹ್ನ ಗಣೇಶನ ಮಾಸಿಕ ಪೂಜೆ.</string>
+    <string name="fest_purnima">ಹುಣ್ಣಿಮೆ</string>
+    <string name="fest_purnima_d">ಪೂರ್ಣ ಚಂದ್ರ — ಸತ್ಯನಾರಾಯಣ ಕಥೆ, ದಾನ ಮತ್ತು ಪುಣ್ಯಸ್ನಾನದ ಆಚರಣೆ.</string>
+    <string name="fest_amavasya">ಅಮಾವಾಸ್ಯೆ</string>
+    <string name="fest_amavasya_somvati">ಸೋಮವತಿ ಅಮಾವಾಸ್ಯೆ</string>
+    <string name="fest_amavasya_shani">ಶನಿ ಅಮಾವಾಸ್ಯೆ</string>
+    <string name="fest_amavasya_d">ಅಮಾವಾಸ್ಯೆ — ಪಿತೃಗಳಿಗೆ ತರ್ಪಣ ಮತ್ತು ಶಾಂತ ಆತ್ಮಚಿಂತನೆಯ ದಿನ.</string>
+    <string name="fest_sankranti">%s ಸಂಕ್ರಾಂತಿ</string>
+    <string name="fest_sankranti_d">ಸೂರ್ಯ %1$s ರಾಶಿಯನ್ನು ಪ್ರವೇಶಿಸುತ್ತಾನೆ. ದಾನ ಮತ್ತು ಪುಣ್ಯಸ್ನಾನದ ದಿನ.</string>
+    <string name="fest_sankranti_mesha">ಮೇಷ ಸಂಕ್ರಾಂತಿ · ಸೌರ ಯುಗಾದಿ</string>
+    <string name="fest_sankranti_mesha_d">ಸೂರ್ಯ ಮೇಷವನ್ನು ಪ್ರವೇಶಿಸುತ್ತಾನೆ — ಪಂಜಾಬ್, ಬಂಗಾಳ (ಪೊಯ್ಲಾ ಬೊಯಿಶಾಖ್), ತಮಿಳುನಾಡು (ಪುತ್ತಾಂಡು), ಕೇರಳ (ವಿಷು) ಮತ್ತು ಒಡಿಶಾದಲ್ಲಿ ಸೌರ ಹೊಸ ವರ್ಷ.</string>
+    <string name="fest_sankranti_karka">ಕರ್ಕಾಟಕ ಸಂಕ್ರಾಂತಿ</string>
+    <string name="fest_sankranti_karka_d">ಸೂರ್ಯ ದಕ್ಷಿಣಕ್ಕೆ ತಿರುಗುತ್ತಾನೆ (ದಕ್ಷಿಣಾಯನ ಆರಂಭ).</string>
+    <string name="fest_sankranti_makar">ಮಕರ ಸಂಕ್ರಾಂತಿ</string>
+    <string name="fest_sankranti_makar_d">ಸೂರ್ಯ ಮಕರವನ್ನು ಪ್ರವೇಶಿಸಿ ಉತ್ತರದ ಪಯಣ ಆರಂಭಿಸುತ್ತಾನೆ (ಉತ್ತರಾಯಣ). ಎಳ್ಳು-ಬೆಲ್ಲ, ಗಾಳಿಪಟ, ಪುಣ್ಯಸ್ನಾನ ಮತ್ತು ಪೊಂಗಲ್.</string>
+    <string name="fest_lohri">ಲೋಹ್ರಿ</string>
+    <string name="fest_lohri_d">ಮಕರ ಸಂಕ್ರಾಂತಿಯ ಹಿಂದಿನ ರಾತ್ರಿ ಪಂಜಾಬಿನ ಚಳಿಗಾಲದ ದೀಪೋತ್ಸವ; ಎಳ್ಳು, ರೇವ್ಡಿ ಮತ್ತು ಅರಳು ಅರ್ಪಿಸಲಾಗುತ್ತದೆ.</string>
+    <string name="fest_nava_varsha">ಯುಗಾದಿ · ಗುಡಿ ಪಾಡ್ವಾ · ಚೈತ್ರ ನವರಾತ್ರಿ ಆರಂಭ</string>
+    <string name="fest_nava_varsha_d">ಭಾರತದ ಬಹುಭಾಗದಲ್ಲಿ ಹಿಂದೂ ಹೊಸ ವರ್ಷ. ಮನೆಗಳಲ್ಲಿ ಗುಡಿ ಏರಿಸಲಾಗುತ್ತದೆ ಅಥವಾ ಬೇವು-ಬೆಲ್ಲ ಹಂಚಲಾಗುತ್ತದೆ — ಜೀವನದ ಆರು ರುಚಿಗಳಿಗೆ ಆರು ರಸ — ಮತ್ತು ಚೈತ್ರ ನವರಾತ್ರಿಯ ಘಟಸ್ಥಾಪನೆ ನಡೆಯುತ್ತದೆ.</string>
+    <string name="fest_ram_navami">ಶ್ರೀರಾಮ ನವಮಿ</string>
+    <string name="fest_ram_navami_d">ಚೈತ್ರ ಶುದ್ಧ ನವಮಿಯ ಮಧ್ಯಾಹ್ನ ಶ್ರೀರಾಮನ ಜನನ. ಭಕ್ತರು ಉಪವಾಸವಿದ್ದು, ರಾಮಾಯಣ ಓದಿ, ಅವನು ಜನಿಸಿದ ಮಧ್ಯಾಹ್ನ ಆಚರಿಸುತ್ತಾರೆ.</string>
+    <string name="fest_hanuman_jayanti">ಹನುಮಾನ್ ಜಯಂತಿ</string>
+    <string name="fest_hanuman_jayanti_d">ಚೈತ್ರ ಹುಣ್ಣಿಮೆಯಂದು ಹನುಮಂತನ ಜನನ. ಹನುಮಾನ್ ಚಾಲೀಸಾ ಪಠಿಸಿ, ಸಿಂಧೂರ ಮತ್ತು ಮಲ್ಲಿಗೆ ಎಣ್ಣೆ ಅರ್ಪಿಸಿ, ಮುಂಜಾನೆ ಆಂಜನೇಯ ದೇವಾಲಯಕ್ಕೆ ಹೋಗಿ.</string>
+    <string name="fest_akshaya_tritiya">ಅಕ್ಷಯ ತೃತೀಯಾ</string>
+    <string name="fest_akshaya_tritiya_d">‘ಎಂದೂ ಕ್ಷಯಿಸದ ತದಿಗೆ.’ ಹೊಸ ಆರಂಭ, ದಾನ ಮತ್ತು ಚಿನ್ನ ಖರೀದಿಗೆ ಶುಭ ದಿನ; ಪರಶುರಾಮ ಜಯಂತಿಯೂ ಆಚರಿಸಲಾಗುತ್ತದೆ.</string>
+    <string name="fest_narasimha_jayanti">ನರಸಿಂಹ ಜಯಂತಿ</string>
+    <string name="fest_narasimha_jayanti_d">ಪ್ರಹ್ಲಾದನನ್ನು ರಕ್ಷಿಸಲು ಶ್ರೀ ಮಹಾವಿಷ್ಣು ಸಂಜೆ ನರಸಿಂಹನಾಗಿ ಅವತರಿಸಿದನು. ದಿನವಿಡೀ ಉಪವಾಸವಿದ್ದು ಸಂಧ್ಯಾಕಾಲದಲ್ಲಿ ಪೂಜಿಸಿ.</string>
+    <string name="fest_buddha_purnima">ಬುದ್ಧ ಪೂರ್ಣಿಮಾ</string>
+    <string name="fest_buddha_purnima_d">ವೈಶಾಖ ಹುಣ್ಣಿಮೆ ಬುದ್ಧನ ಜನನ, ಜ್ಞಾನೋದಯ ಮತ್ತು ಮಹಾಪರಿನಿರ್ವಾಣದ ದಿನ; ಅನೇಕ ಹಿಂದೂ ಸಂಪ್ರದಾಯಗಳಲ್ಲಿ ಅವನು ವಿಷ್ಣುವಿನ ಅವತಾರವೆಂದು ಪೂಜಿತ.</string>
+    <string name="fest_vat_savitri">ವಟ ಸಾವಿತ್ರಿ ವ್ರತ · ಶನಿ ಜಯಂತಿ</string>
+    <string name="fest_vat_savitri_d">ವಿವಾಹಿತ ಮಹಿಳೆಯರು ಉಪವಾಸವಿದ್ದು ಆಲದ ಮರಕ್ಕೆ ದಾರ ಸುತ್ತಿ, ಸತ್ಯವಾನನ ಪ್ರಾಣ ಮರಳಿ ತಂದ ಸಾವಿತ್ರಿಯನ್ನು ಸ್ಮರಿಸುತ್ತಾರೆ. ಶನಿದೇವನ ಜಯಂತಿಯೂ.</string>
+    <string name="fest_ganga_dussehra">ಗಂಗಾ ದಸರಾ</string>
+    <string name="fest_ganga_dussehra_d">ಗಂಗೆ ಭೂಮಿಗೆ ಇಳಿದ ದಿನ. ಪುಣ್ಯಸ್ನಾನ, ಹತ್ತು ವಸ್ತುಗಳ ದಾನ ಮತ್ತು ಗಂಗಾ ಆರತಿ ಹತ್ತು ಬಗೆಯ ಪಾಪಗಳನ್ನು ತೊಳೆಯುತ್ತವೆ.</string>
+    <string name="fest_vat_purnima">ವಟ ಪೂರ್ಣಿಮಾ</string>
+    <string name="fest_vat_purnima_d">ಮಹಾರಾಷ್ಟ್ರ, ಗುಜರಾತ್ ಮತ್ತು ದಕ್ಷಿಣದಲ್ಲಿ ಆಚರಿಸುವ ವಟ ಸಾವಿತ್ರಿಯ ಹುಣ್ಣಿಮೆ ರೂಪ.</string>
+    <string name="fest_rath_yatra">ಜಗನ್ನಾಥ ರಥಯಾತ್ರೆ</string>
+    <string name="fest_rath_yatra_d">ಜಗನ್ನಾಥ, ಬಲಭದ್ರ ಮತ್ತು ಸುಭದ್ರೆ ರಥಗಳಲ್ಲಿ ಪುರಿಯಿಂದ ಗುಂಡಿಚಾ ದೇವಾಲಯಕ್ಕೆ ಸಾಗುತ್ತಾರೆ.</string>
+    <string name="fest_guru_purnima">ಗುರು ಪೂರ್ಣಿಮಾ</string>
+    <string name="fest_guru_purnima_d">ವ್ಯಾಸ ಪೂರ್ಣಿಮಾ — ಗುರುವನ್ನು ಮತ್ತು ಸಂಪ್ರದಾಯವನ್ನು ಮುಂದುವರಿಸುವ ಶಿಕ್ಷಕರನ್ನು ಗೌರವಿಸಿ. ಚಾತುರ್ಮಾಸ್ಯದ ನಿಯಮಗಳನ್ನು ಆರಂಭಿಸಿ.</string>
+    <string name="fest_hariyali_teej">ಹರಿಯಾಲಿ ತೀಜ್</string>
+    <string name="fest_hariyali_teej_d">ಶಿವನೊಂದಿಗೆ ಪಾರ್ವತಿಯ ಮಿಲನದ ಮಳೆಗಾಲದ ಹಬ್ಬ. ಮಹಿಳೆಯರು ಹಸಿರು ಉಡುಪು ತೊಟ್ಟು, ಮದರಂಗಿ ಹಚ್ಚಿ, ಉಯ್ಯಾಲೆ ಆಡಿ, ಉಪವಾಸ ಮಾಡುತ್ತಾರೆ.</string>
+    <string name="fest_nag_panchami">ನಾಗರ ಪಂಚಮಿ</string>
+    <string name="fest_nag_panchami_d">ನಾಗದೇವತೆಗಳನ್ನು ಹಾಲು ಮತ್ತು ಹೂವುಗಳಿಂದ ಪೂಜಿಸಲಾಗುತ್ತದೆ; ಭೂಮಿ ಅಗೆಯುವುದನ್ನು ತಪ್ಪಿಸಲಾಗುತ್ತದೆ.</string>
+    <string name="fest_raksha_bandhan">ರಕ್ಷಾ ಬಂಧನ</string>
+    <string name="fest_raksha_bandhan_d">ಸಹೋದರಿಯರು ರಾಖಿ ಕಟ್ಟಿ ಸಹೋದರರ ಕ್ಷೇಮಕ್ಕಾಗಿ ಪ್ರಾರ್ಥಿಸುತ್ತಾರೆ. ಭದ್ರಾ (ವಿಷ್ಟಿ ಕರಣ) ಸಮಯದಲ್ಲಿ ಕಟ್ಟಬೇಡಿ.</string>
+    <string name="fest_janmashtami">ಶ್ರೀಕೃಷ್ಣ ಜನ್ಮಾಷ್ಟಮಿ</string>
+    <string name="fest_janmashtami_d">ಅಷ್ಟಮಿಯ ಮಧ್ಯರಾತ್ರಿ ಶ್ರೀಕೃಷ್ಣನ ಜನನ. ದಿನವಿಡೀ ಉಪವಾಸವಿದ್ದು, ಭಜನೆ ಹಾಡಿ, ಮಧ್ಯರಾತ್ರಿ ಪೂಜೆಯ ನಂತರ ಉಪವಾಸ ಮುರಿಯಿರಿ.</string>
+    <string name="fest_hartalika_teej">ಸ್ವರ್ಣ ಗೌರಿ ವ್ರತ · ಹರತಾಲಿಕಾ</string>
+    <string name="fest_hartalika_teej_d">ಶಿವನ ಮೇಲಿನ ಪಾರ್ವತಿಯ ಭಕ್ತಿಯ ಸ್ಮರಣೆಗಾಗಿ ಮಹಿಳೆಯರ ನಿರ್ಜಲ ವ್ರತ, ಶಿವ-ಪಾರ್ವತಿಯರ ಮಣ್ಣಿನ ವಿಗ್ರಹಗಳಿಗೆ ರಾತ್ರಿಯಿಡೀ ಪೂಜೆಯೊಂದಿಗೆ.</string>
+    <string name="fest_ganesh_chaturthi">ಗಣೇಶ ಚತುರ್ಥಿ</string>
+    <string name="fest_ganesh_chaturthi_d">ಮಧ್ಯಾಹ್ನ ಗಣಪತಿಯನ್ನು ಪ್ರತಿಷ್ಠಾಪಿಸಿ ಒಂದೂವರೆಯಿಂದ ಹತ್ತು ದಿನ ಪೂಜಿಸಲಾಗುತ್ತದೆ. ಇಂದು ರಾತ್ರಿ ಚಂದ್ರನನ್ನು ನೋಡಬೇಡಿ (ಮಿಥ್ಯಾ ದೋಷ).</string>
+    <string name="fest_rishi_panchami">ಋಷಿ ಪಂಚಮಿ</string>
+    <string name="fest_rishi_panchami_d">ಸಪ್ತರ್ಷಿಗಳಿಗೆ ನಮನ; ಸಂಪ್ರದಾಯದಂತೆ ಮಹಿಳೆಯರು ಆಚರಿಸುವ ಶುದ್ಧಿ ಉಪವಾಸ.</string>
+    <string name="fest_anant_chaturdashi">ಅನಂತ ಚತುರ್ದಶಿ · ಗಣೇಶ ವಿಸರ್ಜನೆ</string>
+    <string name="fest_anant_chaturdashi_d">ಹದಿನಾಲ್ಕು ಗಂಟಿನ ದಾರದೊಂದಿಗೆ ಅನಂತನ (ವಿಷ್ಣು) ಪೂಜೆ ಮತ್ತು ಗಣೇಶ ವಿಗ್ರಹಗಳ ವಿಸರ್ಜನೆ.</string>
+    <string name="fest_pitru_paksha">ಪಿತೃ ಪಕ್ಷ ಆರಂಭ</string>
+    <string name="fest_pitru_paksha_d">ಪಿತೃಗಳಿಗೆ ತರ್ಪಣ ಮತ್ತು ಶ್ರಾದ್ಧ ಅರ್ಪಿಸುವ ಹದಿನಾರು ಚಾಂದ್ರ ದಿನಗಳು. ಹೊಸ ಖರೀದಿ ಮತ್ತು ಆಚರಣೆಗಳನ್ನು ಸಾಮಾನ್ಯವಾಗಿ ಮುಂದೂಡಲಾಗುತ್ತದೆ.</string>
+    <string name="fest_mahalaya">ಮಹಾಲಯ ಅಮಾವಾಸ್ಯೆ</string>
+    <string name="fest_mahalaya_d">ಎಲ್ಲ ಪಿತೃಗಳಿಗೆ ಶ್ರಾದ್ಧ, ವಿಶೇಷವಾಗಿ ತಿಥಿ ತಿಳಿಯದವರಿಗೆ. ಬಂಗಾಳದಲ್ಲಿ ಮಹಾಲಯದಂದು ದುರ್ಗಾದೇವಿಯನ್ನು ಆವಾಹಿಸಲಾಗುತ್ತದೆ.</string>
+    <string name="fest_navratri">ಶರನ್ನವರಾತ್ರಿ · ಘಟಸ್ಥಾಪನೆ</string>
+    <string name="fest_navratri_d">ಜಗನ್ಮಾತೆಯ ಒಂಬತ್ತು ರಾತ್ರಿಗಳು ಕಲಶ ಸ್ಥಾಪನೆ ಮತ್ತು ಧಾನ್ಯ ಬಿತ್ತನೆಯೊಂದಿಗೆ ಆರಂಭ. ಪ್ರತಿದಿನ ನವದುರ್ಗೆಯ ಒಂದು ರೂಪಕ್ಕೆ ಮೀಸಲು.</string>
+    <string name="fest_durga_ashtami">ದುರ್ಗಾಷ್ಟಮಿ</string>
+    <string name="fest_durga_ashtami_d">ಮಹಾಷ್ಟಮಿ — ಕನ್ಯಾ ಪೂಜೆ, ಮತ್ತು ಅಷ್ಟಮಿ-ನವಮಿಯ ಸಂಧಿಯಲ್ಲಿ ಸಂಧಿ ಪೂಜೆ.</string>
+    <string name="fest_maha_navami">ಮಹಾನವಮಿ · ಆಯುಧ ಪೂಜೆ</string>
+    <string name="fest_maha_navami_d">ನವರಾತ್ರಿಯ ಕೊನೆಯ ದಿನ; ದಕ್ಷಿಣದಲ್ಲಿ ಆಯುಧ ಪೂಜೆ ಮತ್ತು ಒಂಬತ್ತು ರಾತ್ರಿಗಳ ಸಮಾಪ್ತಿಗೆ ಹೋಮ.</string>
+    <string name="fest_dussehra">ವಿಜಯದಶಮಿ · ದಸರಾ</string>
+    <string name="fest_dussehra_d">ರಾವಣನ ಮೇಲೆ ಶ್ರೀರಾಮನ ಮತ್ತು ಮಹಿಷಾಸುರನ ಮೇಲೆ ದುರ್ಗೆಯ ವಿಜಯ. ಶಮೀ ಪೂಜೆ, ರಾವಣ ದಹನ ಮತ್ತು ವಿದ್ಯಾರಂಭ.</string>
+    <string name="fest_sharad_purnima">ಶರದ್ ಪೂರ್ಣಿಮಾ</string>
+    <string name="fest_sharad_purnima_d">ವರ್ಷದ ಅತ್ಯಂತ ಪ್ರಕಾಶಮಾನ ಹುಣ್ಣಿಮೆ. ಪಾಯಸವನ್ನು ಬೆಳದಿಂಗಳಲ್ಲಿ ಇಟ್ಟು, ರಾತ್ರಿಯಿಡೀ ಲಕ್ಷ್ಮಿಯನ್ನು ಪೂಜಿಸಲಾಗುತ್ತದೆ (ಕೋಜಾಗರಿ).</string>
+    <string name="fest_karva_chauth">ಕರ್ವಾ ಚೌತ್</string>
+    <string name="fest_karva_chauth_d">ವಿವಾಹಿತ ಮಹಿಳೆಯರು ಸೂರ್ಯೋದಯದಿಂದ ನಿರ್ಜಲ ಉಪವಾಸವಿದ್ದು, ಚಂದ್ರನನ್ನು ಕಂಡು ಅರ್ಘ್ಯ ನೀಡಿದ ನಂತರ ಮುರಿಯುತ್ತಾರೆ.</string>
+    <string name="fest_ahoi_ashtami">ಅಹೋಯಿ ಅಷ್ಟಮಿ</string>
+    <string name="fest_ahoi_ashtami_d">ತಾಯಂದಿರು ಮಕ್ಕಳ ಕ್ಷೇಮಕ್ಕಾಗಿ ಉಪವಾಸವಿದ್ದು, ನಕ್ಷತ್ರಗಳನ್ನು ಕಂಡ ನಂತರ ಮುರಿಯುತ್ತಾರೆ.</string>
+    <string name="fest_dhanteras">ಧನ ತ್ರಯೋದಶಿ</string>
+    <string name="fest_dhanteras_d">ಧನ್ವಂತರಿ ಜಯಂತಿ ಮತ್ತು ದೀಪಾವಳಿಯ ಮೊದಲ ದಿನ. ಯಮದೀಪ ಹಚ್ಚಿ, ಹೊಸ ಲೋಹ ಅಥವಾ ಪಾತ್ರೆಗಳನ್ನು ಮನೆಗೆ ತನ್ನಿ.</string>
+    <string name="fest_narak_chaturdashi">ನರಕ ಚತುರ್ದಶಿ</string>
+    <string name="fest_narak_chaturdashi_d">ಸೂರ್ಯೋದಯಕ್ಕೆ ಮುನ್ನ ಅಭ್ಯಂಗ ಸ್ನಾನ ನರಕಾಸುರನ ಮೇಲೆ ಶ್ರೀಕೃಷ್ಣನ ವಿಜಯವನ್ನು ನೆನಪಿಸುತ್ತದೆ.</string>
+    <string name="fest_diwali">ದೀಪಾವಳಿ · ಲಕ್ಷ್ಮೀ ಪೂಜೆ</string>
+    <string name="fest_diwali_d">ದೀಪಗಳ ಹಬ್ಬ. ಪ್ರದೋಷ ಕಾಲದಲ್ಲಿ ಲಕ್ಷ್ಮಿ ಮತ್ತು ಗಣೇಶನನ್ನು ಪೂಜಿಸಲಾಗುತ್ತದೆ; ದೀಪಗಳು ಸಮೃದ್ಧಿಯನ್ನು ಸ್ವಾಗತಿಸಿ ಕತ್ತಲೆಯನ್ನು ದೂರ ಮಾಡುತ್ತವೆ. ಬಂಗಾಳದಲ್ಲಿ ಕಾಳಿ ಪೂಜೆ.</string>
+    <string name="fest_govardhan">ಬಲಿಪಾಡ್ಯಮಿ · ಗೋವರ್ಧನ ಪೂಜೆ</string>
+    <string name="fest_govardhan_d">ವ್ರಜವನ್ನು ರಕ್ಷಿಸಲು ಶ್ರೀಕೃಷ್ಣ ಗೋವರ್ಧನ ಗಿರಿಯನ್ನು ಎತ್ತಿದನು. ಅನ್ನದ ಬೆಟ್ಟ (ಅನ್ನಕೂಟ) ಅರ್ಪಿಸಲಾಗುತ್ತದೆ; ಗುಜರಾತಿ ಹೊಸ ವರ್ಷ.</string>
+    <string name="fest_bhai_dooj">ಭಾಯಿ ದೂಜ್ · ಯಮ ದ್ವಿತೀಯಾ</string>
+    <string name="fest_bhai_dooj_d">ಯಮ ದ್ವಿತೀಯಾ — ಸಹೋದರಿಯರು ತಿಲಕವಿಟ್ಟು ಸಹೋದರರ ದೀರ್ಘಾಯುಷ್ಯಕ್ಕಾಗಿ ಪ್ರಾರ್ಥಿಸುತ್ತಾರೆ.</string>
+    <string name="fest_chhath">ಛಠ್ ಪೂಜೆ</string>
+    <string name="fest_chhath_d">ಸೂರ್ಯ ಮತ್ತು ಛಠಿ ಮೈಯಾರ ಆರಾಧನೆ, ಮುಳುಗುವ ಮತ್ತು ಉದಯಿಸುವ ಸೂರ್ಯನಿಗೆ ಅರ್ಘ್ಯದೊಂದಿಗೆ, 36 ಗಂಟೆಗಳ ಕಠಿಣ ಉಪವಾಸದೊಂದಿಗೆ.</string>
+    <string name="fest_kartik_purnima">ಕಾರ್ತಿಕ ಹುಣ್ಣಿಮೆ · ದೇವ ದೀಪಾವಳಿ</string>
+    <string name="fest_kartik_purnima_d">ದೇವತೆಗಳು ಕಾಶಿಯ ಘಾಟ್‌ಗಳಲ್ಲಿ ದೀಪಾವಳಿ ಆಚರಿಸುತ್ತಾರೆ ಎನ್ನಲಾಗುತ್ತದೆ; ಪುಣ್ಯಸ್ನಾನ ಮತ್ತು ದೀಪದಾನ. ಗುರುನಾನಕ್ ಜಯಂತಿಯೂ.</string>
+    <string name="fest_vivah_panchami">ವಿವಾಹ ಪಂಚಮಿ</string>
+    <string name="fest_vivah_panchami_d">ಶ್ರೀರಾಮ-ಸೀತೆಯರ ವಿವಾಹ ಉತ್ಸವ.</string>
+    <string name="fest_dattatreya_jayanti">ದತ್ತ ಜಯಂತಿ</string>
+    <string name="fest_dattatreya_jayanti_d">ಬ್ರಹ್ಮ, ವಿಷ್ಣು, ಶಿವರ ಸಂಯುಕ್ತ ರೂಪವಾದ ದತ್ತಾತ್ರೇಯನ ಜನನ.</string>
+    <string name="fest_mauni_amavasya">ಮೌನಿ ಅಮಾವಾಸ್ಯೆ</string>
+    <string name="fest_mauni_amavasya_d">ಮೌನ ಮತ್ತು ಪುಣ್ಯಸ್ನಾನದ ದಿನ, ವಿಶೇಷವಾಗಿ ತ್ರಿವೇಣಿ ಸಂಗಮದಲ್ಲಿ.</string>
+    <string name="fest_vasant_panchami">ವಸಂತ ಪಂಚಮಿ · ಸರಸ್ವತೀ ಪೂಜೆ</string>
+    <string name="fest_vasant_panchami_d">ವಸಂತದ ಆಗಮನ. ಹಳದಿ ಬಣ್ಣದಲ್ಲಿ ಸರಸ್ವತಿಯನ್ನು ಪೂಜಿಸಲಾಗುತ್ತದೆ; ಮಕ್ಕಳಿಗೆ ಅಕ್ಷರಾಭ್ಯಾಸ.</string>
+    <string name="fest_ratha_saptami">ರಥ ಸಪ್ತಮಿ</string>
+    <string name="fest_ratha_saptami_d">ಸೂರ್ಯ ಜಯಂತಿ — ಸೂರ್ಯ ತನ್ನ ರಥವನ್ನು ಉತ್ತರಕ್ಕೆ ತಿರುಗಿಸುತ್ತಾನೆ. ಸೂರ್ಯೋದಯದಲ್ಲಿ ಸ್ನಾನ ಮಾಡಿ ಅರ್ಘ್ಯ ನೀಡಿ.</string>
+    <string name="fest_maha_shivaratri">ಮಹಾ ಶಿವರಾತ್ರಿ</string>
+    <string name="fest_maha_shivaratri_d">ಶಿವನ ಮಹಾರಾತ್ರಿ. ಉಪವಾಸವಿದ್ದು, ಜಾಗರಣೆ ಮಾಡಿ, ಓಂ ನಮಃ ಶಿವಾಯ ಜಪಿಸಿ, ನಾಲ್ಕು ಯಾಮಗಳಲ್ಲಿ ಲಿಂಗಕ್ಕೆ ಬಿಲ್ವಪತ್ರೆ, ಹಾಲು ಮತ್ತು ನೀರು ಅರ್ಪಿಸಿ.</string>
+    <string name="fest_holika_dahan">ಕಾಮ ದಹನ · ಹೋಲಿಕಾ ದಹನ</string>
+    <string name="fest_holika_dahan_d">ಬೆಂಕಿ ಪ್ರಹ್ಲಾದನ ರಕ್ಷಣೆ ಮತ್ತು ಹೋಲಿಕೆಯ ದಹನವನ್ನು ನೆನಪಿಸುತ್ತದೆ — ಅಹಂಕಾರದ ಮೇಲೆ ಭಕ್ತಿಯ ವಿಜಯ.</string>
+    <string-array name="tithi">
+        <item>ಪಾಡ್ಯ</item>
+        <item>ಬಿದಿಗೆ</item>
+        <item>ತದಿಗೆ</item>
+        <item>ಚೌತಿ</item>
+        <item>ಪಂಚಮಿ</item>
+        <item>ಷಷ್ಠಿ</item>
+        <item>ಸಪ್ತಮಿ</item>
+        <item>ಅಷ್ಟಮಿ</item>
+        <item>ನವಮಿ</item>
+        <item>ದಶಮಿ</item>
+        <item>ಏಕಾದಶಿ</item>
+        <item>ದ್ವಾದಶಿ</item>
+        <item>ತ್ರಯೋದಶಿ</item>
+        <item>ಚತುರ್ದಶಿ</item>
+        <item>ಹುಣ್ಣಿಮೆ</item>
+        <item>ಅಮಾವಾಸ್ಯೆ</item>
+    </string-array>
+    <string-array name="paksha">
+        <item>ಶುಕ್ಲ</item>
+        <item>ಕೃಷ್ಣ</item>
+    </string-array>
+    <string-array name="nakshatra">
+        <item>ಅಶ್ವಿನಿ</item>
+        <item>ಭರಣಿ</item>
+        <item>ಕೃತ್ತಿಕಾ</item>
+        <item>ರೋಹಿಣಿ</item>
+        <item>ಮೃಗಶಿರಾ</item>
+        <item>ಆರ್ದ್ರಾ</item>
+        <item>ಪುನರ್ವಸು</item>
+        <item>ಪುಷ್ಯ</item>
+        <item>ಆಶ್ಲೇಷಾ</item>
+        <item>ಮಘಾ</item>
+        <item>ಪೂರ್ವಾ ಫಲ್ಗುಣಿ</item>
+        <item>ಉತ್ತರಾ ಫಲ್ಗುಣಿ</item>
+        <item>ಹಸ್ತ</item>
+        <item>ಚಿತ್ರಾ</item>
+        <item>ಸ್ವಾತಿ</item>
+        <item>ವಿಶಾಖಾ</item>
+        <item>ಅನುರಾಧಾ</item>
+        <item>ಜ್ಯೇಷ್ಠಾ</item>
+        <item>ಮೂಲಾ</item>
+        <item>ಪೂರ್ವಾಷಾಢಾ</item>
+        <item>ಉತ್ತರಾಷಾಢಾ</item>
+        <item>ಶ್ರವಣ</item>
+        <item>ಧನಿಷ್ಠಾ</item>
+        <item>ಶತಭಿಷಾ</item>
+        <item>ಪೂರ್ವಾಭಾದ್ರಾ</item>
+        <item>ಉತ್ತರಾಭಾದ್ರಾ</item>
+        <item>ರೇವತಿ</item>
+    </string-array>
+    <string-array name="yoga">
+        <item>ವಿಷ್ಕಂಭ</item>
+        <item>ಪ್ರೀತಿ</item>
+        <item>ಆಯುಷ್ಮಾನ್</item>
+        <item>ಸೌಭಾಗ್ಯ</item>
+        <item>ಶೋಭನ</item>
+        <item>ಅತಿಗಂಡ</item>
+        <item>ಸುಕರ್ಮ</item>
+        <item>ಧೃತಿ</item>
+        <item>ಶೂಲ</item>
+        <item>ಗಂಡ</item>
+        <item>ವೃದ್ಧಿ</item>
+        <item>ಧ್ರುವ</item>
+        <item>ವ್ಯಾಘಾತ</item>
+        <item>ಹರ್ಷಣ</item>
+        <item>ವಜ್ರ</item>
+        <item>ಸಿದ್ಧಿ</item>
+        <item>ವ್ಯತೀಪಾತ</item>
+        <item>ವರೀಯಾನ್</item>
+        <item>ಪರಿಘ</item>
+        <item>ಶಿವ</item>
+        <item>ಸಿದ್ಧ</item>
+        <item>ಸಾಧ್ಯ</item>
+        <item>ಶುಭ</item>
+        <item>ಶುಕ್ಲ</item>
+        <item>ಬ್ರಹ್ಮ</item>
+        <item>ಐಂದ್ರ</item>
+        <item>ವೈಧೃತಿ</item>
+    </string-array>
+    <string-array name="karana">
+        <item>ಬವ</item>
+        <item>ಬಾಲವ</item>
+        <item>ಕೌಲವ</item>
+        <item>ತೈತಿಲ</item>
+        <item>ಗರಜ</item>
+        <item>ವಣಿಜ</item>
+        <item>ವಿಷ್ಟಿ (ಭದ್ರಾ)</item>
+        <item>ಕಿಂಸ್ತುಘ್ನ</item>
+        <item>ಶಕುನಿ</item>
+        <item>ಚತುಷ್ಪಾದ</item>
+        <item>ನಾಗ</item>
+    </string-array>
+    <string-array name="rashi">
+        <item>ಮೇಷ</item>
+        <item>ವೃಷಭ</item>
+        <item>ಮಿಥುನ</item>
+        <item>ಕರ್ಕಾಟಕ</item>
+        <item>ಸಿಂಹ</item>
+        <item>ಕನ್ಯಾ</item>
+        <item>ತುಲಾ</item>
+        <item>ವೃಶ್ಚಿಕ</item>
+        <item>ಧನು</item>
+        <item>ಮಕರ</item>
+        <item>ಕುಂಭ</item>
+        <item>ಮೀನ</item>
+    </string-array>
+    <string-array name="lunar_month">
+        <item>ಚೈತ್ರ</item>
+        <item>ವೈಶಾಖ</item>
+        <item>ಜ್ಯೇಷ್ಠ</item>
+        <item>ಆಷಾಢ</item>
+        <item>ಶ್ರಾವಣ</item>
+        <item>ಭಾದ್ರಪದ</item>
+        <item>ಆಶ್ವಯುಜ</item>
+        <item>ಕಾರ್ತಿಕ</item>
+        <item>ಮಾರ್ಗಶಿರ</item>
+        <item>ಪುಷ್ಯ</item>
+        <item>ಮಾಘ</item>
+        <item>ಫಾಲ್ಗುಣ</item>
+    </string-array>
+    <string-array name="vara">
+        <item>ಭಾನುವಾರ</item>
+        <item>ಸೋಮವಾರ</item>
+        <item>ಮಂಗಳವಾರ</item>
+        <item>ಬುಧವಾರ</item>
+        <item>ಗುರುವಾರ</item>
+        <item>ಶುಕ್ರವಾರ</item>
+        <item>ಶನಿವಾರ</item>
+    </string-array>
+    <string-array name="graha">
+        <item>ಸೂರ್ಯ</item>
+        <item>ಚಂದ್ರ</item>
+        <item>ಮಂಗಳ</item>
+        <item>ಬುಧ</item>
+        <item>ಗುರು</item>
+        <item>ಶುಕ್ರ</item>
+        <item>ಶನಿ</item>
+    </string-array>
+    <string-array name="graha_mantra">
+        <item>ಓಂ ಸೂರ್ಯಾಯ ನಮಃ</item>
+        <item>ಓಂ ಸೋಮಾಯ ನಮಃ</item>
+        <item>ಓಂ ಅಂಗಾರಕಾಯ ನಮಃ</item>
+        <item>ಓಂ ಬುಧಾಯ ನಮಃ</item>
+        <item>ಓಂ ಬೃಹಸ್ಪತಯೇ ನಮಃ</item>
+        <item>ಓಂ ಶುಕ್ರಾಯ ನಮಃ</item>
+        <item>ಓಂ ಶನೈಶ್ಚರಾಯ ನಮಃ</item>
+    </string-array>
+    <string-array name="ekadashi">
+        <item>ಕಾಮದಾ</item>
+        <item>ವರೂಥಿನೀ</item>
+        <item>ಮೋಹಿನೀ</item>
+        <item>ಅಪರಾ</item>
+        <item>ನಿರ್ಜಲಾ</item>
+        <item>ಯೋಗಿನೀ</item>
+        <item>ಶಯನೀ (ದೇವಶಯನೀ)</item>
+        <item>ಕಾಮಿಕಾ</item>
+        <item>ಶ್ರಾವಣ ಪುತ್ರದಾ</item>
+        <item>ಅಜಾ</item>
+        <item>ಪರಿವರ್ತಿನೀ</item>
+        <item>ಇಂದಿರಾ</item>
+        <item>ಪಾಪಾಂಕುಶಾ</item>
+        <item>ರಮಾ</item>
+        <item>ಉತ್ಥಾನ (ಪ್ರಬೋಧಿನೀ)</item>
+        <item>ಉತ್ಪನ್ನಾ</item>
+        <item>ವೈಕುಂಠ (ಮೋಕ್ಷದಾ)</item>
+        <item>ಸಫಲಾ</item>
+        <item>ಪುಷ್ಯ ಪುತ್ರದಾ</item>
+        <item>ಷಟ್ತಿಲಾ</item>
+        <item>ಜಯಾ</item>
+        <item>ವಿಜಯಾ</item>
+        <item>ಆಮಲಕೀ</item>
+        <item>ಪಾಪಮೋಚನೀ</item>
+        <item>ಪದ್ಮಿನೀ</item>
+        <item>ಪರಮಾ</item>
+    </string-array>
+    <string-array name="navadurga">
+        <item>ಶೈಲಪುತ್ರಿ</item>
+        <item>ಬ್ರಹ್ಮಚಾರಿಣಿ</item>
+        <item>ಚಂದ್ರಘಂಟಾ</item>
+        <item>ಕೂಷ್ಮಾಂಡಾ</item>
+        <item>ಸ್ಕಂದಮಾತಾ</item>
+        <item>ಕಾತ್ಯಾಯನಿ</item>
+        <item>ಕಾಲರಾತ್ರಿ</item>
+        <item>ಮಹಾಗೌರಿ</item>
+        <item>ಸಿದ್ಧಿದಾತ್ರಿ</item>
+    </string-array>
+    <string-array name="house_ordinal">
+        <item>ಮೊದಲ</item>
+        <item>ಎರಡನೇ</item>
+        <item>ಮೂರನೇ</item>
+        <item>ನಾಲ್ಕನೇ</item>
+        <item>ಐದನೇ</item>
+        <item>ಆರನೇ</item>
+        <item>ಏಳನೇ</item>
+        <item>ಎಂಟನೇ</item>
+        <item>ಒಂಬತ್ತನೇ</item>
+        <item>ಹತ್ತನೇ</item>
+        <item>ಹನ್ನೊಂದನೇ</item>
+        <item>ಹನ್ನೆರಡನೇ</item>
+    </string-array>
+    <string-array name="place_name">
+        <item>ಉಜ್ಜಯಿನಿ</item>
+        <item>ನವದೆಹಲಿ</item>
+        <item>ಮುಂಬೈ</item>
+        <item>ವಾರಾಣಸಿ</item>
+        <item>ಕೋಲ್ಕತ್ತಾ</item>
+        <item>ಚೆನ್ನೈ</item>
+        <item>ಬೆಂಗಳೂರು</item>
+        <item>ಹೈದರಾಬಾದ್</item>
+        <item>ಅಹಮದಾಬಾದ್</item>
+        <item>ಪುಣೆ</item>
+        <item>ಜೈಪುರ</item>
+        <item>ಹರಿದ್ವಾರ</item>
+        <item>ಕಠ್ಮಂಡು</item>
+        <item>ಲಂಡನ್</item>
+        <item>ನ್ಯೂಯಾರ್ಕ್</item>
+        <item>ಟೊರಂಟೊ</item>
+        <item>ದುಬೈ</item>
+        <item>ಸಿಂಗಾಪುರ</item>
+        <item>ಸಿಡ್ನಿ</item>
+    </string-array>
+    <string-array name="place_region">
+        <item>ಮಧ್ಯಪ್ರದೇಶ</item>
+        <item>ದೆಹಲಿ</item>
+        <item>ಮಹಾರಾಷ್ಟ್ರ</item>
+        <item>ಉತ್ತರಪ್ರದೇಶ</item>
+        <item>ಪಶ್ಚಿಮ ಬಂಗಾಳ</item>
+        <item>ತಮಿಳುನಾಡು</item>
+        <item>ಕರ್ನಾಟಕ</item>
+        <item>ತೆಲಂಗಾಣ</item>
+        <item>ಗುಜರಾತ್</item>
+        <item>ಮಹಾರಾಷ್ಟ್ರ</item>
+        <item>ರಾಜಸ್ಥಾನ</item>
+        <item>ಉತ್ತರಾಖಂಡ</item>
+        <item>ನೇಪಾಳ</item>
+        <item>ಯುನೈಟೆಡ್ ಕಿಂಗ್‌ಡಮ್</item>
+        <item>ಅಮೆರಿಕ</item>
+        <item>ಕೆನಡಾ</item>
+        <item>ಯುಎಇ</item>
+        <item>ಸಿಂಗಾಪುರ</item>
+        <item>ಆಸ್ಟ್ರೇಲಿಯಾ</item>
+    </string-array>
+    <string-array name="ai_suggestions">
+        <item>ಇಂದಿನ ತಿಥಿ ಯಾವುದು?</item>
+        <item>ಗಣೇಶ ಪೂಜೆ ಹೇಗೆ ಮಾಡುವುದು?</item>
+        <item>ದೀಪಾವಳಿ ಯಾವಾಗ?</item>
+        <item>ಗಾಯತ್ರೀ ಮಂತ್ರದ ಅರ್ಥ</item>
+        <item>ಏಕಾದಶಿ ಉಪವಾಸದ ನಿಯಮಗಳು</item>
+        <item>ಬ್ರಾಹ್ಮೀ ಮುಹೂರ್ತ ಎಂದರೇನು?</item>
+    </string-array>
+    <plurals name="in_days">
+        <item quantity="one">%d ದಿನದಲ್ಲಿ</item>
+        <item quantity="other">%d ದಿನಗಳಲ್ಲಿ</item>
+    </plurals>
+</resources>

@@ -50,7 +50,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
+import com.sandhya.app.R
 import com.sandhya.app.alarm.AlarmScheduler
+import com.sandhya.app.l10n.Fmt
+import com.sandhya.app.l10n.currentLocale
+import com.sandhya.app.l10n.placeName
 import com.sandhya.app.data.Alarm
 import com.sandhya.app.data.AppState
 import com.sandhya.app.data.SONGS
@@ -82,14 +87,19 @@ import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 
-private val DAY_LETTERS = listOf(1 to "M", 2 to "T", 3 to "W", 4 to "T", 5 to "F", 6 to "S", 7 to "S")
-private val hm = DateTimeFormatter.ofPattern("h:mm")
-private val ampm = DateTimeFormatter.ofPattern("a")
+/** Monday-first single-letter (narrow) weekday names in the app language. */
+@Composable
+private fun dayLetters(): List<Pair<Int, String>> {
+    val locale = currentLocale()
+    return (1..7).map { it to java.time.DayOfWeek.of(it).getDisplayName(java.time.format.TextStyle.NARROW, locale) }
+}
 
 @Composable
 fun AlarmsScreen(state: AppState, onBack: () -> Unit) {
     val p = pal
     val ctx = LocalContext.current
+    val locale = currentLocale()
+    val defaultLabel = stringResource(R.string.default_alarm_label)
     var editing by remember { mutableStateOf<Alarm?>(null) }
     var exactOk by remember { mutableStateOf(AlarmScheduler.canExact(ctx)) }
     val notifLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
@@ -104,21 +114,21 @@ fun AlarmsScreen(state: AppState, onBack: () -> Unit) {
 
     Paper {
         Column(Modifier.fillMaxSize()) {
-            PageHeader("Alarms", "Wake into the day with devotion", onBack) {
+            PageHeader(stringResource(R.string.alarms_title), stringResource(R.string.alarms_sub), onBack) {
                 IconButton(G.PLUS, bg = p.ink, tint = p.onInk) {
                     ensurePermissions()
-                    editing = Alarm(state.nextAlarmId(), 5, 30, "Morning prayer", SONGS.first().id, setOf(1, 2, 3, 4, 5, 6, 7), true)
+                    editing = Alarm(state.nextAlarmId(), 5, 30, defaultLabel, SONGS.first().id, setOf(1, 2, 3, 4, 5, 6, 7), true)
                 }
             }
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(horizontal = 20.dp, vertical = 16.dp)) {
                 tomorrow?.let { d ->
-                    Eyebrow("Sacred times tomorrow · ${state.place.name}")
+                    Eyebrow(stringResource(R.string.sacred_tomorrow, placeName(state.place)))
                     Gap(10.dp)
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         listOf(
-                            Triple("Brahma muhurta", d.brahmaMuhurta.start.toLocalTime(), G.LOTUS),
-                            Triple("Sunrise", d.sunrise.toLocalTime(), G.SUN),
-                            Triple("Sandhya", d.sunset.toLocalTime().minusMinutes(15), G.MOON),
+                            Triple(stringResource(R.string.lbl_brahma), d.brahmaMuhurta.start.toLocalTime(), G.LOTUS),
+                            Triple(stringResource(R.string.lbl_sunrise), d.sunrise.toLocalTime(), G.SUN),
+                            Triple(stringResource(R.string.lbl_sandhya_evening), d.sunset.toLocalTime().minusMinutes(15), G.MOON),
                         ).forEachIndexed { i, (label, t, g) ->
                             Column(
                                 Modifier.weight(1f).reveal(i, step = 70).clip(RoundedCornerShape(20.dp)).background(p.surface)
@@ -130,7 +140,7 @@ fun AlarmsScreen(state: AppState, onBack: () -> Unit) {
                             ) {
                                 Glyph(g, 22.dp, p.accent)
                                 Gap(8.dp)
-                                Text(t.format(DateTimeFormatter.ofPattern("h:mm a")), style = serif(20.sp, p.ink, FontWeight.SemiBold))
+                                Text(Fmt.time(t, locale), style = serif(20.sp, p.ink, FontWeight.SemiBold))
                                 Text(label, style = sans(11.sp, p.muted))
                             }
                         }
@@ -139,29 +149,29 @@ fun AlarmsScreen(state: AppState, onBack: () -> Unit) {
                 }
                 if (!exactOk && Build.VERSION.SDK_INT >= 31) {
                     SoftCard(Modifier.fillMaxWidth(), color = p.saffron.copy(alpha = 0.10f)) {
-                        Text("Allow on-the-minute alarms", style = serif(19.sp, p.ink, FontWeight.SemiBold))
-                        Text("Without this, Android may ring a few minutes late.", style = sans(13.sp, p.inkSoft))
-                        TextLink("Open settings") {
+                        Text(stringResource(R.string.exact_title), style = serif(19.sp, p.ink, FontWeight.SemiBold))
+                        Text(stringResource(R.string.exact_body), style = sans(13.sp, p.inkSoft))
+                        TextLink(stringResource(R.string.open_settings)) {
                             ctx.startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:${ctx.packageName}")))
                         }
                     }
                     Gap(18.dp)
                 }
-                Eyebrow("Your alarms")
+                Eyebrow(stringResource(R.string.your_alarms))
                 Gap(8.dp)
                 if (state.alarms.isEmpty()) {
                     Column(Modifier.fillMaxWidth().padding(vertical = 30.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                         Glyph(G.ALARM, 40.dp, p.muted)
                         Gap(10.dp)
-                        Text("No alarms yet", style = serif(22.sp, p.ink))
-                        Text("Tap a sacred time above, or + to set your own.", style = sans(13.sp, p.muted))
+                        Text(stringResource(R.string.no_alarms), style = serif(22.sp, p.ink))
+                        Text(stringResource(R.string.no_alarms_hint), style = sans(13.sp, p.muted))
                     }
                 }
                 state.alarms.forEachIndexed { i, a ->
                     AlarmRow(a, Modifier.reveal(i, step = 60), onToggle = { state.upsertAlarm(a.copy(enabled = it)) }) { editing = a }
                 }
                 Gap(18.dp)
-                Text("Sample tracks are placeholders until licensed devotional recordings are added; alarms currently ring with your phone's alarm tone.",
+                Text(stringResource(R.string.tracks_note),
                     style = sans(11.sp, p.muted, lineHeight = 16.sp))
             }
         }
@@ -181,22 +191,27 @@ private fun AlarmRow(a: Alarm, modifier: Modifier, onToggle: (Boolean) -> Unit, 
     val t = LocalTime.of(a.hour, a.minute)
     val song = SONGS.firstOrNull { it.id == a.songId }
     val next = if (a.enabled) AlarmScheduler.nextTrigger(a) else null
+    val locale = currentLocale()
+    // Split the localized time into clock and day-period so the period can sit smaller beside it, in either order.
+    val full = Fmt.time(t, locale)
+    val period = Fmt.date(t, "a", locale)
+    val clock = full.replace(period, "").trim()
     SoftCard(modifier.fillMaxWidth().padding(vertical = 6.dp).pressable(pressedScale = 0.98f, onClick = onClick)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.Bottom) {
-                    Text(t.format(hm), style = serif(44.sp, ink, FontWeight.Medium, lineHeight = 44.sp))
+                    Text(clock, style = serif(44.sp, ink, FontWeight.Medium, lineHeight = 44.sp))
                     HGap(4.dp)
-                    Text(t.format(ampm), style = sans(14.sp, ink), modifier = Modifier.padding(bottom = 6.dp))
+                    Text(period, style = sans(14.sp, ink), modifier = Modifier.padding(bottom = 6.dp))
                 }
                 Text(a.label, style = sans(14.sp, ink, FontWeight.Medium))
-                Text("♪ ${song?.title ?: "—"}", style = sans(12.sp, p.muted))
+                Text("♪ ${song?.let { stringResource(it.title) } ?: "—"}", style = sans(12.sp, p.muted))
             }
             SandhyaSwitch(a.enabled, onToggle)
         }
         Gap(10.dp)
         Row(verticalAlignment = Alignment.CenterVertically) {
-            DAY_LETTERS.forEach { (d, l) ->
+            dayLetters().forEach { (d, l) ->
                 Text(l, style = sans(12.sp, if (d in a.days) p.accent else p.line, FontWeight.SemiBold), modifier = Modifier.width(16.dp))
             }
             Box(Modifier.weight(1f))
@@ -205,10 +220,11 @@ private fun AlarmRow(a: Alarm, modifier: Modifier, onToggle: (Boolean) -> Unit, 
     }
 }
 
+@Composable
 private fun untilText(next: LocalDateTime): String {
     val d = Duration.between(LocalDateTime.now(), next)
     val h = d.toHours(); val m = d.toMinutes() % 60
-    return "in ${if (h > 0) "${h}h " else ""}${m}m"
+    return if (h > 0) stringResource(R.string.in_hm, h, m) else stringResource(R.string.in_m, m)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -225,7 +241,7 @@ private fun AlarmEditor(a: Alarm, isNew: Boolean, onDismiss: () -> Unit, onDelet
     PaperSheet(onDismiss) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 22.dp).padding(bottom = 22.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(if (isNew) "New alarm" else "Edit alarm", style = serif(30.sp, p.ink), modifier = Modifier.weight(1f))
+                Text(stringResource(if (isNew) R.string.new_alarm else R.string.edit_alarm), style = serif(30.sp, p.ink), modifier = Modifier.weight(1f))
                 if (!isNew) IconButton(G.TRASH, tint = p.accent, onClick = onDelete)
             }
             Gap(10.dp)
@@ -235,27 +251,27 @@ private fun AlarmEditor(a: Alarm, isNew: Boolean, onDismiss: () -> Unit, onDelet
                     colors = TimeInputDefaults.colors(containerColor = androidx.compose.ui.graphics.Color.Transparent, periodSelectorBorderColor = p.line, periodSelectorSelectedContainerColor = p.ink, periodSelectorSelectedContentColor = p.onInk, periodSelectorContainerColor = p.surface, periodSelectorContentColor = p.inkSoft, timeTextFieldColors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(focusedContainerColor = p.surface2, unfocusedContainerColor = p.surface2, focusedTextColor = p.ink, unfocusedTextColor = p.ink, focusedBorderColor = p.ink, unfocusedBorderColor = androidx.compose.ui.graphics.Color.Transparent, cursorColor = p.accent)),
                 )
             }
-            Eyebrow("Repeat")
+            Eyebrow(stringResource(R.string.repeat))
             Gap(8.dp)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                DAY_LETTERS.forEach { (d, l) ->
+                dayLetters().forEach { (d, l) ->
                     val on = d in days
                     val bg by animateColorAsState(if (on) p.ink else p.surface2, tween(200), label = "day")
                     Box(Modifier.size(38.dp).clip(CircleShape).background(bg).pressable(pressedScale = 0.88f) { days = if (on) days - d else days + d },
                         contentAlignment = Alignment.Center) { Text(l, style = sans(14.sp, if (on) p.onInk else p.inkSoft, FontWeight.Medium)) }
                 }
             }
-            Text(if (days.isEmpty()) "Rings once" else if (days.size == 7) "Every day" else "Selected days", style = sans(12.sp, p.muted), modifier = Modifier.padding(top = 6.dp))
+            Text(stringResource(if (days.isEmpty()) R.string.rings_once else if (days.size == 7) R.string.every_day else R.string.selected_days), style = sans(12.sp, p.muted), modifier = Modifier.padding(top = 6.dp))
             Gap(18.dp)
-            Eyebrow("Label")
+            Eyebrow(stringResource(R.string.label))
             Gap(8.dp)
-            Field(label, { label = it }, "Morning prayer")
+            Field(label, { label = it }, stringResource(R.string.default_alarm_label))
             Gap(18.dp)
-            Eyebrow("Wake to")
+            Eyebrow(stringResource(R.string.wake_to))
             Gap(6.dp)
             SONGS.forEach { s -> SongRow(s, s.id == song, playing == s.id, onPlay = { playing = if (playing == s.id) null else s.id }) { song = s.id } }
             Gap(18.dp)
-            InkButton("Save alarm") {
+            InkButton(stringResource(R.string.save_alarm)) {
                 onSave(a.copy(hour = tp.hour, minute = tp.minute, label = label.trim(), songId = song, days = days, enabled = true))
             }
         }
@@ -277,8 +293,8 @@ private fun SongRow(s: Song, selected: Boolean, playing: Boolean, onPlay: () -> 
         }
         HGap(12.dp)
         Column(Modifier.weight(1f)) {
-            Text(s.title, style = serif(18.sp, p.ink, FontWeight.Medium))
-            if (playing) Equalizer() else Text("${s.subtitle} · ${s.minutes}", style = sans(12.sp, p.muted))
+            Text(stringResource(s.title), style = serif(18.sp, p.ink, FontWeight.Medium))
+            if (playing) Equalizer() else Text("${stringResource(s.subtitle)} · ${s.minutes}", style = sans(12.sp, p.muted))
         }
         if (selected) Glyph(G.CHECK, 20.dp, p.accent, stroke = 2.2f)
     }
@@ -295,6 +311,6 @@ private fun Equalizer() {
             Box(Modifier.padding(end = 2.dp).width(3.dp).height((16 * h).dp).clip(RoundedCornerShape(2.dp)).background(p.accent.copy(alpha = 0.8f)))
         }
         HGap(6.dp)
-        Text("preview", style = sans(11.sp, p.muted))
+        Text(stringResource(R.string.preview), style = sans(11.sp, p.muted))
     }
 }

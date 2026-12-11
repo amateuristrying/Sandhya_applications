@@ -11,6 +11,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -73,17 +74,30 @@ val Sans = FontFamily(
     Font(R.font.outfit_semibold, FontWeight.SemiBold),
 )
 
+/**
+ * Cormorant and Outfit cover Latin only. Devanagari, Gujarati, Bengali, Tamil, Telugu and Kannada text falls back
+ * glyph by glyph to the phone's Noto fonts, so every script renders. Those scripts have no italic and are joined by
+ * a headline or ligatures that letter-spacing would break, so neither is applied when the UI is in an Indic language.
+ * Set from [SandhyaTheme]; the Activity is recreated on every language change.
+ */
+@Volatile var latinUi: Boolean = true
+
+/** Line heights tuned for Latin are too tight for stacked Indic matras; give those scripts ~18% more room. */
+private fun lh(lineHeight: TextUnit) = if (latinUi || lineHeight == TextUnit.Unspecified) lineHeight else lineHeight * 1.18f
+
 fun serif(size: TextUnit, color: Color, weight: FontWeight = FontWeight.Medium, italic: Boolean = false, lineHeight: TextUnit = TextUnit.Unspecified) =
     TextStyle(fontFamily = Serif, fontSize = size, color = color, fontWeight = weight,
-        fontStyle = if (italic) FontStyle.Italic else FontStyle.Normal, lineHeight = lineHeight)
+        fontStyle = if (italic && latinUi) FontStyle.Italic else FontStyle.Normal, lineHeight = lh(lineHeight))
 
 fun sans(size: TextUnit, color: Color, weight: FontWeight = FontWeight.Normal, lineHeight: TextUnit = TextUnit.Unspecified, spacing: TextUnit = TextUnit.Unspecified) =
-    TextStyle(fontFamily = Sans, fontSize = size, color = color, fontWeight = weight, lineHeight = lineHeight, letterSpacing = spacing)
+    TextStyle(fontFamily = Sans, fontSize = size, color = color, fontWeight = weight, lineHeight = lh(lineHeight),
+        letterSpacing = if (latinUi) spacing else TextUnit.Unspecified)
 
 val Caps = 1.4.sp
 
 @Composable
 fun SandhyaTheme(dark: Boolean, content: @Composable () -> Unit) {
+    latinUi = LocalConfiguration.current.locales[0].language == "en"
     val target = if (dark) DarkPalette else LightPalette
     // Theme switch cross-fades every colour instead of snapping.
     @Composable fun a(c: Color) = animateColorAsState(c, tween(450), label = "palette").value

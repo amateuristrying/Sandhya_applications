@@ -59,7 +59,10 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -111,7 +114,7 @@ private fun Modifier.drawGrain(g: ImageBitmap, alpha: Float) = this.drawBehind {
 @Composable
 fun Emblem(size: Dp, modifier: Modifier = Modifier, tint: Color = pal.ink) {
     Image(
-        painterResource(R.drawable.emblem), contentDescription = "Sandhya emblem",
+        painterResource(R.drawable.emblem), contentDescription = stringResource(R.string.emblem_cd),
         modifier = modifier.size(size * (341f / 465f), size), colorFilter = ColorFilter.tint(tint),
     )
 }
@@ -291,7 +294,9 @@ fun Segmented(options: List<String>, selected: Int, modifier: Modifier = Modifie
             options.forEachIndexed { i, o ->
                 val c by animateColorAsState(if (i == selected) p.onInk else p.inkSoft, tween(220), label = "segc")
                 Box(Modifier.weight(1f).fillMaxHeight().pressable(pressedScale = 0.96f) { onSelect(i) }, contentAlignment = Alignment.Center) {
-                    Text(o, style = sans(14.sp, c, FontWeight.Medium))
+                    // One line, shrinking to fit, so long Tamil or Telugu words never wrap inside the pill.
+                    BasicText(o, Modifier.padding(horizontal = 6.dp), style = sans(14.sp, c, FontWeight.Medium), maxLines = 1,
+                        autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = 14.sp, stepSize = 0.5.sp))
                 }
             }
         }

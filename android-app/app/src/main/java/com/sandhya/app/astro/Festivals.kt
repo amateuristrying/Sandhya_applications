@@ -1,6 +1,10 @@
 package com.sandhya.app.astro
 
+import androidx.annotation.StringRes
+import com.sandhya.app.R
 import com.sandhya.app.astro.PanchangEngine.Kala
+import com.sandhya.app.l10n.Term
+import com.sandhya.app.l10n.Txt
 import java.time.DayOfWeek
 import java.time.LocalDate
 
@@ -18,116 +22,71 @@ object Festivals {
     private const val PAUSHA = 9; private const val MAGHA = 10; private const val PHALGUNA = 11
 
     data class Rule(
-        val key: String, val name: String, val month: Int, val tithi: Int, val kala: Kala,
-        val kind: ObsKind, val fasting: Boolean, val description: String,
+        val key: String, @StringRes val name: Int, val month: Int, val tithi: Int, val kala: Kala,
+        val kind: ObsKind, val fasting: Boolean, @StringRes val description: Int,
     )
 
     val RULES = listOf(
-        Rule("nava_varsha", "Gudi Padwa · Ugadi · Chaitra Navratri begins", CHAITRA, 1, Kala.SUNRISE, ObsKind.FESTIVAL, false,
-            "Hindu New Year (Vikram Samvat) in much of India. Homes raise the Gudi or prepare Ugadi pachadi — six tastes for the six flavours of life — and Chaitra Navratri's Ghatasthapana is performed."),
-        Rule("ram_navami", "Ram Navami", CHAITRA, 9, Kala.MADHYAHNA, ObsKind.FESTIVAL, true,
-            "Birth of Shri Ram at midday on Chaitra Shukla Navami. Devotees fast, read the Ramcharitmanas and celebrate at noon, the hour of his birth."),
-        Rule("hanuman_jayanti", "Hanuman Jayanti", CHAITRA, 15, Kala.SUNRISE, ObsKind.FESTIVAL, false,
-            "Birth of Hanuman on Chaitra Purnima. Recite the Hanuman Chalisa, offer sindoor and jasmine oil, and visit a Hanuman temple at dawn."),
-        Rule("akshaya_tritiya", "Akshaya Tritiya", VAISHAKHA, 3, Kala.SUNRISE, ObsKind.FESTIVAL, false,
-            "‘The undiminishing third.’ An auspicious day for new beginnings, charity and buying gold; Parashurama Jayanti is also observed."),
-        Rule("narasimha_jayanti", "Narasimha Jayanti", VAISHAKHA, 14, Kala.EVENING, ObsKind.FESTIVAL, true,
-            "Lord Vishnu appeared as Narasimha at dusk to protect Prahlada. Fast through the day and worship at sandhya."),
-        Rule("buddha_purnima", "Buddha Purnima", VAISHAKHA, 15, Kala.SUNRISE, ObsKind.FESTIVAL, false,
-            "Vaishakha Purnima marks the birth, enlightenment and passing of the Buddha, revered as an avatar of Vishnu in many Hindu traditions."),
-        Rule("vat_savitri", "Vat Savitri Vrat · Shani Jayanti", VAISHAKHA, 30, Kala.SUNRISE, ObsKind.VRAT, true,
-            "Married women fast and tie threads around the banyan tree, remembering Savitri who won back Satyavan's life. Shani Dev's birth is also honoured."),
-        Rule("ganga_dussehra", "Ganga Dussehra", JYESHTHA, 10, Kala.SUNRISE, ObsKind.FESTIVAL, false,
-            "Descent of the Ganga to earth. A holy dip, offerings of ten items and the Ganga aarti cleanse ten kinds of sin."),
-        Rule("vat_purnima", "Vat Purnima", JYESHTHA, 15, Kala.SUNRISE, ObsKind.VRAT, true,
-            "The Purnima form of Vat Savitri observed in Maharashtra, Gujarat and the south."),
-        Rule("rath_yatra", "Jagannath Rath Yatra", ASHADHA, 2, Kala.SUNRISE, ObsKind.FESTIVAL, false,
-            "Lord Jagannath, Balabhadra and Subhadra ride their chariots through Puri to the Gundicha temple."),
-        Rule("guru_purnima", "Guru Purnima", ASHADHA, 15, Kala.SUNRISE, ObsKind.FESTIVAL, false,
-            "Vyasa Purnima — honour the guru and the teachers who carry the tradition. Begin Chaturmasya observances."),
-        Rule("hariyali_teej", "Hariyali Teej", SHRAVANA, 3, Kala.SUNRISE, ObsKind.VRAT, true,
-            "Monsoon festival of Parvati's union with Shiva. Women dress in green, apply mehendi, swing on jhoolas and fast."),
-        Rule("nag_panchami", "Nag Panchami", SHRAVANA, 5, Kala.SUNRISE, ObsKind.FESTIVAL, false,
-            "Serpent deities are worshipped with milk and flowers; digging the earth is avoided."),
-        Rule("raksha_bandhan", "Raksha Bandhan", SHRAVANA, 15, Kala.APARAHNA, ObsKind.FESTIVAL, false,
-            "Sisters tie the rakhi and pray for their brothers' wellbeing. Avoid tying it during Bhadra (Vishti karana)."),
-        Rule("janmashtami", "Krishna Janmashtami", SHRAVANA, 23, Kala.NISHITA, ObsKind.FESTIVAL, true,
-            "Birth of Shri Krishna at midnight on Ashtami. Fast through the day, sing bhajans and break the fast after the midnight puja."),
-        Rule("hartalika_teej", "Hartalika Teej", BHADRAPADA, 3, Kala.SUNRISE, ObsKind.VRAT, true,
-            "A nirjala fast kept by women for Parvati's devotion to Shiva, with night-long worship of clay idols of Shiva-Parvati."),
-        Rule("ganesh_chaturthi", "Ganesh Chaturthi", BHADRAPADA, 4, Kala.MADHYAHNA, ObsKind.FESTIVAL, false,
-            "Ganapati is installed at midday and worshipped for 1½ to 10 days. Avoid looking at the moon tonight (Mithya Dosha)."),
-        Rule("rishi_panchami", "Rishi Panchami", BHADRAPADA, 5, Kala.SUNRISE, ObsKind.VRAT, true,
-            "Homage to the Saptarishis; a purifying fast traditionally kept by women."),
-        Rule("anant_chaturdashi", "Anant Chaturdashi · Ganesh Visarjan", BHADRAPADA, 14, Kala.SUNRISE, ObsKind.FESTIVAL, false,
-            "Worship of Anant (Vishnu) with the 14-knotted thread, and immersion of Ganesh idols."),
-        Rule("pitru_paksha", "Pitru Paksha begins", BHADRAPADA, 16, Kala.SUNRISE, ObsKind.FESTIVAL, false,
-            "Sixteen lunar days for offering tarpan and shraddha to the ancestors. New purchases and celebrations are usually deferred."),
-        Rule("mahalaya", "Sarva Pitru Amavasya · Mahalaya", BHADRAPADA, 30, Kala.SUNRISE, ObsKind.FESTIVAL, false,
-            "Shraddha for all ancestors, especially those whose tithi is unknown. In Bengal, Mahalaya invokes Devi Durga."),
-        Rule("navratri", "Sharad Navratri · Ghatasthapana", ASHWIN, 1, Kala.SUNRISE, ObsKind.FESTIVAL, true,
-            "Nine nights of the Divine Mother begin with the kalash and sowing of barley. Each day honours one of the Navadurga."),
-        Rule("durga_ashtami", "Durga Ashtami", ASHWIN, 8, Kala.SUNRISE, ObsKind.FESTIVAL, true,
-            "Maha Ashtami — Kanya puja and Sandhi puja at the junction of Ashtami and Navami."),
-        Rule("maha_navami", "Maha Navami", ASHWIN, 9, Kala.SUNRISE, ObsKind.FESTIVAL, false,
-            "Final day of Navratri; Ayudha puja in the south and havan to conclude the nine nights."),
-        Rule("dussehra", "Vijayadashami · Dussehra", ASHWIN, 10, Kala.APARAHNA, ObsKind.FESTIVAL, false,
-            "Victory of Shri Ram over Ravana and of Durga over Mahishasura. Shami puja, Ravan Dahan and Vidyarambham."),
-        Rule("sharad_purnima", "Sharad Purnima", ASHWIN, 15, Kala.PRADOSH, ObsKind.FESTIVAL, false,
-            "The brightest full moon of the year. Kheer is left in the moonlight and Lakshmi is worshipped through the night (Kojagari)."),
-        Rule("karva_chauth", "Karva Chauth", ASHWIN, 19, Kala.EVENING, ObsKind.VRAT, true,
-            "Married women keep a nirjala fast from sunrise and break it after sighting the moon and offering arghya."),
-        Rule("ahoi_ashtami", "Ahoi Ashtami", ASHWIN, 23, Kala.EVENING, ObsKind.VRAT, true,
-            "Mothers fast for their children's wellbeing and break the fast on sighting the stars."),
-        Rule("dhanteras", "Dhanteras", ASHWIN, 28, Kala.PRADOSH, ObsKind.FESTIVAL, false,
-            "Dhanvantari Jayanti and the first day of Deepavali. Light the Yama deepa and bring home new metal or utensils."),
-        Rule("narak_chaturdashi", "Narak Chaturdashi · Choti Diwali", ASHWIN, 29, Kala.SUNRISE, ObsKind.FESTIVAL, false,
-            "Abhyanga snan before sunrise remembers Krishna's victory over Narakasura."),
-        Rule("diwali", "Diwali · Lakshmi Puja", ASHWIN, 30, Kala.PRADOSH, ObsKind.FESTIVAL, false,
-            "The festival of lights. Lakshmi and Ganesha are worshipped in pradosh kaal; diyas welcome prosperity and dispel darkness. Kali Puja in Bengal."),
-        Rule("govardhan", "Govardhan Puja · Annakut", KARTIKA, 1, Kala.SUNRISE, ObsKind.FESTIVAL, false,
-            "Krishna lifted Govardhan hill to shelter Vraja. A mountain of food (Annakut) is offered; Gujarati New Year."),
-        Rule("bhai_dooj", "Bhai Dooj", KARTIKA, 2, Kala.APARAHNA, ObsKind.FESTIVAL, false,
-            "Yama Dwitiya — sisters apply tilak and pray for their brothers' long life."),
-        Rule("chhath", "Chhath Puja", KARTIKA, 6, Kala.SUNRISE, ObsKind.VRAT, true,
-            "Worship of Surya and Chhathi Maiya with arghya to the setting and rising sun, kept with a rigorous 36-hour fast."),
-        Rule("kartik_purnima", "Kartik Purnima · Dev Deepawali", KARTIKA, 15, Kala.PRADOSH, ObsKind.FESTIVAL, false,
-            "Gods are said to celebrate Diwali on the ghats of Kashi; a holy dip and lamp offerings. Guru Nanak Jayanti too."),
-        Rule("vivah_panchami", "Vivah Panchami", MARGASHIRSHA, 5, Kala.SUNRISE, ObsKind.FESTIVAL, false,
-            "Celebrates the wedding of Shri Ram and Sita."),
-        Rule("dattatreya_jayanti", "Dattatreya Jayanti", MARGASHIRSHA, 15, Kala.PRADOSH, ObsKind.FESTIVAL, false,
-            "Birth of Lord Dattatreya, the combined form of Brahma, Vishnu and Shiva."),
-        Rule("mauni_amavasya", "Mauni Amavasya", PAUSHA, 30, Kala.SUNRISE, ObsKind.VRAT, false,
-            "A day of silence (mauna) and holy dips, especially at the Triveni Sangam."),
-        Rule("vasant_panchami", "Vasant Panchami · Saraswati Puja", MAGHA, 5, Kala.SUNRISE, ObsKind.FESTIVAL, false,
-            "Spring arrives. Saraswati is worshipped in yellow; children begin learning their letters."),
-        Rule("ratha_saptami", "Ratha Saptami", MAGHA, 7, Kala.SUNRISE, ObsKind.FESTIVAL, false,
-            "Surya Jayanti — the Sun turns his chariot northward. Bathe at sunrise and offer arghya."),
-        Rule("maha_shivaratri", "Maha Shivaratri", MAGHA, 29, Kala.NISHITA, ObsKind.FESTIVAL, true,
-            "The great night of Shiva. Fast, keep vigil, chant Om Namah Shivaya and offer bilva, milk and water to the lingam in four prahars."),
-        Rule("holika_dahan", "Holika Dahan", PHALGUNA, 15, Kala.PRADOSH, ObsKind.FESTIVAL, false,
-            "The bonfire recalls Prahlada's protection and Holika's burning — the triumph of devotion over arrogance."),
+        Rule("nava_varsha", R.string.fest_nava_varsha, CHAITRA, 1, Kala.SUNRISE, ObsKind.FESTIVAL, false, R.string.fest_nava_varsha_d),
+        Rule("ram_navami", R.string.fest_ram_navami, CHAITRA, 9, Kala.MADHYAHNA, ObsKind.FESTIVAL, true, R.string.fest_ram_navami_d),
+        Rule("hanuman_jayanti", R.string.fest_hanuman_jayanti, CHAITRA, 15, Kala.SUNRISE, ObsKind.FESTIVAL, false, R.string.fest_hanuman_jayanti_d),
+        Rule("akshaya_tritiya", R.string.fest_akshaya_tritiya, VAISHAKHA, 3, Kala.SUNRISE, ObsKind.FESTIVAL, false, R.string.fest_akshaya_tritiya_d),
+        Rule("narasimha_jayanti", R.string.fest_narasimha_jayanti, VAISHAKHA, 14, Kala.EVENING, ObsKind.FESTIVAL, true, R.string.fest_narasimha_jayanti_d),
+        Rule("buddha_purnima", R.string.fest_buddha_purnima, VAISHAKHA, 15, Kala.SUNRISE, ObsKind.FESTIVAL, false, R.string.fest_buddha_purnima_d),
+        Rule("vat_savitri", R.string.fest_vat_savitri, VAISHAKHA, 30, Kala.SUNRISE, ObsKind.VRAT, true, R.string.fest_vat_savitri_d),
+        Rule("ganga_dussehra", R.string.fest_ganga_dussehra, JYESHTHA, 10, Kala.SUNRISE, ObsKind.FESTIVAL, false, R.string.fest_ganga_dussehra_d),
+        Rule("vat_purnima", R.string.fest_vat_purnima, JYESHTHA, 15, Kala.SUNRISE, ObsKind.VRAT, true, R.string.fest_vat_purnima_d),
+        Rule("rath_yatra", R.string.fest_rath_yatra, ASHADHA, 2, Kala.SUNRISE, ObsKind.FESTIVAL, false, R.string.fest_rath_yatra_d),
+        Rule("guru_purnima", R.string.fest_guru_purnima, ASHADHA, 15, Kala.SUNRISE, ObsKind.FESTIVAL, false, R.string.fest_guru_purnima_d),
+        Rule("hariyali_teej", R.string.fest_hariyali_teej, SHRAVANA, 3, Kala.SUNRISE, ObsKind.VRAT, true, R.string.fest_hariyali_teej_d),
+        Rule("nag_panchami", R.string.fest_nag_panchami, SHRAVANA, 5, Kala.SUNRISE, ObsKind.FESTIVAL, false, R.string.fest_nag_panchami_d),
+        Rule("raksha_bandhan", R.string.fest_raksha_bandhan, SHRAVANA, 15, Kala.APARAHNA, ObsKind.FESTIVAL, false, R.string.fest_raksha_bandhan_d),
+        Rule("janmashtami", R.string.fest_janmashtami, SHRAVANA, 23, Kala.NISHITA, ObsKind.FESTIVAL, true, R.string.fest_janmashtami_d),
+        Rule("hartalika_teej", R.string.fest_hartalika_teej, BHADRAPADA, 3, Kala.SUNRISE, ObsKind.VRAT, true, R.string.fest_hartalika_teej_d),
+        Rule("ganesh_chaturthi", R.string.fest_ganesh_chaturthi, BHADRAPADA, 4, Kala.MADHYAHNA, ObsKind.FESTIVAL, false, R.string.fest_ganesh_chaturthi_d),
+        Rule("rishi_panchami", R.string.fest_rishi_panchami, BHADRAPADA, 5, Kala.SUNRISE, ObsKind.VRAT, true, R.string.fest_rishi_panchami_d),
+        Rule("anant_chaturdashi", R.string.fest_anant_chaturdashi, BHADRAPADA, 14, Kala.SUNRISE, ObsKind.FESTIVAL, false, R.string.fest_anant_chaturdashi_d),
+        Rule("pitru_paksha", R.string.fest_pitru_paksha, BHADRAPADA, 16, Kala.SUNRISE, ObsKind.FESTIVAL, false, R.string.fest_pitru_paksha_d),
+        Rule("mahalaya", R.string.fest_mahalaya, BHADRAPADA, 30, Kala.SUNRISE, ObsKind.FESTIVAL, false, R.string.fest_mahalaya_d),
+        Rule("navratri", R.string.fest_navratri, ASHWIN, 1, Kala.SUNRISE, ObsKind.FESTIVAL, true, R.string.fest_navratri_d),
+        Rule("durga_ashtami", R.string.fest_durga_ashtami, ASHWIN, 8, Kala.SUNRISE, ObsKind.FESTIVAL, true, R.string.fest_durga_ashtami_d),
+        Rule("maha_navami", R.string.fest_maha_navami, ASHWIN, 9, Kala.SUNRISE, ObsKind.FESTIVAL, false, R.string.fest_maha_navami_d),
+        Rule("dussehra", R.string.fest_dussehra, ASHWIN, 10, Kala.APARAHNA, ObsKind.FESTIVAL, false, R.string.fest_dussehra_d),
+        Rule("sharad_purnima", R.string.fest_sharad_purnima, ASHWIN, 15, Kala.PRADOSH, ObsKind.FESTIVAL, false, R.string.fest_sharad_purnima_d),
+        Rule("karva_chauth", R.string.fest_karva_chauth, ASHWIN, 19, Kala.EVENING, ObsKind.VRAT, true, R.string.fest_karva_chauth_d),
+        Rule("ahoi_ashtami", R.string.fest_ahoi_ashtami, ASHWIN, 23, Kala.EVENING, ObsKind.VRAT, true, R.string.fest_ahoi_ashtami_d),
+        Rule("dhanteras", R.string.fest_dhanteras, ASHWIN, 28, Kala.PRADOSH, ObsKind.FESTIVAL, false, R.string.fest_dhanteras_d),
+        Rule("narak_chaturdashi", R.string.fest_narak_chaturdashi, ASHWIN, 29, Kala.SUNRISE, ObsKind.FESTIVAL, false, R.string.fest_narak_chaturdashi_d),
+        Rule("diwali", R.string.fest_diwali, ASHWIN, 30, Kala.PRADOSH, ObsKind.FESTIVAL, false, R.string.fest_diwali_d),
+        Rule("govardhan", R.string.fest_govardhan, KARTIKA, 1, Kala.SUNRISE, ObsKind.FESTIVAL, false, R.string.fest_govardhan_d),
+        Rule("bhai_dooj", R.string.fest_bhai_dooj, KARTIKA, 2, Kala.APARAHNA, ObsKind.FESTIVAL, false, R.string.fest_bhai_dooj_d),
+        Rule("chhath", R.string.fest_chhath, KARTIKA, 6, Kala.SUNRISE, ObsKind.VRAT, true, R.string.fest_chhath_d),
+        Rule("kartik_purnima", R.string.fest_kartik_purnima, KARTIKA, 15, Kala.PRADOSH, ObsKind.FESTIVAL, false, R.string.fest_kartik_purnima_d),
+        Rule("vivah_panchami", R.string.fest_vivah_panchami, MARGASHIRSHA, 5, Kala.SUNRISE, ObsKind.FESTIVAL, false, R.string.fest_vivah_panchami_d),
+        Rule("dattatreya_jayanti", R.string.fest_dattatreya_jayanti, MARGASHIRSHA, 15, Kala.PRADOSH, ObsKind.FESTIVAL, false, R.string.fest_dattatreya_jayanti_d),
+        Rule("mauni_amavasya", R.string.fest_mauni_amavasya, PAUSHA, 30, Kala.SUNRISE, ObsKind.VRAT, false, R.string.fest_mauni_amavasya_d),
+        Rule("vasant_panchami", R.string.fest_vasant_panchami, MAGHA, 5, Kala.SUNRISE, ObsKind.FESTIVAL, false, R.string.fest_vasant_panchami_d),
+        Rule("ratha_saptami", R.string.fest_ratha_saptami, MAGHA, 7, Kala.SUNRISE, ObsKind.FESTIVAL, false, R.string.fest_ratha_saptami_d),
+        Rule("maha_shivaratri", R.string.fest_maha_shivaratri, MAGHA, 29, Kala.NISHITA, ObsKind.FESTIVAL, true, R.string.fest_maha_shivaratri_d),
+        Rule("holika_dahan", R.string.fest_holika_dahan, PHALGUNA, 15, Kala.PRADOSH, ObsKind.FESTIVAL, false, R.string.fest_holika_dahan_d),
     )
 
-    /** Ekadashi names by amānta month (Shukla, Krishna). */
-    private val EKADASHI = listOf(
-        "Kamada" to "Varuthini", "Mohini" to "Apara", "Nirjala" to "Yogini", "Devshayani" to "Kamika",
-        "Shravana Putrada" to "Aja", "Parivartini" to "Indira", "Papankusha" to "Rama", "Prabodhini (Dev Uthani)" to "Utpanna",
-        "Mokshada" to "Saphala", "Pausha Putrada" to "Shattila", "Jaya" to "Vijaya", "Amalaki" to "Papmochani",
-    )
+    /** Ekadashi names live in R.array.ekadashi: amānta month i → 2i (Shukla), 2i+1 (Krishna); 24/25 = Adhika. */
+    private fun ekadashiIndex(m: LunarMonth, shukla: Boolean) = if (m.adhika) (if (shukla) 24 else 25) else m.index * 2 + if (shukla) 0 else 1
 
-    private fun ekadashiText(name: String) = when {
-        name.startsWith("Nirjala") -> "The most austere Ekadashi — no food or water from sunrise to the next sunrise; equal in merit to all 24 Ekadashis."
-        name.startsWith("Devshayani") -> "Vishnu enters yoga-nidra; Chaturmas begins. Ashadhi Ekadashi, the Pandharpur Wari, culminates today."
-        name.startsWith("Prabodhini") -> "Vishnu awakens and Chaturmas ends; Tulsi Vivah begins and the wedding season opens."
-        name.startsWith("Mokshada") -> "Also Gita Jayanti — the day Shri Krishna spoke the Bhagavad Gita at Kurukshetra."
-        else -> "Fast for Lord Vishnu: avoid grains and beans, chant his names, and break the fast (parana) on Dwadashi after sunrise."
+    private fun ekadashiText(idx: Int) = when (idx) {
+        4 -> R.string.ekadashi_nirjala_d
+        6 -> R.string.ekadashi_devshayani_d
+        14 -> R.string.ekadashi_prabodhini_d
+        16 -> R.string.ekadashi_mokshada_d
+        else -> R.string.ekadashi_d
     }
 
+    /** Named sankrantis (by sidereal sign entered); the rest use the generic text. */
     private val SANKRANTI = mapOf(
-        0 to ("Mesha Sankranti · Baisakhi" to "The Sun enters Mesha — solar new year in Punjab, Bengal (Pohela Boishakh), Tamil Nadu (Puthandu), Kerala (Vishu) and Odisha."),
-        3 to ("Karka Sankranti" to "The Sun turns south (Dakshinayana begins)."),
-        9 to ("Makar Sankranti · Pongal" to "The Sun enters Makara and begins its northward journey (Uttarayana). Til-gud, kites, holy dips and Pongal."),
+        0 to (R.string.fest_sankranti_mesha to R.string.fest_sankranti_mesha_d),
+        3 to (R.string.fest_sankranti_karka to R.string.fest_sankranti_karka_d),
+        9 to (R.string.fest_sankranti_makar to R.string.fest_sankranti_makar_d),
     )
 
     fun compute(e: PanchangEngine, year: Int): List<Observance> {
@@ -151,55 +110,60 @@ object Festivals {
                         val rise = e.sunTimes(next).first
                         if (window.second - rise >= 0.1) day = next
                     }
-                    add(Observance(r.key, r.name, day, r.kind, r.description, r.fasting))
+                    add(Observance(r.key, Txt(r.name), day, r.kind, Txt(r.description), r.fasting))
                     fixedKeys += r.tithi
                     if (r.key == "holika_dahan") {
-                        add(Observance("holi", "Holi", day.plusDays(1), ObsKind.FESTIVAL,
-                            "Festival of colours, spring and forgiveness. Play with gulal, share gujiya and greet even old rivals."))
+                        add(Observance("holi", Txt(R.string.fest_holi), day.plusDays(1), ObsKind.FESTIVAL, Txt(R.string.fest_holi_d)))
                     }
                     if (r.key == "navratri") {
-                        for (n in 2..7) add(Observance("navratri_day", "Navratri · Day $n", day.plusDays(n - 1L), ObsKind.VRAT,
-                            "Navadurga day $n — ${NAVADURGA[n - 1]}.", fasting = true))
+                        for (n in 2..7) add(Observance("navratri_day", Txt(R.string.fest_navratri_day, n), day.plusDays(n - 1L), ObsKind.VRAT,
+                            Txt(R.string.fest_navratri_day_d, n, Term(R.array.navadurga, n - 1)), fasting = true))
                     }
                 }
             }
             // Ekadashi (Shukla 11, Krishna 26)
             for ((t, shukla) in listOf(11 to true, 26 to false)) {
-                val nm = if (m.adhika) (if (shukla) "Padmini" else "Parama") else EKADASHI[m.index].let { if (shukla) it.first else it.second }
+                val idx = ekadashiIndex(m, shukla)
                 val w = e.tithiWindow(m, t)
                 val day = e.observedDay(w, Kala.SUNRISE)
-                add(Observance("ekadashi", "$nm Ekadashi", day, ObsKind.EKADASHI, ekadashiText(nm), fasting = true))
+                add(Observance("ekadashi", Txt(R.string.ekadashi_named, Term(R.array.ekadashi, idx)), day, ObsKind.EKADASHI,
+                    Txt(ekadashiText(idx)), fasting = true))
             }
             // Monthly vrats
             for (t in listOf(13, 28)) {
                 val day = e.observedDay(e.tithiWindow(m, t), Kala.PRADOSH)
-                val prefix = when (day.dayOfWeek) { DayOfWeek.MONDAY -> "Soma "; DayOfWeek.TUESDAY -> "Bhauma "; DayOfWeek.SATURDAY -> "Shani "; else -> "" }
-                add(Observance("pradosh", "${prefix}Pradosh Vrat", day, ObsKind.MONTHLY,
-                    "Worship Shiva in the twilight (pradosh kaal) of Trayodashi with a day-long fast.", fasting = true))
+                val name = when (day.dayOfWeek) {
+                    DayOfWeek.MONDAY -> R.string.fest_pradosh_soma; DayOfWeek.TUESDAY -> R.string.fest_pradosh_bhauma
+                    DayOfWeek.SATURDAY -> R.string.fest_pradosh_shani; else -> R.string.fest_pradosh
+                }
+                add(Observance("pradosh", Txt(name), day, ObsKind.MONTHLY, Txt(R.string.fest_pradosh_d), fasting = true))
             }
             if (m.adhika || m.index != MAGHA) {
                 val day = e.observedDay(e.tithiWindow(m, 29), Kala.NISHITA)
-                add(Observance("masik_shivaratri", "Masik Shivaratri", day, ObsKind.MONTHLY,
-                    "The monthly night of Shiva on Krishna Chaturdashi.", fasting = true))
+                add(Observance("masik_shivaratri", Txt(R.string.fest_masik_shivaratri), day, ObsKind.MONTHLY,
+                    Txt(R.string.fest_masik_shivaratri_d), fasting = true))
             }
             run {
                 val day = e.observedDay(e.tithiWindow(m, 19), Kala.EVENING)
                 val angaraki = day.dayOfWeek == DayOfWeek.TUESDAY
-                if (m.adhika || m.index != ASHWIN) add(Observance("sankashti", if (angaraki) "Angaraki Sankashti Chaturthi" else "Sankashti Chaturthi", day, ObsKind.MONTHLY,
-                    "Fast for Ganesha and break it after offering arghya to the rising moon.", fasting = true))
+                if (m.adhika || m.index != ASHWIN) add(Observance("sankashti",
+                    Txt(if (angaraki) R.string.fest_sankashti_angaraki else R.string.fest_sankashti), day, ObsKind.MONTHLY,
+                    Txt(R.string.fest_sankashti_d), fasting = true))
             }
             if (m.adhika || m.index != BHADRAPADA) {
                 val day = e.observedDay(e.tithiWindow(m, 4), Kala.MADHYAHNA)
-                add(Observance("vinayaka", "Vinayaka Chaturthi", day, ObsKind.MONTHLY, "Monthly worship of Ganesha at midday."))
+                add(Observance("vinayaka", Txt(R.string.fest_vinayaka), day, ObsKind.MONTHLY, Txt(R.string.fest_vinayaka_d)))
             }
             if (15 !in fixedKeys || m.adhika) {
                 val day = e.observedDay(e.tithiWindow(m, 15), Kala.SUNRISE)
-                add(Observance("purnima", "Purnima", day, ObsKind.MONTHLY, "Full moon — Satyanarayan katha, charity and a holy dip are customary.", fasting = true))
+                add(Observance("purnima", Txt(R.string.fest_purnima), day, ObsKind.MONTHLY, Txt(R.string.fest_purnima_d), fasting = true))
             }
             if (30 !in fixedKeys || m.adhika) {
                 val day = e.observedDay(e.tithiWindow(m, 30), Kala.SUNRISE)
-                val tag = when (day.dayOfWeek) { DayOfWeek.MONDAY -> "Somvati "; DayOfWeek.SATURDAY -> "Shani "; else -> "" }
-                add(Observance("amavasya", "${tag}Amavasya", day, ObsKind.MONTHLY, "New moon — a day for tarpan to the ancestors and quiet introspection."))
+                val name = when (day.dayOfWeek) {
+                    DayOfWeek.MONDAY -> R.string.fest_amavasya_somvati; DayOfWeek.SATURDAY -> R.string.fest_amavasya_shani; else -> R.string.fest_amavasya
+                }
+                add(Observance("amavasya", Txt(name), day, ObsKind.MONTHLY, Txt(R.string.fest_amavasya_d)))
             }
         }
 
@@ -213,18 +177,14 @@ object Festivals {
                 val at = Astro.solveSankranti(s, jd, next)
                 var day = e.civilDate(at)
                 if (at > e.sunTimes(day).second) day = day.plusDays(1) // punya kaal moves to the next day after sunset
-                val (nm, text) = SANKRANTI[s] ?: ("${Names.RASHI[s]} Sankranti" to "The Sun enters ${Names.RASHI[s]} (${Names.RASHI_EN[s]}). A day for charity and a holy dip.")
+                val (nm, text) = SANKRANTI[s]?.let { (n, d) -> Txt(n) to Txt(d) }
+                    ?: (Txt(R.string.fest_sankranti, Names.rashiLoc(s)) to Txt(R.string.fest_sankranti_d, Names.rashiLoc(s), Term(R.array.rashi_western, s)))
                 add(Observance("sankranti_$s", nm, day, ObsKind.SANKRANTI, text))
-                if (s == 9) add(Observance("lohri", "Lohri", day.minusDays(1), ObsKind.FESTIVAL,
-                    "Punjabi winter bonfire festival on the eve of Makar Sankranti; offerings of til, rewri and popcorn."))
+                if (s == 9) add(Observance("lohri", Txt(R.string.fest_lohri), day.minusDays(1), ObsKind.FESTIVAL, Txt(R.string.fest_lohri_d)))
                 sign = s
             }
             jd = next
         }
         return out.sortedWith(compareBy({ it.date }, { it.kind.ordinal }))
     }
-
-    private val NAVADURGA = listOf(
-        "Shailaputri", "Brahmacharini", "Chandraghanta", "Kushmanda", "Skandamata", "Katyayani", "Kalaratri", "Mahagauri", "Siddhidatri",
-    )
 }

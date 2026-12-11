@@ -26,11 +26,21 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.sandhya.app.R
 import com.sandhya.app.astro.PLACES
+import com.sandhya.app.l10n.Fmt
+import com.sandhya.app.l10n.Lang
+import com.sandhya.app.l10n.currentLocale
+import com.sandhya.app.l10n.placeName
+import com.sandhya.app.l10n.placeRegion
+import com.sandhya.app.ui.components.LanguageSheet
+import com.sandhya.app.ui.components.currentLanguageLabel
+import java.time.LocalTime
 import com.sandhya.app.data.AppState
 import com.sandhya.app.data.SignInMethod
 import com.sandhya.app.data.ThemeMode
@@ -66,11 +76,13 @@ fun SettingsScreen(state: AppState, onBack: () -> Unit, onSignedOut: () -> Unit)
     var placeOpen by remember { mutableStateOf(false) }
     var social by remember { mutableStateOf<Pair<String, String>?>(null) }
     var confirmOut by remember { mutableStateOf(false) }
+    var language by remember { mutableStateOf(false) }
+    val locale = currentLocale()
     val notif = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
 
     Paper {
         Column(Modifier.fillMaxSize()) {
-            PageHeader("Settings", "Make Sandhya yours", onBack)
+            PageHeader(stringResource(R.string.settings_title), stringResource(R.string.settings_sub), onBack)
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(horizontal = 20.dp, vertical = 16.dp)) {
                 state.profile?.let { pr ->
                     SoftCard(Modifier.fillMaxWidth().reveal(0).pressable(pressedScale = 0.98f) { editProfile = true }) {
@@ -87,31 +99,42 @@ fun SettingsScreen(state: AppState, onBack: () -> Unit, onSignedOut: () -> Unit)
                         }
                     }
                 }
-                Section("Appearance", 1) {
-                    Segmented(listOf("Light", "Dark", "System"), s.theme.ordinal) { state.updateSettings(s.copy(theme = ThemeMode.entries[it])) }
+                Section(stringResource(R.string.language), 1) {
+                    Row(Modifier.fillMaxWidth().pressable(pressedScale = 0.98f) { language = true }.padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text("अ", style = serif(24.sp, p.accent, FontWeight.SemiBold)); HGap(12.dp)
+                        Column(Modifier.weight(1f)) {
+                            Text(currentLanguageLabel().takeUnless { Lang.chosen().isEmpty() } ?: stringResource(R.string.language_system),
+                                style = sans(15.sp, p.ink, FontWeight.Medium))
+                            Text(stringResource(R.string.language_sub), style = sans(12.sp, p.muted))
+                        }
+                        Glyph(G.CHEVRON, 16.dp, p.muted)
+                    }
                 }
-                Section("Panchang", 2) {
+                Section(stringResource(R.string.appearance), 2) {
+                    Segmented(listOf(stringResource(R.string.theme_light), stringResource(R.string.theme_dark), stringResource(R.string.theme_system)), s.theme.ordinal) { state.updateSettings(s.copy(theme = ThemeMode.entries[it])) }
+                }
+                Section(stringResource(R.string.panchang), 3) {
                     Row(Modifier.fillMaxWidth().pressable(pressedScale = 0.98f) { placeOpen = true }.padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                         Glyph(G.PIN, 22.dp, p.accent); HGap(12.dp)
                         Column(Modifier.weight(1f)) {
-                            Text("Location", style = sans(15.sp, p.ink, FontWeight.Medium))
-                            Text("${state.place.name}, ${state.place.region} · ${state.place.zone}", style = sans(12.sp, p.muted))
+                            Text(stringResource(R.string.location), style = sans(15.sp, p.ink, FontWeight.Medium))
+                            Text("${placeName(state.place)}, ${placeRegion(state.place)} · ${state.place.zone}", style = sans(12.sp, p.muted))
                         }
                         Glyph(G.CHEVRON, 16.dp, p.muted)
                     }
                     Gap(12.dp)
-                    Text("Month system", style = sans(15.sp, p.ink, FontWeight.Medium))
-                    Text("Pūrṇimānta (North India) ends months on the full moon; Amānta (South & West) on the new moon.", style = sans(12.sp, p.muted))
+                    Text(stringResource(R.string.month_system), style = sans(15.sp, p.ink, FontWeight.Medium))
+                    Text(stringResource(R.string.month_system_desc), style = sans(12.sp, p.muted))
                     Gap(10.dp)
-                    Segmented(listOf("Pūrṇimānta", "Amānta"), if (s.purnimanta) 0 else 1) { state.updateSettings(s.copy(purnimanta = it == 0)) }
+                    Segmented(listOf(stringResource(R.string.purnimanta), stringResource(R.string.amanta)), if (s.purnimanta) 0 else 1) { state.updateSettings(s.copy(purnimanta = it == 0)) }
                 }
-                Section("Notifications", 3) {
-                    ToggleRow(G.BELL, "Festival & vrat reminders", "A gentle note at 6:30 AM on observance days", s.festivalReminders) {
+                Section(stringResource(R.string.notifications), 4) {
+                    ToggleRow(G.BELL, stringResource(R.string.fest_reminders), stringResource(R.string.fest_reminders_sub, Fmt.time(LocalTime.of(6, 30), locale)), s.festivalReminders) {
                         if (it && Build.VERSION.SDK_INT >= 33) notif.launch(Manifest.permission.POST_NOTIFICATIONS)
                         state.updateSettings(s.copy(festivalReminders = it))
                     }
                 }
-                Section("Connected accounts", 4) {
+                Section(stringResource(R.string.connected_accounts), 5) {
                     SOCIALS.forEachIndexed { i, (id, name) ->
                         if (i > 0) Hairline(Modifier.padding(vertical = 4.dp))
                         val handle = s.socials[id]
@@ -119,20 +142,20 @@ fun SettingsScreen(state: AppState, onBack: () -> Unit, onSignedOut: () -> Unit)
                             Glyph(G.LINK, 22.dp, if (handle != null) p.leaf else p.muted); HGap(12.dp)
                             Column(Modifier.weight(1f)) {
                                 Text(name, style = sans(15.sp, p.ink, FontWeight.Medium))
-                                Text(handle?.let { "@$it" } ?: "Not connected", style = sans(12.sp, if (handle != null) p.leaf else p.muted))
+                                Text(handle?.let { "@$it" } ?: stringResource(R.string.not_connected), style = sans(12.sp, if (handle != null) p.leaf else p.muted))
                             }
-                            Text(if (handle != null) "Edit" else "Connect", style = sans(13.sp, p.accent, FontWeight.Medium))
+                            Text(stringResource(if (handle != null) R.string.edit else R.string.connect), style = sans(13.sp, p.accent, FontWeight.Medium))
                         }
                     }
                 }
-                Section("About", 5) {
-                    Text("Sandhya calculates the Panchang on your phone — Sun and Moon positions after Meeus' Astronomical Algorithms, Lahiri ayanamsha, tithi at local sunrise, and festivals by their classical kāla (sunrise, midday, pradosh or midnight). Regional customs vary; when in doubt, follow your family tradition.",
+                Section(stringResource(R.string.about), 6) {
+                    Text(stringResource(R.string.about_body),
                         style = sans(13.sp, p.inkSoft, lineHeight = 19.sp))
                     Gap(8.dp)
-                    Text("Version 1.0", style = sans(12.sp, p.muted))
+                    Text(stringResource(R.string.version, appVersion()), style = sans(12.sp, p.muted))
                 }
                 Gap(18.dp)
-                TextLink("Sign out", modifier = Modifier.align(Alignment.CenterHorizontally)) { confirmOut = true }
+                TextLink(stringResource(R.string.sign_out), modifier = Modifier.align(Alignment.CenterHorizontally)) { confirmOut = true }
                 Gap(20.dp)
             }
         }
@@ -144,15 +167,15 @@ fun SettingsScreen(state: AppState, onBack: () -> Unit, onSignedOut: () -> Unit)
         var phone by remember { mutableStateOf(pr.phone) }
         PaperSheet({ editProfile = false }) {
             Column(Modifier.padding(horizontal = 22.dp).padding(bottom = 22.dp)) {
-                Text("Your profile", style = serif(30.sp, p.ink))
+                Text(stringResource(R.string.your_profile), style = serif(30.sp, p.ink))
                 Gap(14.dp)
-                Eyebrow("Name"); Gap(6.dp); Field(name, { name = it }, "Name")
+                Eyebrow(stringResource(R.string.name)); Gap(6.dp); Field(name, { name = it }, stringResource(R.string.name))
                 Gap(12.dp)
-                Eyebrow("Email"); Gap(6.dp); Field(email, { email = it }, "you@example.com", keyboard = KeyboardType.Email)
+                Eyebrow(stringResource(R.string.email)); Gap(6.dp); Field(email, { email = it }, "you@example.com", keyboard = KeyboardType.Email)
                 Gap(12.dp)
-                Eyebrow("Phone"); Gap(6.dp); Field(phone, { phone = it }, "+91 98765 43210", keyboard = KeyboardType.Phone)
+                Eyebrow(stringResource(R.string.phone)); Gap(6.dp); Field(phone, { phone = it }, "+91 98765 43210", keyboard = KeyboardType.Phone)
                 Gap(18.dp)
-                InkButton("Save") {
+                InkButton(stringResource(R.string.save)) {
                     state.signUp(pr.copy(name = name.trim().ifBlank { pr.name }, email = email.trim(), phone = phone.trim(),
                         method = if (email.isNotBlank() && pr.method == SignInMethod.EMAIL || phone.isBlank()) SignInMethod.EMAIL else pr.method))
                     editProfile = false
@@ -162,38 +185,39 @@ fun SettingsScreen(state: AppState, onBack: () -> Unit, onSignedOut: () -> Unit)
     }
     if (placeOpen) PaperSheet({ placeOpen = false }) {
         Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 14.dp).padding(bottom = 20.dp)) {
-            Text("Panchang location", style = serif(28.sp, p.ink), modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp))
-            Text("Sunrise — and so the tithi of the day — depends on where you are.", style = sans(13.sp, p.muted), modifier = Modifier.padding(horizontal = 8.dp))
+            Text(stringResource(R.string.panchang_location), style = serif(28.sp, p.ink), modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp))
+            Text(stringResource(R.string.panchang_location_sub), style = sans(13.sp, p.muted), modifier = Modifier.padding(horizontal = 8.dp))
             Gap(8.dp)
-            PLACES.forEach { pl -> ChoiceRow(pl.name, "${pl.region} · ${pl.zone}", pl.id == s.placeId) { state.updateSettings(s.copy(placeId = pl.id)); placeOpen = false } }
+            PLACES.forEach { pl -> ChoiceRow(placeName(pl), "${placeRegion(pl)} · ${pl.zone}", pl.id == s.placeId) { state.updateSettings(s.copy(placeId = pl.id)); placeOpen = false } }
         }
     }
     social?.let { (id, name) ->
         var handle by remember(id) { mutableStateOf(s.socials[id] ?: "") }
         PaperSheet({ social = null }) {
             Column(Modifier.padding(horizontal = 22.dp).padding(bottom = 22.dp)) {
-                Text("Connect $name", style = serif(30.sp, p.ink))
-                Text("Add your handle to share festival greetings and your sadhana streak. Stored on this device only.", style = sans(13.sp, p.muted))
+                Text(stringResource(R.string.connect_title, name), style = serif(30.sp, p.ink))
+                Text(stringResource(R.string.connect_body), style = sans(13.sp, p.muted))
                 Gap(14.dp)
                 Field(handle, { handle = it.removePrefix("@").trim() }, "your_handle", leading = { Text("@", style = sans(16.sp, p.inkSoft)) })
                 Gap(18.dp)
-                InkButton("Save") {
+                InkButton(stringResource(R.string.save)) {
                     state.updateSettings(s.copy(socials = if (handle.isBlank()) s.socials - id else s.socials + (id to handle)))
                     social = null
                 }
                 if (s.socials[id] != null) {
                     Gap(6.dp)
-                    TextLink("Disconnect", modifier = Modifier.align(Alignment.CenterHorizontally)) { state.updateSettings(s.copy(socials = s.socials - id)); social = null }
+                    TextLink(stringResource(R.string.disconnect), modifier = Modifier.align(Alignment.CenterHorizontally)) { state.updateSettings(s.copy(socials = s.socials - id)); social = null }
                 }
             }
         }
     }
+    if (language) LanguageSheet { language = false }
     if (confirmOut) PaperSheet({ confirmOut = false }) {
         Column(Modifier.padding(horizontal = 22.dp).padding(bottom = 22.dp)) {
-            Text("Sign out?", style = serif(30.sp, p.ink))
-            Text("Your profile is removed from this phone. Alarms, fasting history and settings stay.", style = sans(14.sp, p.inkSoft))
+            Text(stringResource(R.string.sign_out_q), style = serif(30.sp, p.ink))
+            Text(stringResource(R.string.sign_out_body), style = sans(14.sp, p.inkSoft))
             Gap(18.dp)
-            InkButton("Sign out") { confirmOut = false; state.signOut(); onSignedOut() }
+            InkButton(stringResource(R.string.sign_out)) { confirmOut = false; state.signOut(); onSignedOut() }
         }
     }
 }
@@ -219,3 +243,9 @@ private fun ToggleRow(g: G, title: String, sub: String, checked: Boolean, onChan
     }
 }
 
+
+@Composable
+private fun appVersion(): String {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    return remember { runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName }.getOrNull() ?: "1.0" }
+}
