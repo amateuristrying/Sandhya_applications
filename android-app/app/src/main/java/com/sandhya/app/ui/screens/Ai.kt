@@ -78,7 +78,7 @@ fun AiScreen(state: AppState, onBack: () -> Unit) {
     val p = pal
     val ctx = LocalContext.current
     val brain = remember(state.engine, ctx) { LocalSandhya(state.engine, ctx.resources, Lang.english(ctx)) }
-    val first = state.profile?.name?.split(" ")?.first() ?: stringResource(R.string.friend)
+    val first = stringResource(R.string.friend)
     val greeting = stringResource(R.string.ai_greeting, first)
     var messages by remember { mutableStateOf(listOf(Msg(0, false, greeting))) }
     // Chips show the question in the app language but ask the curated library in English, which it understands.

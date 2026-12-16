@@ -4,8 +4,6 @@ import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -13,9 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,12 +21,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.TextAlign
 import com.sandhya.app.R
 import com.sandhya.app.astro.PLACES
 import com.sandhya.app.l10n.Fmt
@@ -42,7 +40,6 @@ import com.sandhya.app.ui.components.LanguageSheet
 import com.sandhya.app.ui.components.currentLanguageLabel
 import java.time.LocalTime
 import com.sandhya.app.data.AppState
-import com.sandhya.app.data.SignInMethod
 import com.sandhya.app.data.ThemeMode
 import com.sandhya.app.ui.components.ChoiceRow
 import com.sandhya.app.ui.components.Eyebrow
@@ -69,13 +66,11 @@ import com.sandhya.app.ui.theme.serif
 private val SOCIALS = listOf("instagram" to "Instagram", "youtube" to "YouTube", "whatsapp" to "WhatsApp", "x" to "X (Twitter)")
 
 @Composable
-fun SettingsScreen(state: AppState, onBack: () -> Unit, onSignedOut: () -> Unit) {
+fun SettingsScreen(state: AppState, onBack: () -> Unit) {
     val p = pal
     val s = state.settings
-    var editProfile by remember { mutableStateOf(false) }
     var placeOpen by remember { mutableStateOf(false) }
     var social by remember { mutableStateOf<Pair<String, String>?>(null) }
-    var confirmOut by remember { mutableStateOf(false) }
     var language by remember { mutableStateOf(false) }
     val locale = currentLocale()
     val notif = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
@@ -84,21 +79,6 @@ fun SettingsScreen(state: AppState, onBack: () -> Unit, onSignedOut: () -> Unit)
         Column(Modifier.fillMaxSize()) {
             PageHeader(stringResource(R.string.settings_title), stringResource(R.string.settings_sub), onBack)
             Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(horizontal = 20.dp, vertical = 16.dp)) {
-                state.profile?.let { pr ->
-                    SoftCard(Modifier.fillMaxWidth().reveal(0).pressable(pressedScale = 0.98f) { editProfile = true }) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Box(Modifier.size(58.dp).clip(CircleShape).background(p.ink), contentAlignment = Alignment.Center) {
-                                Text(pr.initial, style = serif(28.sp, p.onInk, FontWeight.SemiBold))
-                            }
-                            HGap(14.dp)
-                            Column(Modifier.weight(1f)) {
-                                Text(pr.name, style = serif(24.sp, p.ink, FontWeight.SemiBold))
-                                Text(pr.contact, style = sans(13.sp, p.muted))
-                            }
-                            Glyph(G.CHEVRON, 18.dp, p.muted)
-                        }
-                    }
-                }
                 Section(stringResource(R.string.language), 1) {
                     Row(Modifier.fillMaxWidth().pressable(pressedScale = 0.98f) { language = true }.padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text("अ", style = serif(24.sp, p.accent, FontWeight.SemiBold)); HGap(12.dp)
@@ -154,35 +134,13 @@ fun SettingsScreen(state: AppState, onBack: () -> Unit, onSignedOut: () -> Unit)
                     Gap(8.dp)
                     Text(stringResource(R.string.version, appVersion()), style = sans(12.sp, p.muted))
                 }
-                Gap(18.dp)
-                TextLink(stringResource(R.string.sign_out), modifier = Modifier.align(Alignment.CenterHorizontally)) { confirmOut = true }
-                Gap(20.dp)
+                Gap(26.dp)
+                CreatedBy(Modifier.align(Alignment.CenterHorizontally).reveal(7, step = 60))
+                Gap(16.dp)
             }
         }
     }
 
-    if (editProfile) state.profile?.let { pr ->
-        var name by remember { mutableStateOf(pr.name) }
-        var email by remember { mutableStateOf(pr.email) }
-        var phone by remember { mutableStateOf(pr.phone) }
-        PaperSheet({ editProfile = false }) {
-            Column(Modifier.padding(horizontal = 22.dp).padding(bottom = 22.dp)) {
-                Text(stringResource(R.string.your_profile), style = serif(30.sp, p.ink))
-                Gap(14.dp)
-                Eyebrow(stringResource(R.string.name)); Gap(6.dp); Field(name, { name = it }, stringResource(R.string.name))
-                Gap(12.dp)
-                Eyebrow(stringResource(R.string.email)); Gap(6.dp); Field(email, { email = it }, "you@example.com", keyboard = KeyboardType.Email)
-                Gap(12.dp)
-                Eyebrow(stringResource(R.string.phone)); Gap(6.dp); Field(phone, { phone = it }, "+91 98765 43210", keyboard = KeyboardType.Phone)
-                Gap(18.dp)
-                InkButton(stringResource(R.string.save)) {
-                    state.signUp(pr.copy(name = name.trim().ifBlank { pr.name }, email = email.trim(), phone = phone.trim(),
-                        method = if (email.isNotBlank() && pr.method == SignInMethod.EMAIL || phone.isBlank()) SignInMethod.EMAIL else pr.method))
-                    editProfile = false
-                }
-            }
-        }
-    }
     if (placeOpen) PaperSheet({ placeOpen = false }) {
         Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 14.dp).padding(bottom = 20.dp)) {
             Text(stringResource(R.string.panchang_location), style = serif(28.sp, p.ink), modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp))
@@ -212,14 +170,6 @@ fun SettingsScreen(state: AppState, onBack: () -> Unit, onSignedOut: () -> Unit)
         }
     }
     if (language) LanguageSheet { language = false }
-    if (confirmOut) PaperSheet({ confirmOut = false }) {
-        Column(Modifier.padding(horizontal = 22.dp).padding(bottom = 22.dp)) {
-            Text(stringResource(R.string.sign_out_q), style = serif(30.sp, p.ink))
-            Text(stringResource(R.string.sign_out_body), style = sans(14.sp, p.inkSoft))
-            Gap(18.dp)
-            InkButton(stringResource(R.string.sign_out)) { confirmOut = false; state.signOut(); onSignedOut() }
-        }
-    }
 }
 
 @Composable
@@ -248,4 +198,26 @@ private fun ToggleRow(g: G, title: String, sub: String, checked: Boolean, onChan
 private fun appVersion(): String {
     val ctx = androidx.compose.ui.platform.LocalContext.current
     return remember { runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName }.getOrNull() ?: "1.0" }
+}
+
+private const val SOFIGN = "sofign.com"
+
+/** The studio credit at the foot of Settings. Tapping it opens sofign.com in the phone's browser. */
+@Composable
+private fun CreatedBy(modifier: Modifier = Modifier) {
+    val p = pal
+    val uri = LocalUriHandler.current
+    val line = stringResource(R.string.created_by, SOFIGN)
+    val at = line.indexOf(SOFIGN)
+    Text(
+        buildAnnotatedString {
+            append(line)
+            if (at >= 0) addStyle(SpanStyle(color = p.accent, fontWeight = FontWeight.Medium), at, at + SOFIGN.length)
+        },
+        style = sans(13.sp, p.muted),
+        textAlign = TextAlign.Center,
+        modifier = modifier
+            .pressable(pressedScale = 0.95f) { runCatching { uri.openUri("https://$SOFIGN") } }
+            .padding(horizontal = 16.dp, vertical = 10.dp),
+    )
 }
