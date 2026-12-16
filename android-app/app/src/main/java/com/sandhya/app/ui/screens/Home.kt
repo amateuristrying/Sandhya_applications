@@ -188,7 +188,7 @@ private fun Sidebar(state: AppState, progress: Float, onSelect: (Route?) -> Unit
         Emblem(56.dp)
         Gap(16.dp)
         Text(stringResource(R.string.namaste), style = serif(22.sp, p.inkSoft, italic = true))
-        Text(state.profile?.name?.split(" ")?.first() ?: stringResource(R.string.friend), style = serif(36.sp, p.ink, FontWeight.Medium))
+        Text(stringResource(R.string.friend), style = serif(36.sp, p.ink, FontWeight.Medium))
         today.value?.let { d ->
             Gap(6.dp)
             Text("${d.headlineLoc.str()} · ${d.monthLoc(state.settings.purnimanta).str()}", style = sans(13.sp, p.muted))

@@ -15,12 +15,6 @@ import org.json.JSONObject
 import java.time.LocalDate
 
 enum class ThemeMode { LIGHT, DARK, SYSTEM }
-enum class SignInMethod { EMAIL, PHONE }
-
-data class Profile(val name: String, val method: SignInMethod, val email: String, val phone: String) {
-    val contact: String get() = if (method == SignInMethod.EMAIL) email else phone
-    val initial: String get() = name.trim().firstOrNull()?.uppercase() ?: "ॐ"
-}
 
 data class Settings(
     val theme: ThemeMode = ThemeMode.SYSTEM,
@@ -49,7 +43,8 @@ data class ActiveFast(val title: String, val type: String, val startMs: Long)
 class AppState(app: Application) : AndroidViewModel(app) {
     private val prefs = app.getSharedPreferences("sandhya", Context.MODE_PRIVATE)
 
-    var profile by mutableStateOf<Profile?>(null); private set
+    /** True once the user has tapped Enter Sandhya; the app then opens straight to Home. */
+    var entered by mutableStateOf(false); private set
     var settings by mutableStateOf(Settings()); private set
     var alarms by mutableStateOf<List<Alarm>>(emptyList()); private set
     var astro by mutableStateOf<AstroProfile?>(null); private set
@@ -63,10 +58,10 @@ class AppState(app: Application) : AndroidViewModel(app) {
     init { load() }
 
     private fun load() {
-        prefs.getString("profile", null)?.let { s ->
-            val o = JSONObject(s)
-            profile = Profile(o.optString("name"), SignInMethod.valueOf(o.optString("method", "EMAIL")), o.optString("email"), o.optString("phone"))
-        }
+        // Sandhya 1.0.0 asked for a name and an email or phone before entering. That sign-up is gone: anyone who signed
+        // up has already entered, and the contact details they gave are no longer used anywhere, so they are deleted.
+        if (prefs.contains("profile")) prefs.edit().putBoolean("entered", true).remove("profile").apply()
+        entered = prefs.getBoolean("entered", false)
         prefs.getString("settings", null)?.let { s ->
             val o = JSONObject(s)
             val soc = o.optJSONObject("socials")
@@ -97,15 +92,10 @@ class AppState(app: Application) : AndroidViewModel(app) {
         engine = PanchangEngine(PLACES.firstOrNull { it.id == settings.placeId } ?: PLACES.first())
     }
 
-    // ── Profile ──
-    fun signUp(p: Profile) {
-        profile = p
-        prefs.edit().putString("profile", JSONObject().put("name", p.name).put("method", p.method.name).put("email", p.email).put("phone", p.phone).toString()).apply()
-    }
-
-    fun signOut() {
-        profile = null
-        prefs.edit().remove("profile").apply()
+    // ── Welcome ──
+    fun enter() {
+        entered = true
+        prefs.edit().putBoolean("entered", true).apply()
     }
 
     // ── Settings ──
