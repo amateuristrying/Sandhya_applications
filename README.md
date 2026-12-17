@@ -6,7 +6,7 @@ Sandhya is a Hindu Panchang and spiritual companion: a calendar of tithis, festi
 
 Native Android app in Kotlin + Jetpack Compose (package `com.sandhya.app`).
 
-- **Welcome:** ASCII goddess rendered and animated on the device, and one Enter Sandhya button. There is no sign-up or account.
+- **Welcome:** ASCII goddess rendered and animated on the device, shown every time the app starts. A first visit asks "May we know your name?" and Enter Sandhya fills in once a name is typed; after that it says "Welcome back, <name>" with the button ready. The name stays on the phone and can be changed in Settings; there is no account.
 - **Home:** month calendar with tithi, moon phases and observance dots; a pull-up sheet with the day's full Panchang (tithi, nakshatra, yoga, karana, lunar month, Samvat, sunrise and sunset, Brahma muhurta, Abhijit, Rahu kaal).
 - **Panchang engine:** sidereal Sun/Moon positions (Meeus) with Lahiri ayanamsha, udaya tithi, amānta/pūrṇimānta months with adhika detection, and about 45 festivals placed by kāla rules. Computed on the device, no network.
 - **Sidebar:** Alarms (spiritual wake-up tones, Brahma muhurta / sunrise presets), Astro planning, Fasting tracker, Sandhya AI (offline, with guardrails), Settings (language, theme, location, socials, and a Created by sofign.com credit that opens the site).

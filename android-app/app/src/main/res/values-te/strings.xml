@@ -15,6 +15,9 @@
     <string name="help_f4">ఏకాదశి, ప్రతి వ్రతం లెక్క</string>
     <string name="help_f5">పూజలు, మంత్రాల గురించి సంధ్యను అడగండి</string>
     <string name="enter_sandhya">సంధ్యలోకి ప్రవేశించండి</string>
+    <string name="name_ask">మీ పేరు తెలుసుకోవచ్చా?</string>
+    <string name="welcome_back">మళ్ళీ స్వాగతం, %1$s</string>
+    <string name="your_name">మీ పేరు</string>
     <string name="namaste">నమస్తే,</string>
     <string name="friend">మిత్రమా</string>
     <string name="nav_alarms">అలారాలు</string>

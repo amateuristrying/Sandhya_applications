@@ -16,6 +16,9 @@ import java.time.LocalDate
 
 enum class ThemeMode { LIGHT, DARK, SYSTEM }
 
+/** Longest name the welcome screen and Settings accept. */
+const val NAME_MAX = 40
+
 data class Settings(
     val theme: ThemeMode = ThemeMode.SYSTEM,
     val placeId: String = "ujjain",
@@ -43,8 +46,8 @@ data class ActiveFast(val title: String, val type: String, val startMs: Long)
 class AppState(app: Application) : AndroidViewModel(app) {
     private val prefs = app.getSharedPreferences("sandhya", Context.MODE_PRIVATE)
 
-    /** True once the user has tapped Enter Sandhya; the app then opens straight to Home. */
-    var entered by mutableStateOf(false); private set
+    /** The name given on the welcome screen, or null before the first visit. It never leaves the phone. */
+    var name by mutableStateOf<String?>(null); private set
     var settings by mutableStateOf(Settings()); private set
     var alarms by mutableStateOf<List<Alarm>>(emptyList()); private set
     var astro by mutableStateOf<AstroProfile?>(null); private set
@@ -58,10 +61,14 @@ class AppState(app: Application) : AndroidViewModel(app) {
     init { load() }
 
     private fun load() {
-        // Sandhya 1.0.0 asked for a name and an email or phone before entering. That sign-up is gone: anyone who signed
-        // up has already entered, and the contact details they gave are no longer used anywhere, so they are deleted.
-        if (prefs.contains("profile")) prefs.edit().putBoolean("entered", true).remove("profile").apply()
-        entered = prefs.getBoolean("entered", false)
+        // 1.0.0 kept a profile (name, email, phone) and 1.0.1 only an "entered" flag. Keep the 1.0.0 name, so those
+        // people are welcomed back by it, and drop the rest: the email and phone are not used anywhere.
+        prefs.getString("profile", null)?.let { s ->
+            val old = runCatching { JSONObject(s).optString("name").trim().take(NAME_MAX) }.getOrDefault("")
+            prefs.edit().apply { if (old.isNotEmpty() && !prefs.contains("name")) putString("name", old) }.remove("profile").apply()
+        }
+        if (prefs.contains("entered")) prefs.edit().remove("entered").apply()
+        name = prefs.getString("name", null)?.takeIf { it.isNotBlank() }
         prefs.getString("settings", null)?.let { s ->
             val o = JSONObject(s)
             val soc = o.optJSONObject("socials")
@@ -92,10 +99,12 @@ class AppState(app: Application) : AndroidViewModel(app) {
         engine = PanchangEngine(PLACES.firstOrNull { it.id == settings.placeId } ?: PLACES.first())
     }
 
-    // ── Welcome ──
-    fun enter() {
-        entered = true
-        prefs.edit().putBoolean("entered", true).apply()
+    // ── Name ──
+    fun saveName(n: String) {
+        val clean = n.trim().take(NAME_MAX)
+        if (clean.isEmpty() || clean == name) return
+        name = clean
+        prefs.edit().putString("name", clean).apply()
     }
 
     // ── Settings ──

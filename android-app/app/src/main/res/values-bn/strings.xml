@@ -15,6 +15,9 @@
     <string name="help_f4">একাদশী ও প্রতিটি ব্রতের হিসাব</string>
     <string name="help_f5">পূজা ও মন্ত্র নিয়ে সন্ধ্যাকে জিজ্ঞাসা করুন</string>
     <string name="enter_sandhya">সন্ধ্যায় প্রবেশ করুন</string>
+    <string name="name_ask">আমরা কি আপনার নাম জানতে পারি?</string>
+    <string name="welcome_back">আবার স্বাগতম, %1$s</string>
+    <string name="your_name">আপনার নাম</string>
     <string name="namaste">নমস্কার,</string>
     <string name="friend">বন্ধু</string>
     <string name="nav_alarms">অ্যালার্ম</string>

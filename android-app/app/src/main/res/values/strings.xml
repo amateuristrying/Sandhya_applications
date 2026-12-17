@@ -17,6 +17,9 @@
     <string name="help_f4">Track Ekadashi and every vrat</string>
     <string name="help_f5">Ask Sandhya about pujas and mantras</string>
     <string name="enter_sandhya">Enter Sandhya</string>
+    <string name="name_ask">May we know your name?</string>
+    <string name="welcome_back">Welcome back, %1$s</string>
+    <string name="your_name">Your name</string>
     <string name="namaste">Namaste,</string>
     <string name="friend">friend</string>
     <string name="nav_alarms">Alarms</string>

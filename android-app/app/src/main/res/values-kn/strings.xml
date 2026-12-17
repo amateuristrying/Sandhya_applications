@@ -15,6 +15,9 @@
     <string name="help_f4">ಏಕಾದಶಿ ಮತ್ತು ಪ್ರತಿ ವ್ರತದ ಲೆಕ್ಕ</string>
     <string name="help_f5">ಪೂಜೆ ಮತ್ತು ಮಂತ್ರಗಳ ಬಗ್ಗೆ ಸಂಧ್ಯಾಳನ್ನು ಕೇಳಿ</string>
     <string name="enter_sandhya">ಸಂಧ್ಯಾಗೆ ಪ್ರವೇಶಿಸಿ</string>
+    <string name="name_ask">ನಿಮ್ಮ ಹೆಸರನ್ನು ತಿಳಿಯಬಹುದೇ?</string>
+    <string name="welcome_back">ಮರಳಿ ಸ್ವಾಗತ, %1$s</string>
+    <string name="your_name">ನಿಮ್ಮ ಹೆಸರು</string>
     <string name="namaste">ನಮಸ್ಕಾರ,</string>
     <string name="friend">ಸ್ನೇಹಿತರೇ</string>
     <string name="nav_alarms">ಅಲಾರಾಂಗಳು</string>
