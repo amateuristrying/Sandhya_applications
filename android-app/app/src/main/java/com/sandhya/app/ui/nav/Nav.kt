@@ -13,9 +13,8 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.Saver
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.ViewModel
 import com.sandhya.app.ui.motion.Ease
 
 enum class Route { WELCOME, HOME, ALARMS, ASTRO, FASTING, AI, SETTINGS }
@@ -30,13 +29,16 @@ class Navigator(initial: List<Route>) {
     fun reset(r: Route) { forward = r == Route.HOME; stack = listOf(r) }
 }
 
-/** Saved across Activity recreation (a language change recreates it), so the user stays on the same screen. */
-@Composable
-fun rememberNavigator(start: Route) = rememberSaveable(
-    saver = Saver<Navigator, List<String>>(save = { n -> n.stack.map { it.name } }, restore = { names ->
-        Navigator(names.mapNotNull { n -> Route.entries.firstOrNull { it.name == n } }.ifEmpty { listOf(Route.HOME) })
-    })
-) { Navigator(start) }
+/**
+ * Holds the screen stack for the life of the app's process. It survives the Activity recreation a language change
+ * causes, so the person stays on the same screen, but not a fresh start, so Sandhya always opens on the goddess.
+ */
+class NavModel : ViewModel() {
+    val nav = Navigator(Route.WELCOME)
+
+    /** The goddess's intro plays once per start, not again when a language change recreates the screen. */
+    var introPlayed = false
+}
 
 /** Page transitions: a soft shared-axis slide with cross-fade; entering Home blooms in from 92%. */
 @Composable

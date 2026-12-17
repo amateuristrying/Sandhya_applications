@@ -15,6 +15,9 @@
     <string name="help_f4">ஏகாதசி மற்றும் ஒவ்வொரு விரதத்தையும் கணக்கிடுங்கள்</string>
     <string name="help_f5">பூஜை, மந்திரங்கள் பற்றி சந்தியாவிடம் கேளுங்கள்</string>
     <string name="enter_sandhya">சந்தியாவுக்குள் நுழையுங்கள்</string>
+    <string name="name_ask">உங்கள் பெயரை நாங்கள் அறியலாமா?</string>
+    <string name="welcome_back">மீண்டும் வருக, %1$s</string>
+    <string name="your_name">உங்கள் பெயர்</string>
     <string name="namaste">வணக்கம்,</string>
     <string name="friend">நண்பரே</string>
     <string name="nav_alarms">அலாரங்கள்</string>

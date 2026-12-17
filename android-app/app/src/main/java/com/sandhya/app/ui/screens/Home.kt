@@ -130,14 +130,15 @@ fun HomeScreen(state: AppState, onNavigate: (Route) -> Unit) {
         val widthPx = with(LocalDensity.current) { maxWidth.toPx() }
         val fullW = maxWidth
         Paper {
-            Sidebar(state, drawer.value) { route ->
+            Sidebar(state, drawer.value.coerceIn(0f, 1f)) { route ->
                 scope.launch {
                     drawer.animateTo(0f, spring(0.9f, 420f))
                     if (route != null) onNavigate(route)
                 }
             }
         }
-        val prog = drawer.value
+        // The closing spring can dip just below 0; a negative corner radius would crash the shape.
+        val prog = drawer.value.coerceIn(0f, 1f)
         Box(
             Modifier.fillMaxSize()
                 .graphicsLayer {
@@ -188,7 +189,7 @@ private fun Sidebar(state: AppState, progress: Float, onSelect: (Route?) -> Unit
         Emblem(56.dp)
         Gap(16.dp)
         Text(stringResource(R.string.namaste), style = serif(22.sp, p.inkSoft, italic = true))
-        Text(stringResource(R.string.friend), style = serif(36.sp, p.ink, FontWeight.Medium))
+        Text(state.name?.split(" ")?.first() ?: stringResource(R.string.friend), style = serif(36.sp, p.ink, FontWeight.Medium))
         today.value?.let { d ->
             Gap(6.dp)
             Text("${d.headlineLoc.str()} · ${d.monthLoc(state.settings.purnimanta).str()}", style = sans(13.sp, p.muted))

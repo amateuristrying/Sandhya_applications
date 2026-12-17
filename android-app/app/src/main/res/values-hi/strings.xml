@@ -15,6 +15,9 @@
     <string name="help_f4">एकादशी और हर व्रत का हिसाब</string>
     <string name="help_f5">पूजा और मंत्रों के बारे में संध्या से पूछें</string>
     <string name="enter_sandhya">संध्या में प्रवेश करें</string>
+    <string name="name_ask">क्या हम आपका नाम जान सकते हैं?</string>
+    <string name="welcome_back">फिर से स्वागत है, %1$s</string>
+    <string name="your_name">आपका नाम</string>
     <string name="namaste">नमस्ते,</string>
     <string name="friend">मित्र</string>
     <string name="nav_alarms">अलार्म</string>

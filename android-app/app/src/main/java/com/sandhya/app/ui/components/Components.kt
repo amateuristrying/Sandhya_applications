@@ -4,6 +4,7 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -72,6 +73,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.sandhya.app.R
 import com.sandhya.app.ui.motion.pressable
+import com.sandhya.app.ui.motion.Ease
 import com.sandhya.app.ui.theme.pal
 import com.sandhya.app.ui.theme.sans
 import com.sandhya.app.ui.theme.serif
@@ -184,20 +186,31 @@ fun IconButton(g: G, modifier: Modifier = Modifier, size: Dp = 44.dp, tint: Colo
 
 // ─── Buttons ─────────────────────────────────────────────────────────────────
 
+/** The main button. Disabled, it is a quiet outline; when it becomes enabled, ink spreads out from its centre to fill it. */
 @Composable
 fun InkButton(text: String, modifier: Modifier = Modifier, enabled: Boolean = true, leading: G? = null, height: Dp = 60.dp, onClick: () -> Unit) {
     val p = pal
-    val bg by animateColorAsState(if (enabled) p.ink else p.muted.copy(alpha = 0.5f), tween(250), label = "inkbtn")
+    val fill by animateFloatAsState(if (enabled) 1f else 0f, tween(650, easing = Ease.ExpoOut), label = "inkFill")
+    val fg by animateColorAsState(if (enabled) p.onInk else p.muted, tween(300), label = "inkFg")
+    val shape = RoundedCornerShape(50)
     Row(
-        modifier.fillMaxWidth().height(height).clip(RoundedCornerShape(50)).background(bg)
+        modifier.fillMaxWidth().height(height).clip(shape)
+            .border(1.dp, p.ink.copy(alpha = 0.22f * (1f - fill)), shape)
+            .drawBehind {
+                if (fill > 0.001f) {
+                    val w = size.width * fill
+                    val h = size.height * (0.5f + 0.5f * fill)
+                    drawRoundRect(p.ink, Offset((size.width - w) / 2f, (size.height - h) / 2f), Size(w, h), CornerRadius(h / 2f))
+                }
+            }
             .pressable(enabled = enabled, pressedScale = 0.97f, onClick = onClick).padding(horizontal = 24.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center,
     ) {
         if (leading != null) {
-            Glyph(leading, 22.dp, p.onInk)
-            Box(Modifier.padding(horizontal = 16.dp).width(1.dp).height(26.dp).background(p.onInk.copy(alpha = 0.5f)))
+            Glyph(leading, 22.dp, fg)
+            Box(Modifier.padding(horizontal = 16.dp).width(1.dp).height(26.dp).background(fg.copy(alpha = 0.5f)))
         }
-        Text(text, style = sans(17.sp, p.onInk, FontWeight.Normal, spacing = 0.2.sp))
+        Text(text, style = sans(17.sp, fg, FontWeight.Normal, spacing = 0.2.sp))
     }
 }
 
