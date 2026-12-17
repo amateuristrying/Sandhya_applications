@@ -67,8 +67,8 @@ Created by sofign.com.
 ## Contact details
 
 - **Email:** required by Google and shown publicly on the listing. Use an address you are happy to make public.
-- **Website:** https://sandhya-seven.vercel.app
-- **Privacy policy:** https://sandhya-seven.vercel.app/privacy.html
+- **Website:** https://sandhya.sofign.com
+- **Privacy policy:** https://sandhya.sofign.com/privacy
 
 ## Graphics (files in this folder)
 
@@ -82,7 +82,7 @@ Created by sofign.com.
 
 | Question | Answer |
 |---|---|
-| Privacy policy | https://sandhya-seven.vercel.app/privacy.html |
+| Privacy policy | https://sandhya.sofign.com/privacy |
 | Ads | No, my app does not contain ads |
 | App access | All functionality is available without special access |
 | Content rating | Questionnaire category "All other app types"; answer No to violence, sexuality, language, controlled substances, gambling and user interaction. Sandhya has no chat between users and shares nothing. |
