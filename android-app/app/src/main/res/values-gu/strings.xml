@@ -92,6 +92,7 @@
     <string name="about_body">સંધ્યા પંચાંગની ગણતરી તમારા ફોન પર કરે છે — મીયસના Astronomical Algorithms મુજબ સૂર્ય-ચંદ્રની સ્થિતિ, લાહિરી અયનાંશ, સ્થાનિક સૂર્યોદયની તિથિ, અને તહેવારો તેમના શાસ્ત્રીય કાળ (સૂર્યોદય, મધ્યાહ્ન, પ્રદોષ કે મધ્યરાત્રિ) મુજબ. પ્રાદેશિક રિવાજો જુદા હોય છે; શંકા હોય તો તમારી કુળ-પરંપરા અનુસરો.</string>
     <string name="created_by">%1$s દ્વારા નિર્મિત</string>
     <string name="version">આવૃત્તિ %s</string>
+    <string name="privacy_policy">ગોપનીયતા નીતિ</string>
     <string name="save">સાચવો</string>
     <string name="panchang_location">પંચાંગનું સ્થાન</string>
     <string name="panchang_location_sub">સૂર્યોદય — અને તેથી દિવસની તિથિ — તમે ક્યાં છો તેના પર આધાર રાખે છે.</string>

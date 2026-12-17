@@ -92,6 +92,7 @@
     <string name="about_body">সন্ধ্যা আপনার ফোনেই পঞ্জিকা গণনা করে — মিউসের Astronomical Algorithms অনুযায়ী সূর্য ও চন্দ্রের অবস্থান, লাহিড়ী অয়নাংশ, স্থানীয় সূর্যোদয়ের তিথি, আর উৎসব তাদের শাস্ত্রীয় কাল (সূর্যোদয়, মধ্যাহ্ন, প্রদোষ বা মধ্যরাত্রি) অনুযায়ী। আঞ্চলিক প্রথা ভিন্ন হয়; সন্দেহ হলে পারিবারিক রীতি মানুন।</string>
     <string name="created_by">%1$s দ্বারা নির্মিত</string>
     <string name="version">সংস্করণ %s</string>
+    <string name="privacy_policy">গোপনীয়তা নীতি</string>
     <string name="save">সংরক্ষণ</string>
     <string name="panchang_location">পঞ্জিকার স্থান</string>
     <string name="panchang_location_sub">সূর্যোদয় — আর তাই দিনের তিথি — আপনি কোথায় আছেন তার উপর নির্ভর করে।</string>

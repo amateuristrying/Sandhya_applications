@@ -94,6 +94,7 @@
     <string name="about_body">Sandhya calculates the Panchang on your phone — Sun and Moon positions after Meeus’ Astronomical Algorithms, Lahiri ayanamsha, tithi at local sunrise, and festivals by their classical kāla (sunrise, midday, pradosh or midnight). Regional customs vary; when in doubt, follow your family tradition.</string>
     <string name="created_by">Created by %1$s</string>
     <string name="version">Version %s</string>
+    <string name="privacy_policy">Privacy policy</string>
     <string name="save">Save</string>
     <string name="panchang_location">Panchang location</string>
     <string name="panchang_location_sub">Sunrise — and so the tithi of the day — depends on where you are.</string>

@@ -155,6 +155,8 @@ fun SettingsScreen(state: AppState, onBack: () -> Unit) {
                         style = sans(13.sp, p.inkSoft, lineHeight = 19.sp))
                     Gap(8.dp)
                     Text(stringResource(R.string.version, appVersion()), style = sans(12.sp, p.muted))
+                    Hairline(Modifier.padding(top = 12.dp, bottom = 2.dp))
+                    PrivacyRow()
                 }
                 Gap(26.dp)
                 CreatedBy(Modifier.align(Alignment.CenterHorizontally).reveal(7, step = 60))
@@ -236,6 +238,19 @@ private fun appVersion(): String {
 }
 
 private const val SOFIGN = "sofign.com"
+private const val PRIVACY_URL = "https://sandhya.sofign.com/privacy"
+
+/** Opens the privacy policy in the browser (Google Play requires a link inside the app as well as on the listing). */
+@Composable
+private fun PrivacyRow() {
+    val p = pal
+    val uri = LocalUriHandler.current
+    Row(Modifier.fillMaxWidth().pressable(pressedScale = 0.98f) { runCatching { uri.openUri(PRIVACY_URL) } }.padding(vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically) {
+        Text(stringResource(R.string.privacy_policy), style = sans(15.sp, p.ink, FontWeight.Medium), modifier = Modifier.weight(1f))
+        Glyph(G.CHEVRON, 16.dp, p.muted)
+    }
+}
 
 /** The studio credit at the foot of Settings. Tapping it opens sofign.com in the phone's browser. */
 @Composable

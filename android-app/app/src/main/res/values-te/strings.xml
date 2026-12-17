@@ -92,6 +92,7 @@
     <string name="about_body">సంధ్య మీ ఫోన్‌లోనే పంచాంగాన్ని లెక్కిస్తుంది — మీయస్ Astronomical Algorithms ప్రకారం సూర్య చంద్రుల స్థానాలు, లాహిరీ అయనాంశ, స్థానిక సూర్యోదయ తిథి, పండుగలు వాటి శాస్త్రీయ కాలం (సూర్యోదయం, మధ్యాహ్నం, ప్రదోషం, అర్ధరాత్రి) ప్రకారం. ప్రాంతీయ ఆచారాలు వేరుగా ఉంటాయి; సందేహం ఉంటే మీ కుటుంబ సంప్రదాయాన్ని అనుసరించండి.</string>
     <string name="created_by">%1$s ద్వారా రూపొందించబడింది</string>
     <string name="version">వెర్షన్ %s</string>
+    <string name="privacy_policy">గోప్యతా విధానం</string>
     <string name="save">సేవ్ చేయండి</string>
     <string name="panchang_location">పంచాంగ స్థలం</string>
     <string name="panchang_location_sub">సూర్యోదయం — కాబట్టి ఆ రోజు తిథి — మీరు ఉన్న చోటుపై ఆధారపడుతుంది.</string>

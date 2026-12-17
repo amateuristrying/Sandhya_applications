@@ -92,6 +92,7 @@
     <string name="about_body">संध्या पंचांगाची गणना तुमच्या फोनवर करते — मीयस यांच्या Astronomical Algorithms नुसार सूर्य-चंद्राची स्थिती, लाहिरी अयनांश, स्थानिक सूर्योदयाची तिथी, आणि सण त्यांच्या शास्त्रीय काळानुसार (सूर्योदय, मध्यान्ह, प्रदोष किंवा मध्यरात्र). प्रादेशिक प्रथा वेगळ्या असतात; शंका असल्यास तुमच्या कुळाची परंपरा पाळा.</string>
     <string name="created_by">%1$s द्वारे निर्मित</string>
     <string name="version">आवृत्ती %s</string>
+    <string name="privacy_policy">गोपनीयता धोरण</string>
     <string name="save">जतन करा</string>
     <string name="panchang_location">पंचांगाचे स्थान</string>
     <string name="panchang_location_sub">सूर्योदय — आणि म्हणून दिवसाची तिथी — तुम्ही कुठे आहात यावर अवलंबून असते.</string>

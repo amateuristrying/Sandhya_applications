@@ -92,6 +92,7 @@
     <string name="about_body">ಸಂಧ್ಯಾ ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲೇ ಪಂಚಾಂಗವನ್ನು ಲೆಕ್ಕಿಸುತ್ತದೆ — ಮೀಯಸ್‌ರ Astronomical Algorithms ಪ್ರಕಾರ ಸೂರ್ಯ-ಚಂದ್ರರ ಸ್ಥಾನ, ಲಾಹಿರಿ ಅಯನಾಂಶ, ಸ್ಥಳೀಯ ಸೂರ್ಯೋದಯದ ತಿಥಿ, ಮತ್ತು ಹಬ್ಬಗಳನ್ನು ಅವುಗಳ ಶಾಸ್ತ್ರೀಯ ಕಾಲದ (ಸೂರ್ಯೋದಯ, ಮಧ್ಯಾಹ್ನ, ಪ್ರದೋಷ ಅಥವಾ ಮಧ್ಯರಾತ್ರಿ) ಪ್ರಕಾರ. ಪ್ರಾದೇಶಿಕ ಆಚರಣೆಗಳು ಬೇರೆಯಾಗಿರುತ್ತವೆ; ಸಂದೇಹವಿದ್ದರೆ ನಿಮ್ಮ ಕುಟುಂಬ ಸಂಪ್ರದಾಯವನ್ನು ಅನುಸರಿಸಿ.</string>
     <string name="created_by">%1$s ನಿಂದ ರಚಿಸಲಾಗಿದೆ</string>
     <string name="version">ಆವೃತ್ತಿ %s</string>
+    <string name="privacy_policy">ಗೌಪ್ಯತಾ ನೀತಿ</string>
     <string name="save">ಉಳಿಸಿ</string>
     <string name="panchang_location">ಪಂಚಾಂಗದ ಸ್ಥಳ</string>
     <string name="panchang_location_sub">ಸೂರ್ಯೋದಯ — ಆದ್ದರಿಂದ ದಿನದ ತಿಥಿ — ನೀವು ಇರುವ ಸ್ಥಳವನ್ನು ಅವಲಂಬಿಸಿದೆ.</string>

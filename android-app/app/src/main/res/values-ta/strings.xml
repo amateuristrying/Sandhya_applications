@@ -92,6 +92,7 @@
     <string name="about_body">சந்தியா உங்கள் ஃபோனிலேயே பஞ்சாங்கத்தைக் கணக்கிடுகிறது — மீயஸின் Astronomical Algorithms படி சூரிய, சந்திர நிலைகள், லாஹிரி அயனாம்சம், உள்ளூர் சூரிய உதயத் திதி, பண்டிகைகள் அவற்றின் சாஸ்திரக் காலப்படி (உதயம், நண்பகல், பிரதோஷம், நள்ளிரவு). வட்டார வழக்கங்கள் மாறுபடும்; சந்தேகம் இருந்தால் உங்கள் குடும்ப மரபைப் பின்பற்றுங்கள்.</string>
     <string name="created_by">%1$s ஆல் உருவாக்கப்பட்டது</string>
     <string name="version">பதிப்பு %s</string>
+    <string name="privacy_policy">தனியுரிமைக் கொள்கை</string>
     <string name="save">சேமி</string>
     <string name="panchang_location">பஞ்சாங்க இடம்</string>
     <string name="panchang_location_sub">சூரிய உதயம் — எனவே அன்றைய திதி — நீங்கள் இருக்கும் இடத்தைப் பொறுத்தது.</string>
