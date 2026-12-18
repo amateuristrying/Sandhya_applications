@@ -455,7 +455,9 @@ private fun DaySheet(state: AppState, date: LocalDate, onPick: (LocalDate) -> Un
                     stringResource(R.string.lbl_lunar_month) to stringResource(R.string.month_purnimanta, d.purnimantaMonthLoc.str()) + "\n" +
                         stringResource(R.string.month_amanta, d.month.loc.str()),
                     stringResource(R.string.lbl_samvat) to stringResource(R.string.samvat_vikram, Fmt.num(d.vikramSamvat, locale)) + "\n" +
-                        stringResource(R.string.samvat_shaka, Fmt.num(d.date.year - 78 - if (d.vikramSamvat == d.date.year + 56) 1 else 0, locale)),
+                        (d.date.year - 78 - if (d.vikramSamvat == d.date.year + 56) 1 else 0).let { shaka ->
+                            stringResource(R.string.samvat_shaka, Fmt.num(shaka, locale)) + " · " + Names.samvatsaraLoc(shaka).str()
+                        },
                     stringResource(R.string.lbl_moon_in) to "${Names.rashiLoc(d.moonRashi).str()} ${Names.RASHI_GLYPH[d.moonRashi]}",
                     stringResource(R.string.lbl_sun_in) to "${Names.rashiLoc(d.sunRashi).str()} ${Names.RASHI_GLYPH[d.sunRashi]}",
                     stringResource(R.string.lbl_moonrise) to (d.moonrise?.let(::t) ?: stringResource(R.string.moon_none_today)),
@@ -522,6 +524,12 @@ fun ObservanceCard(o: Observance, modifier: Modifier = Modifier) {
             }
             Gap(3.dp)
             Text(o.description.str(), style = sans(13.sp, p.inkSoft, lineHeight = 19.sp))
+            o.parana?.let {
+                Gap(6.dp)
+                val l = currentLocale()
+                Text(stringResource(R.string.parana_line, "${Fmt.date(it.start, "EEEdMMM", l)}, ${Fmt.time(it.start, l)} – ${Fmt.time(it.end, l)}"),
+                    style = sans(13.sp, p.ink, FontWeight.Medium))
+            }
             o.moonrise?.let {
                 Gap(6.dp)
                 Row(verticalAlignment = Alignment.CenterVertically) {

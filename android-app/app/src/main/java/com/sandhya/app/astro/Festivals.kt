@@ -24,6 +24,8 @@ object Festivals {
     data class Rule(
         val key: String, @StringRes val name: Int, val month: Int, val tithi: Int, val kala: Kala,
         val kind: ObsKind, val fasting: Boolean, @StringRes val description: Int,
+        /** Observed only under this convention (Maharashtra community dates), or everywhere when null. */
+        val region: Convention? = null,
     )
 
     val RULES = listOf(
@@ -69,6 +71,12 @@ object Festivals {
         Rule("ratha_saptami", R.string.fest_ratha_saptami, MAGHA, 7, Kala.SUNRISE, ObsKind.FESTIVAL, false, R.string.fest_ratha_saptami_d),
         Rule("maha_shivaratri", R.string.fest_maha_shivaratri, MAGHA, 29, Kala.NISHITA, ObsKind.FESTIVAL, true, R.string.fest_maha_shivaratri_d),
         Rule("holika_dahan", R.string.fest_holika_dahan, PHALGUNA, 15, Kala.PRADOSH, ObsKind.FESTIVAL, false, R.string.fest_holika_dahan_d),
+        // Maharashtra community dates, as the Marathi almanacs list them.
+        Rule("pola", R.string.fest_pola, SHRAVANA, 30, Kala.APARAHNA, ObsKind.FESTIVAL, false, R.string.fest_pola_d, Convention.MAHARASHTRA),
+        Rule("vasubaras", R.string.fest_vasubaras, ASHWIN, 27, Kala.PRADOSH, ObsKind.FESTIVAL, false, R.string.fest_vasubaras_d, Convention.MAHARASHTRA),
+        Rule("tulsi_vivah", R.string.fest_tulsi_vivah, KARTIKA, 12, Kala.SUNRISE, ObsKind.FESTIVAL, false, R.string.fest_tulsi_vivah_d, Convention.MAHARASHTRA),
+        Rule("champa_shashti", R.string.fest_champa_shashti, MARGASHIRSHA, 6, Kala.SUNRISE, ObsKind.FESTIVAL, false, R.string.fest_champa_shashti_d, Convention.MAHARASHTRA),
+        Rule("shiv_jayanti_tithi", R.string.fest_shiv_jayanti_tithi, PHALGUNA, 18, Kala.SUNRISE, ObsKind.FESTIVAL, false, R.string.fest_shiv_jayanti_d, Convention.MAHARASHTRA),
     )
 
     /** Ekadashi names live in R.array.ekadashi: amānta month i → 2i (Shukla), 2i+1 (Krishna); 24/25 = Adhika. */
@@ -101,7 +109,7 @@ object Festivals {
         for (m in months) {
             val fixedKeys = mutableSetOf<Int>()
             if (!m.adhika) {
-                for (r in RULES.filter { it.month == m.index }) {
+                for (r in RULES.filter { it.month == m.index && (it.region == null || it.region == e.convention) }) {
                     val window = e.tithiWindow(m, r.tithi)
                     var day = e.observedDay(window, r.kala)
                     if (r.key == "raksha_bandhan") {
@@ -110,10 +118,14 @@ object Festivals {
                         val rise = e.sunTimes(next).first
                         if (window.second - rise >= 0.1) day = next
                     }
+                    if (r.key == "mahalaya") day = e.aparahnaDay(window) // Sarva Pitru shraddha, by the shraddha rule
                     if (r.key == "diwali" && e.convention == Convention.MAHARASHTRA) day = e.lakshmiPujanSecondDay(window, day)
                     val moonrise = if (r.kala == Kala.MOONRISE) e.zdt(e.kalaJd(day, Kala.MOONRISE)) else null
                     add(Observance(r.key, Txt(r.name), day, r.kind, Txt(r.description), r.fasting, moonrise))
-                    fixedKeys += r.tithi
+                    if (r.region == null) fixedKeys += r.tithi
+                    if (r.key == "janmashtami" && e.convention == Convention.MAHARASHTRA) {
+                        add(Observance("gopalkala", Txt(R.string.fest_gopalkala), day.plusDays(1), ObsKind.FESTIVAL, Txt(R.string.fest_gopalkala_d)))
+                    }
                     if (r.key == "holika_dahan") {
                         add(Observance("holi", Txt(R.string.fest_holi), day.plusDays(1), ObsKind.FESTIVAL, Txt(R.string.fest_holi_d)))
                     }
@@ -126,10 +138,53 @@ object Festivals {
             // Ekadashi (Shukla 11, Krishna 26)
             for ((t, shukla) in listOf(11 to true, 26 to false)) {
                 val idx = ekadashiIndex(m, shukla)
-                val w = e.tithiWindow(m, t)
-                val day = e.observedDay(w, Kala.SUNRISE)
-                add(Observance("ekadashi", Txt(R.string.ekadashi_named, Term(R.array.ekadashi, idx)), day, ObsKind.EKADASHI,
-                    Txt(ekadashiText(idx)), fasting = true))
+                val (smarta, vaishnava) = e.ekadashiDays(m, t)
+                val maha = e.convention == Convention.MAHARASHTRA
+                val name = when {
+                    maha && idx == 6 -> Txt(R.string.ekadashi_ashadhi, Term(R.array.ekadashi, idx))
+                    maha && idx == 14 -> Txt(R.string.ekadashi_kartiki, Term(R.array.ekadashi, idx))
+                    else -> Txt(R.string.ekadashi_named, Term(R.array.ekadashi, idx))
+                }
+                val text = if (maha && idx == 14) R.string.ekadashi_kartiki_d else ekadashiText(idx)
+                if (smarta == vaishnava) {
+                    add(Observance("ekadashi", name, smarta, ObsKind.EKADASHI, Txt(text), fasting = true, parana = e.parana(smarta)))
+                } else {
+                    add(Observance("ekadashi", Txt(R.string.ekadashi_smarta, name), smarta, ObsKind.EKADASHI, Txt(text), fasting = true,
+                        parana = e.parana(smarta)))
+                    add(Observance("ekadashi_bhagavat", Txt(R.string.ekadashi_bhagavat, name), vaishnava, ObsKind.EKADASHI,
+                        Txt(R.string.ekadashi_bhagavat_d), fasting = true, parana = e.parana(vaishnava)))
+                }
+            }
+            if (m.index == BHADRAPADA && !m.adhika) {
+                // Pitru Paksha: each tithi's shraddha on the day it is current at aparahna; Bharani and Magha shraddha
+                // on the days those nakshatras are.
+                for (t in 15..29) {
+                    val day = e.aparahnaDay(e.tithiWindow(m, t))
+                    val name = if (t == 24) Txt(R.string.shraddha_avidhava) else Txt(R.string.shraddha_named, Names.tithiLoc(t))
+                    add(Observance("shraddha_$t", name, day, ObsKind.MONTHLY, Txt(R.string.shraddha_d)))
+                }
+                val from = e.civilDate(e.tithiWindow(m, 15).first)
+                val to = e.civilDate(m.endJd)
+                for ((nak, label) in listOf(1 to R.string.shraddha_bharani, 9 to R.string.shraddha_magha)) {
+                    val key = if (nak == 1) "shraddha_bharani" else "shraddha_magha"
+                    generateSequence(from) { it.plusDays(1) }.takeWhile { !it.isAfter(to) }
+                        .firstOrNull { e.nakshatraAt(e.kalaJd(it, Kala.APARAHNA)) == nak }
+                        ?.let { add(Observance(key, Txt(label), it, ObsKind.MONTHLY, Txt(R.string.shraddha_d))) }
+                }
+                if (e.convention == Convention.MAHARASHTRA) {
+                    // Jyeshtha Gauri: called on Anuradha, worshipped on Jyeshtha, sent off on Mula, each on its udaya day.
+                    var from = m.startJd
+                    for ((nak, key) in listOf(16 to "gauri_avahan", 17 to "gauri_pujan", 18 to "gauri_visarjan")) {
+                        val w = e.nakshatraWindowAfter(nak, from)
+                        val (name, text) = when (key) {
+                            "gauri_avahan" -> R.string.fest_gauri_avahan to R.string.fest_gauri_avahan_d
+                            "gauri_pujan" -> R.string.fest_gauri_pujan to R.string.fest_gauri_pujan_d
+                            else -> R.string.fest_gauri_visarjan to R.string.fest_gauri_visarjan_d
+                        }
+                        add(Observance(key, Txt(name), e.observedDay(w, Kala.SUNRISE), ObsKind.FESTIVAL, Txt(text)))
+                        from = w.first
+                    }
+                }
             }
             // Monthly vrats
             for (t in listOf(13, 28)) {
@@ -169,6 +224,29 @@ object Festivals {
                 }
                 add(Observance("amavasya", Txt(name), day, ObsKind.MONTHLY, Txt(R.string.fest_amavasya_d)))
             }
+        }
+
+        // Weekday vrats of a month: Shravan Mondays (the amanta Shravan in Maharashtra, the purnimanta one elsewhere)
+        // and, in Maharashtra, the Margashirsha Thursdays of the Mahalakshmi vrat.
+        var d = from
+        while (!d.isAfter(to)) {
+            val dow = d.dayOfWeek
+            if (dow == DayOfWeek.MONDAY || (dow == DayOfWeek.THURSDAY && e.convention == Convention.MAHARASHTRA)) {
+                val rise = e.sunTimes(d).first
+                val m = e.lunarMonthAt(rise)
+                if (!m.adhika) {
+                    val purnimanta = if (e.tithiAt(rise) > 15) (m.index + 1) % 12 else m.index
+                    val monthHere = if (e.convention == Convention.MAHARASHTRA) m.index else purnimanta
+                    if (dow == DayOfWeek.MONDAY && monthHere == SHRAVANA)
+                        add(Observance("shravan_somvar", Txt(R.string.fest_shravan_somvar), d, ObsKind.VRAT, Txt(R.string.fest_shravan_somvar_d), fasting = true))
+                    if (dow == DayOfWeek.THURSDAY && m.index == MARGASHIRSHA)
+                        add(Observance("margashirsha_guruvar", Txt(R.string.fest_margashirsha_guruvar), d, ObsKind.VRAT, Txt(R.string.fest_margashirsha_guruvar_d)))
+                }
+            }
+            d = d.plusDays(1)
+        }
+        if (e.convention == Convention.MAHARASHTRA) {
+            add(Observance("shiv_jayanti", Txt(R.string.fest_shiv_jayanti), LocalDate.of(year, 2, 19), ObsKind.FESTIVAL, Txt(R.string.fest_shiv_jayanti_d)))
         }
 
         // Solar sankrantis

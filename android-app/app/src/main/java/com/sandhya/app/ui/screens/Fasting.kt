@@ -265,20 +265,10 @@ private fun ActiveFastCard(state: AppState, todayVrat: Observance?, onComplete: 
     }
 }
 
-/** Ekadashi parana: next day after sunrise and after Hari Vasara (first quarter of Dwadashi), before Dwadashi ends. */
-fun paranaWindow(engine: PanchangEngine, ekadashiDay: LocalDate): Loc? {
-    val next = ekadashiDay.plusDays(1)
-    val rise = engine.sunTimes(next).first
-    val m = engine.lunarMonthAt(rise)
-    val t = engine.tithiAt(rise)
-    val dwadashi = if (t == 12 || t == 27) t else if (t == 11 || t == 26) t + 1 else return null
-    val (ds, de) = engine.tithiWindow(m, dwadashi)
-    val hariVasaraEnd = ds + (de - ds) / 4
-    val start = maxOf(rise, hariVasaraEnd)
-    val end = minOf(de, rise + (engine.sunTimes(next).second - rise) * 0.4)
-    if (end <= start) return Txt(R.string.parana_after_sunrise, DateLoc(next, "dMMM"))
-    return ParanaLoc(next, engine.zdt(start), engine.zdt(end))
-}
+/** Ekadashi parana window for display, or "after sunrise" when there is no clean window. */
+fun paranaWindow(engine: PanchangEngine, ekadashiDay: LocalDate): Loc =
+    engine.parana(ekadashiDay)?.let { ParanaLoc(ekadashiDay.plusDays(1), it.start, it.end) }
+        ?: Txt(R.string.parana_after_sunrise, DateLoc(ekadashiDay.plusDays(1), "dMMM"))
 
 /** A date formatted with the app language's own pattern for [skeleton]. */
 private class DateLoc(val t: java.time.temporal.TemporalAccessor, val skeleton: String) : Loc {

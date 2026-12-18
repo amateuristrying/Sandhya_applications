@@ -278,6 +278,40 @@
     <string name="ai_festival">**%1$s** **%2$s** એ છે (%3$s માટે).</string>
     <string name="ai_english_only">_આ માર્ગદર્શિકા હાલ ફક્ત અંગ્રેજીમાં લખાયેલી છે._</string>
     <string name="ekadashi_named">%s એકાદશી</string>
+    <string name="ekadashi_smarta">%s (સ્માર્ત)</string>
+    <string name="ekadashi_bhagavat">%s (ભાગવત)</string>
+    <string name="ekadashi_bhagavat_d">આ વખતે વૈષ્ણવ (ભાગવત) વ્રત સ્માર્ત વ્રતના એક દિવસ પછી છે, કારણ કે પહેલા દિવસે અરુણોદયે દશમી છે અથવા દ્વાદશી બે સૂર્યોદય સુધી છે. તમારા કુટુંબની પરંપરા અનુસરો.</string>
+    <string name="ekadashi_ashadhi">અષાઢી એકાદશી · %s</string>
+    <string name="ekadashi_kartiki">કાર્તિકી એકાદશી · %s</string>
+    <string name="ekadashi_kartiki_d">ભગવાન વિષ્ણુ જાગે છે અને ચાતુર્માસ પૂરો થાય છે. વારકરીઓ કાર્તિકી વારી માટે પંઢરપુરમાં ભેગા થાય છે, અને પછી તુલસી વિવાહ શરૂ થાય છે.</string>
+    <string name="shraddha_named">%s શ્રાદ્ધ</string>
+    <string name="shraddha_avidhava">અવિધવા નવમી શ્રાદ્ધ</string>
+    <string name="shraddha_bharani">ભરણી શ્રાદ્ધ</string>
+    <string name="shraddha_magha">મઘા શ્રાદ્ધ</string>
+    <string name="shraddha_d">આ તિથિએ અવસાન પામેલા પિતૃઓનું શ્રાદ્ધ, અપરાહ્નમાં તર્પણ અને પિંડદાન સાથે.</string>
+    <string name="fest_gopalkala">ગોપાલકાલા · દહીં હાંડી</string>
+    <string name="fest_gopalkala_d">જન્માષ્ટમીના બીજા દિવસે: બાળ કૃષ્ણની જેમ ટોળીઓ માનવ પિરામિડ બનાવી દહીંની હાંડી ફોડે છે અને ગોપાલકાલાનો પ્રસાદ વહેંચાય છે.</string>
+    <string name="fest_pola">બૈલ પોળા</string>
+    <string name="fest_pola_d">ખેડૂતો પોતાના બળદોને આરામ આપે છે, નવડાવીને શણગારે છે અને ખેતરમાં વર્ષભરની મહેનત માટે આભાર રૂપે તેમની સવારી કાઢે છે.</string>
+    <string name="fest_vasubaras">વસુ બારસ (વાઘ બારસ)</string>
+    <string name="fest_vasubaras_d">મહારાષ્ટ્રમાં દિવાળી સાંજે ગાય અને વાછરડાની પૂજાથી શરૂ થાય છે (ગોવત્સ દ્વાદશી).</string>
+    <string name="fest_tulsi_vivah">તુલસી વિવાહ પ્રારંભ</string>
+    <string name="fest_tulsi_vivah_d">ગોધૂલિ વેળાએ તુલસીના વિવાહ શ્રીકૃષ્ણ (શાલિગ્રામ) સાથે થાય છે. વિવાહ કાર્તિક પૂર્ણિમા સુધી ચાલે છે અને લગ્નની મોસમ શરૂ થાય છે.</string>
+    <string name="fest_champa_shashti">ચંપા ષષ્ઠી</string>
+    <string name="fest_champa_shashti_d">ખંડોબાનું છ દિવસનું નવરાત્ર મણિ અને મલ્લ પરના તેમના વિજય સાથે પૂરું થાય છે. ભંડારો (હળદર) ચઢાવાય છે અને ભક્તો જેજુરીમાં ભેગા થાય છે.</string>
+    <string name="fest_shiv_jayanti">છત્રપતિ શિવાજી મહારાજ જયંતી</string>
+    <string name="fest_shiv_jayanti_tithi">શિવ જયંતી (તિથિ પ્રમાણે)</string>
+    <string name="fest_shiv_jayanti_d">છત્રપતિ શિવાજી મહારાજની જન્મજયંતી. મહારાષ્ટ્ર તેને 19 ફેબ્રુઆરીએ ઊજવે છે અને ઘણા પરિવારો ફાગણ વદ ત્રીજે પણ.</string>
+    <string name="fest_gauri_avahan">જ્યેષ્ઠા ગૌરી આવાહન</string>
+    <string name="fest_gauri_avahan_d">અનુરાધા નક્ષત્રે ગૌરી (મહાલક્ષ્મી)નું ઘરમાં સ્વાગત થાય છે; બારણાથી ગણપતિ પાસેના તેમના આસન સુધી તેમનાં પગલાં દોરાય છે.</string>
+    <string name="fest_gauri_pujan">જ્યેષ્ઠા ગૌરી પૂજન</string>
+    <string name="fest_gauri_pujan_d">જ્યેષ્ઠા નક્ષત્રે ગૌરી પૂજાનો મુખ્ય દિવસ: ઉત્સવનું ભોજન, હળદર-કંકુ અને સાંજની આરતી.</string>
+    <string name="fest_gauri_visarjan">જ્યેષ્ઠા ગૌરી વિસર્જન</string>
+    <string name="fest_gauri_visarjan_d">મૂળ નક્ષત્રે ગૌરીને પ્રેમથી વિદાય અપાય છે, ઘણી વાર પાંચ દિવસના ગણપતિ સાથે.</string>
+    <string name="fest_shravan_somvar">શ્રાવણ સોમવાર</string>
+    <string name="fest_shravan_somvar_d">શ્રાવણનો સોમવાર, શિવ માટે: સાંજ સુધી ઉપવાસ રાખો અને શિવલિંગ પર બીલીપત્ર અને દૂધ ચઢાવો.</string>
+    <string name="fest_margashirsha_guruvar">માગશર ગુરુવાર</string>
+    <string name="fest_margashirsha_guruvar_d">માગશરનો ગુરુવાર: સ્ત્રીઓ મહાલક્ષ્મી વ્રત રાખે છે, કળશ સ્થાપે છે અને વ્રતકથા વાંચે છે.</string>
     <string name="ekadashi_d">ભગવાન વિષ્ણુ માટે ઉપવાસ: અનાજ અને કઠોળ ટાળો, તેમનાં નામ જપો અને દ્વાદશીએ સૂર્યોદય પછી પારણાં કરો.</string>
     <string name="ekadashi_nirjala_d">સૌથી કઠોર એકાદશી — એક સૂર્યોદયથી બીજા સૂર્યોદય સુધી અન્ન-જળ નહીં; પુણ્યમાં બધી 24 એકાદશી બરાબર.</string>
     <string name="ekadashi_devshayani_d">વિષ્ણુ યોગનિદ્રામાં જાય છે; ચાતુર્માસ શરૂ થાય છે. અષાઢી એકાદશી — આજે પંઢરપુરની વારી પૂર્ણ થાય છે.</string>
@@ -654,4 +688,66 @@
         <item quantity="one">%d દિવસમાં</item>
         <item quantity="other">%d દિવસમાં</item>
     </plurals>
+    <string-array name="samvatsara">
+        <item>પ્રભવ</item>
+        <item>વિભવ</item>
+        <item>શુક્લ</item>
+        <item>પ્રમોદ</item>
+        <item>પ્રજાપતિ</item>
+        <item>અંગિરા</item>
+        <item>શ્રીમુખ</item>
+        <item>ભાવ</item>
+        <item>યુવા</item>
+        <item>ધાતા</item>
+        <item>ઈશ્વર</item>
+        <item>બહુધાન્ય</item>
+        <item>પ્રમાથી</item>
+        <item>વિક્રમ</item>
+        <item>વૃષ</item>
+        <item>ચિત્રભાનુ</item>
+        <item>સુભાનુ</item>
+        <item>તારણ</item>
+        <item>પાર્થિવ</item>
+        <item>વ્યય</item>
+        <item>સર્વજિત્</item>
+        <item>સર્વધારી</item>
+        <item>વિરોધી</item>
+        <item>વિકૃતિ</item>
+        <item>ખર</item>
+        <item>નંદન</item>
+        <item>વિજય</item>
+        <item>જય</item>
+        <item>મન્મથ</item>
+        <item>દુર્મુખ</item>
+        <item>હેમલંબી</item>
+        <item>વિલંબી</item>
+        <item>વિકારી</item>
+        <item>શાર્વરી</item>
+        <item>પ્લવ</item>
+        <item>શુભકૃત્</item>
+        <item>શોભકૃત્</item>
+        <item>ક્રોધી</item>
+        <item>વિશ્વાવસુ</item>
+        <item>પરાભવ</item>
+        <item>પ્લવંગ</item>
+        <item>કીલક</item>
+        <item>સૌમ્ય</item>
+        <item>સાધારણ</item>
+        <item>વિરોધકૃત્</item>
+        <item>પરિધાવી</item>
+        <item>પ્રમાદી</item>
+        <item>આનંદ</item>
+        <item>રાક્ષસ</item>
+        <item>નલ</item>
+        <item>પિંગલ</item>
+        <item>કાલયુક્ત</item>
+        <item>સિદ્ધાર્થી</item>
+        <item>રૌદ્ર</item>
+        <item>દુર્મતિ</item>
+        <item>દુંદુભી</item>
+        <item>રુધિરોદ્ગારી</item>
+        <item>રક્તાક્ષી</item>
+        <item>ક્રોધન</item>
+        <item>ક્ષય</item>
+    </string-array>
 </resources>

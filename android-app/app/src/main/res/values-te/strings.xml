@@ -278,6 +278,40 @@
     <string name="ai_festival">**%1$s** **%2$s** న వస్తుంది (%3$s కోసం).</string>
     <string name="ai_english_only">_ఈ మార్గదర్శిని ప్రస్తుతం ఇంగ్లీష్‌లో మాత్రమే రాయబడింది._</string>
     <string name="ekadashi_named">%s ఏకాదశి</string>
+    <string name="ekadashi_smarta">%s (స్మార్త)</string>
+    <string name="ekadashi_bhagavat">%s (భాగవత)</string>
+    <string name="ekadashi_bhagavat_d">ఈసారి వైష్ణవ (భాగవత) వ్రతం స్మార్త వ్రతానికి ఒక రోజు తర్వాత వస్తుంది, ఎందుకంటే మొదటి రోజు అరుణోదయంలో దశమి ఉంది లేదా ద్వాదశి రెండు సూర్యోదయాల వరకు ఉంది. మీ కుటుంబ సంప్రదాయాన్ని పాటించండి.</string>
+    <string name="ekadashi_ashadhi">ఆషాఢీ ఏకాదశి · %s</string>
+    <string name="ekadashi_kartiki">కార్తీకీ ఏకాదశి · %s</string>
+    <string name="ekadashi_kartiki_d">విష్ణువు యోగనిద్ర నుండి మేల్కొంటాడు, చాతుర్మాస్యం ముగుస్తుంది. వార్కరీలు కార్తీకీ వారీ కోసం పండరిపురంలో చేరుతారు; ఆ తర్వాత తులసీ వివాహం మొదలవుతుంది.</string>
+    <string name="shraddha_named">%s శ్రాద్ధం</string>
+    <string name="shraddha_avidhava">అవిధవా నవమి శ్రాద్ధం</string>
+    <string name="shraddha_bharani">భరణి శ్రాద్ధం</string>
+    <string name="shraddha_magha">మఘ శ్రాద్ధం</string>
+    <string name="shraddha_d">ఈ తిథిన మరణించిన పితృదేవతలకు శ్రాద్ధం, అపరాహ్ణంలో తర్పణం మరియు పిండప్రదానంతో.</string>
+    <string name="fest_gopalkala">గోపాల్‌కాలా · దహీ హండీ</string>
+    <string name="fest_gopalkala_d">జన్మాష్టమి మరుసటి రోజు: బాలకృష్ణుని వలె యువ బృందాలు మానవ పిరమిడ్లు కట్టి పెరుగు కుండను పగలగొడతారు, గోపాల్‌కాలా ప్రసాదం పంచుతారు.</string>
+    <string name="fest_pola">బైల్ పోళా</string>
+    <string name="fest_pola_d">రైతులు తమ ఎద్దులకు విశ్రాంతి ఇచ్చి, స్నానం చేయించి అలంకరించి, పొలాల్లో ఏడాది పొడవునా చేసిన శ్రమకు కృతజ్ఞతగా ఊరేగింపు చేస్తారు.</string>
+    <string name="fest_vasubaras">వసు బారస్</string>
+    <string name="fest_vasubaras_d">మహారాష్ట్రలో దీపావళి సాయంత్రం ఆవు, దూడల పూజతో మొదలవుతుంది (గోవత్స ద్వాదశి).</string>
+    <string name="fest_tulsi_vivah">తులసీ వివాహం ప్రారంభం</string>
+    <string name="fest_tulsi_vivah_d">గోధూళి వేళ తులసికి శ్రీకృష్ణునితో (సాలగ్రామం) వివాహం జరుపుతారు. వివాహాలు కార్తీక పౌర్ణమి వరకు సాగుతాయి, పెళ్లిళ్ల కాలం మొదలవుతుంది.</string>
+    <string name="fest_champa_shashti">చంపా షష్ఠి</string>
+    <string name="fest_champa_shashti_d">ఖండోబా ఆరు రోజుల నవరాత్రం మణి, మల్లులపై ఆయన విజయంతో ముగుస్తుంది. భండారా (పసుపు) సమర్పిస్తారు, భక్తులు జేజురిలో చేరుతారు.</string>
+    <string name="fest_shiv_jayanti">ఛత్రపతి శివాజీ మహారాజ్ జయంతి</string>
+    <string name="fest_shiv_jayanti_tithi">శివ జయంతి (తిథి ప్రకారం)</string>
+    <string name="fest_shiv_jayanti_d">ఛత్రపతి శివాజీ మహారాజ్ జయంతి. మహారాష్ట్ర దీనిని ఫిబ్రవరి 19న జరుపుకుంటుంది, చాలా కుటుంబాలు ఫాల్గుణ బహుళ తదియనాడు కూడా.</string>
+    <string name="fest_gauri_avahan">జ్యేష్ఠా గౌరీ ఆవాహనం</string>
+    <string name="fest_gauri_avahan_d">అనూరాధ నక్షత్రంలో గౌరిని (మహాలక్ష్మి) ఇంటికి ఆహ్వానిస్తారు; గుమ్మం నుండి గణపతి పక్కన ఆమె ఆసనం వరకు ఆమె పాదముద్రలు వేస్తారు.</string>
+    <string name="fest_gauri_pujan">జ్యేష్ఠా గౌరీ పూజ</string>
+    <string name="fest_gauri_pujan_d">జ్యేష్ఠ నక్షత్రంలో గౌరీ పూజ ప్రధాన దినం: పండుగ భోజనం, పసుపు-కుంకుమ, సాయంత్రం హారతి.</string>
+    <string name="fest_gauri_visarjan">జ్యేష్ఠా గౌరీ నిమజ్జనం</string>
+    <string name="fest_gauri_visarjan_d">మూల నక్షత్రంలో గౌరికి ప్రేమతో వీడ్కోలు పలుకుతారు, తరచుగా ఐదు రోజుల గణపతితో పాటు.</string>
+    <string name="fest_shravan_somvar">శ్రావణ సోమవారం</string>
+    <string name="fest_shravan_somvar_d">శ్రావణ మాస సోమవారం, శివుని కోసం: సాయంత్రం వరకు ఉపవాసం ఉండి శివలింగానికి మారేడు దళాలు, పాలు సమర్పించండి.</string>
+    <string name="fest_margashirsha_guruvar">మార్గశిర గురువారం</string>
+    <string name="fest_margashirsha_guruvar_d">మార్గశిర మాస గురువారం: స్త్రీలు మహాలక్ష్మి వ్రతం చేసి, కలశం స్థాపించి, వ్రత కథ చదువుతారు.</string>
     <string name="ekadashi_d">శ్రీ మహావిష్ణువు కోసం ఉపవాసం: ధాన్యాలు, పప్పులు మానండి, ఆయన నామాలు జపించండి, ద్వాదశి నాడు సూర్యోదయం తర్వాత పారణ చేయండి.</string>
     <string name="ekadashi_nirjala_d">అత్యంత కఠినమైన ఏకాదశి — ఒక సూర్యోదయం నుంచి మరుసటి సూర్యోదయం వరకు అన్నం, నీరు లేవు; పుణ్యంలో 24 ఏకాదశులకు సమానం.</string>
     <string name="ekadashi_devshayani_d">విష్ణువు యోగనిద్రలోకి వెళ్తాడు; చాతుర్మాస్యం ఆరంభం. తొలి ఏకాదశి — పండరిపుర వారీ ఈరోజు పూర్తవుతుంది.</string>
@@ -654,4 +688,66 @@
         <item quantity="one">%d రోజులో</item>
         <item quantity="other">%d రోజుల్లో</item>
     </plurals>
+    <string-array name="samvatsara">
+        <item>ప్రభవ</item>
+        <item>విభవ</item>
+        <item>శుక్ల</item>
+        <item>ప్రమోదూత</item>
+        <item>ప్రజోత్పత్తి</item>
+        <item>ఆంగీరస</item>
+        <item>శ్రీముఖ</item>
+        <item>భావ</item>
+        <item>యువ</item>
+        <item>ధాత</item>
+        <item>ఈశ్వర</item>
+        <item>బహుధాన్య</item>
+        <item>ప్రమాది</item>
+        <item>విక్రమ</item>
+        <item>వృష</item>
+        <item>చిత్రభాను</item>
+        <item>స్వభాను</item>
+        <item>తారణ</item>
+        <item>పార్థివ</item>
+        <item>వ్యయ</item>
+        <item>సర్వజిత్</item>
+        <item>సర్వధారి</item>
+        <item>విరోధి</item>
+        <item>వికృతి</item>
+        <item>ఖర</item>
+        <item>నందన</item>
+        <item>విజయ</item>
+        <item>జయ</item>
+        <item>మన్మథ</item>
+        <item>దుర్ముఖి</item>
+        <item>హేవిళంబి</item>
+        <item>విళంబి</item>
+        <item>వికారి</item>
+        <item>శార్వరి</item>
+        <item>ప్లవ</item>
+        <item>శుభకృత్</item>
+        <item>శోభకృత్</item>
+        <item>క్రోధి</item>
+        <item>విశ్వావసు</item>
+        <item>పరాభవ</item>
+        <item>ప్లవంగ</item>
+        <item>కీలక</item>
+        <item>సౌమ్య</item>
+        <item>సాధారణ</item>
+        <item>విరోధికృత్</item>
+        <item>పరీధావి</item>
+        <item>ప్రమాదీచ</item>
+        <item>ఆనంద</item>
+        <item>రాక్షస</item>
+        <item>నల</item>
+        <item>పింగళ</item>
+        <item>కాళయుక్తి</item>
+        <item>సిద్ధార్థి</item>
+        <item>రౌద్రి</item>
+        <item>దుర్మతి</item>
+        <item>దుందుభి</item>
+        <item>రుధిరోద్గారి</item>
+        <item>రక్తాక్షి</item>
+        <item>క్రోధన</item>
+        <item>అక్షయ</item>
+    </string-array>
 </resources>

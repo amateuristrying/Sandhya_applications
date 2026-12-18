@@ -278,6 +278,40 @@
     <string name="ai_festival">**%1$s** **%2$s** को है (%3$s के लिए)।</string>
     <string name="ai_english_only">_यह मार्गदर्शिका अभी केवल अंग्रेज़ी में लिखी गई है।_</string>
     <string name="ekadashi_named">%s एकादशी</string>
+    <string name="ekadashi_smarta">%s (स्मार्त)</string>
+    <string name="ekadashi_bhagavat">%s (भागवत)</string>
+    <string name="ekadashi_bhagavat_d">इस बार वैष्णव (भागवत) व्रत स्मार्त व्रत के एक दिन बाद है, क्योंकि पहले दिन अरुणोदय पर दशमी है या द्वादशी दो सूर्योदयों तक है। अपने परिवार की परंपरा का पालन करें।</string>
+    <string name="ekadashi_ashadhi">आषाढ़ी एकादशी · %s</string>
+    <string name="ekadashi_kartiki">कार्तिकी एकादशी · %s</string>
+    <string name="ekadashi_kartiki_d">भगवान विष्णु जागते हैं और चातुर्मास समाप्त होता है। वारकरी कार्तिकी वारी के लिए पंढरपुर में एकत्र होते हैं, और इसके बाद तुलसी विवाह आरंभ होता है।</string>
+    <string name="shraddha_named">%s श्राद्ध</string>
+    <string name="shraddha_avidhava">अविधवा नवमी श्राद्ध</string>
+    <string name="shraddha_bharani">भरणी श्राद्ध</string>
+    <string name="shraddha_magha">मघा श्राद्ध</string>
+    <string name="shraddha_d">इस तिथि पर दिवंगत पूर्वजों का श्राद्ध, अपराह्न में तर्पण और पिंडदान के साथ।</string>
+    <string name="fest_gopalkala">गोपालकाला · दही हांडी</string>
+    <string name="fest_gopalkala_d">जन्माष्टमी के अगले दिन: बाल कृष्ण की तरह टोलियाँ मानव पिरामिड बनाकर दही की हांडी फोड़ती हैं और गोपालकाला प्रसाद बाँटा जाता है।</string>
+    <string name="fest_pola">बैल पोळा</string>
+    <string name="fest_pola_d">किसान अपने बैलों को विश्राम देते हैं, नहलाकर सजाते हैं और खेतों में साल भर के परिश्रम के लिए आभार में उनकी शोभायात्रा निकालते हैं।</string>
+    <string name="fest_vasubaras">वसु बारस</string>
+    <string name="fest_vasubaras_d">महाराष्ट्र में दिवाली संध्या को गाय और बछड़े की पूजा से आरंभ होती है (गोवत्स द्वादशी)।</string>
+    <string name="fest_tulsi_vivah">तुलसी विवाह आरंभ</string>
+    <string name="fest_tulsi_vivah_d">गोधूलि बेला में तुलसी का विवाह श्रीकृष्ण (शालिग्राम) से होता है। विवाह कार्तिक पूर्णिमा तक चलते हैं और विवाह का मौसम आरंभ होता है।</string>
+    <string name="fest_champa_shashti">चंपा षष्ठी</string>
+    <string name="fest_champa_shashti_d">खंडोबा का छह दिन का नवरात्र मणि और मल्ल पर उनकी विजय के साथ पूर्ण होता है। भंडारा (हल्दी) चढ़ाया जाता है और भक्त जेजुरी में एकत्र होते हैं।</string>
+    <string name="fest_shiv_jayanti">छत्रपति शिवाजी महाराज जयंती</string>
+    <string name="fest_shiv_jayanti_tithi">शिव जयंती (तिथि अनुसार)</string>
+    <string name="fest_shiv_jayanti_d">छत्रपति शिवाजी महाराज की जयंती। महाराष्ट्र इसे 19 फ़रवरी को मनाता है और कई परिवार फाल्गुन कृष्ण तृतीया को भी।</string>
+    <string name="fest_gauri_avahan">ज्येष्ठा गौरी आवाहन</string>
+    <string name="fest_gauri_avahan_d">अनुराधा नक्षत्र पर गौरी (महालक्ष्मी) का घर में स्वागत होता है; द्वार से गणपति के पास उनके आसन तक उनके पदचिह्न बनाए जाते हैं।</string>
+    <string name="fest_gauri_pujan">ज्येष्ठा गौरी पूजन</string>
+    <string name="fest_gauri_pujan_d">ज्येष्ठा नक्षत्र पर गौरी पूजा का मुख्य दिन: उत्सव का भोजन, हल्दी-कुमकुम और संध्या आरती।</string>
+    <string name="fest_gauri_visarjan">ज्येष्ठा गौरी विसर्जन</string>
+    <string name="fest_gauri_visarjan_d">मूल नक्षत्र पर गौरी को स्नेह से विदा किया जाता है, अक्सर पाँच दिन के गणपति के साथ।</string>
+    <string name="fest_shravan_somvar">सावन सोमवार</string>
+    <string name="fest_shravan_somvar_d">श्रावण का सोमवार, शिव के लिए: संध्या तक उपवास रखें और शिवलिंग पर बेलपत्र और दूध चढ़ाएँ।</string>
+    <string name="fest_margashirsha_guruvar">मार्गशीर्ष गुरुवार</string>
+    <string name="fest_margashirsha_guruvar_d">मार्गशीर्ष का गुरुवार: महिलाएँ महालक्ष्मी व्रत रखती हैं, कलश स्थापित करती हैं और व्रत कथा पढ़ती हैं।</string>
     <string name="ekadashi_d">भगवान विष्णु के लिए व्रत: अनाज और फलियाँ न लें, उनके नाम जपें, और द्वादशी को सूर्योदय के बाद पारण करें।</string>
     <string name="ekadashi_nirjala_d">सबसे कठिन एकादशी — एक सूर्योदय से अगले सूर्योदय तक न अन्न, न जल; पुण्य में सभी 24 एकादशियों के बराबर।</string>
     <string name="ekadashi_devshayani_d">विष्णु योगनिद्रा में जाते हैं; चातुर्मास आरंभ। आषाढ़ी एकादशी — आज पंढरपुर की वारी पूर्ण होती है।</string>
@@ -654,4 +688,66 @@
         <item quantity="one">%d दिन में</item>
         <item quantity="other">%d दिनों में</item>
     </plurals>
+    <string-array name="samvatsara">
+        <item>प्रभव</item>
+        <item>विभव</item>
+        <item>शुक्ल</item>
+        <item>प्रमोद</item>
+        <item>प्रजापति</item>
+        <item>अंगिरा</item>
+        <item>श्रीमुख</item>
+        <item>भाव</item>
+        <item>युवा</item>
+        <item>धाता</item>
+        <item>ईश्वर</item>
+        <item>बहुधान्य</item>
+        <item>प्रमाथी</item>
+        <item>विक्रम</item>
+        <item>वृष</item>
+        <item>चित्रभानु</item>
+        <item>सुभानु</item>
+        <item>तारण</item>
+        <item>पार्थिव</item>
+        <item>व्यय</item>
+        <item>सर्वजित्</item>
+        <item>सर्वधारी</item>
+        <item>विरोधी</item>
+        <item>विकृति</item>
+        <item>खर</item>
+        <item>नंदन</item>
+        <item>विजय</item>
+        <item>जय</item>
+        <item>मन्मथ</item>
+        <item>दुर्मुख</item>
+        <item>हेमलंबी</item>
+        <item>विलंबी</item>
+        <item>विकारी</item>
+        <item>शार्वरी</item>
+        <item>प्लव</item>
+        <item>शुभकृत्</item>
+        <item>शोभकृत्</item>
+        <item>क्रोधी</item>
+        <item>विश्वावसु</item>
+        <item>पराभव</item>
+        <item>प्लवंग</item>
+        <item>कीलक</item>
+        <item>सौम्य</item>
+        <item>साधारण</item>
+        <item>विरोधकृत्</item>
+        <item>परिधावी</item>
+        <item>प्रमादी</item>
+        <item>आनंद</item>
+        <item>राक्षस</item>
+        <item>नल</item>
+        <item>पिंगल</item>
+        <item>कालयुक्त</item>
+        <item>सिद्धार्थी</item>
+        <item>रौद्र</item>
+        <item>दुर्मति</item>
+        <item>दुंदुभी</item>
+        <item>रुधिरोद्गारी</item>
+        <item>रक्ताक्षी</item>
+        <item>क्रोधन</item>
+        <item>क्षय</item>
+    </string-array>
 </resources>

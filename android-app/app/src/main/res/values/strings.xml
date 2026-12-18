@@ -280,6 +280,40 @@
     <string name="ai_festival">**%1$s** falls on **%2$s** (for %3$s).</string>
     <string name="ai_english_only">_This guide is written in English for now._</string>
     <string name="ekadashi_named">%s Ekadashi</string>
+    <string name="ekadashi_smarta">%s (Smarta)</string>
+    <string name="ekadashi_bhagavat">%s (Bhagavat)</string>
+    <string name="ekadashi_bhagavat_d">The Vaishnava (Bhagavat) fast falls a day after the Smarta one this time, because Dashami touches the first dawn or Dwadashi spans two sunrises. Follow your family\'s sampradaya.</string>
+    <string name="ekadashi_ashadhi">Ashadhi Ekadashi · %s</string>
+    <string name="ekadashi_kartiki">Kartiki Ekadashi · %s</string>
+    <string name="ekadashi_kartiki_d">Vishnu awakens and Chaturmas ends. Varkaris gather at Pandharpur for the Kartiki wari, and Tulsi Vivah follows.</string>
+    <string name="shraddha_named">%s Shraddha</string>
+    <string name="shraddha_avidhava">Avidhava Navami Shraddha</string>
+    <string name="shraddha_bharani">Bharani Shraddha</string>
+    <string name="shraddha_magha">Magha Shraddha</string>
+    <string name="shraddha_d">Shraddha for ancestors who passed away on this tithi, performed in the afternoon (aparahna) with tarpan and pinda daan.</string>
+    <string name="fest_gopalkala">Gopalkala · Dahi Handi</string>
+    <string name="fest_gopalkala_d">The day after Janmashtami: youth groups build human pyramids to break the curd pot, as young Krishna did, and gopalkala is shared as prasad.</string>
+    <string name="fest_pola">Bail Pola</string>
+    <string name="fest_pola_d">Farmers rest their bullocks, bathe and decorate them, and lead them in procession in thanks for the year\'s work in the fields.</string>
+    <string name="fest_vasubaras">Vasu Baras</string>
+    <string name="fest_vasubaras_d">Diwali begins in Maharashtra with worship of a cow and her calf in the evening (Govatsa Dwadashi).</string>
+    <string name="fest_tulsi_vivah">Tulsi Vivah begins</string>
+    <string name="fest_tulsi_vivah_d">The tulsi plant is married to Shri Krishna (Shaligram) at dusk. The weddings run until Kartik Purnima and open the marriage season.</string>
+    <string name="fest_champa_shashti">Champa Shashti</string>
+    <string name="fest_champa_shashti_d">Khandoba\'s six-day Navratra ends with his victory over Mani and Malla. Bhandara (turmeric) is offered and devotees gather at Jejuri.</string>
+    <string name="fest_shiv_jayanti">Shivaji Maharaj Jayanti</string>
+    <string name="fest_shiv_jayanti_tithi">Shiv Jayanti (by tithi)</string>
+    <string name="fest_shiv_jayanti_d">The birth anniversary of Chhatrapati Shivaji Maharaj. Maharashtra marks it on 19 February and many families also on Phalguna Krishna Tritiya.</string>
+    <string name="fest_gauri_avahan">Jyeshtha Gauri Avahan</string>
+    <string name="fest_gauri_avahan_d">Gauri (Mahalakshmi) is welcomed home on Anuradha nakshatra, her footsteps drawn from the door to her seat beside Ganapati.</string>
+    <string name="fest_gauri_pujan">Jyeshtha Gauri Pujan</string>
+    <string name="fest_gauri_pujan_d">The main day of Gauri puja, on Jyeshtha nakshatra: a festive meal, haldi-kunku and the evening aarti.</string>
+    <string name="fest_gauri_visarjan">Jyeshtha Gauri Visarjan</string>
+    <string name="fest_gauri_visarjan_d">Gauri is given a fond farewell on Mula nakshatra, often together with the Ganapati who came for five days.</string>
+    <string name="fest_shravan_somvar">Shravan Somvar</string>
+    <string name="fest_shravan_somvar_d">A Monday of Shravan, kept for Shiva: fast until evening and offer bel leaves and milk at the Shivling.</string>
+    <string name="fest_margashirsha_guruvar">Margashirsha Guruvar</string>
+    <string name="fest_margashirsha_guruvar_d">A Thursday of Margashirsha: women keep the Mahalakshmi vrat, set up the kalash and read the vrat katha.</string>
     <string name="ekadashi_d">Fast for Lord Vishnu: avoid grains and beans, chant his names, and break the fast (parana) on Dwadashi after sunrise.</string>
     <string name="ekadashi_nirjala_d">The most austere Ekadashi — no food or water from sunrise to the next sunrise; equal in merit to all 24 Ekadashis.</string>
     <string name="ekadashi_devshayani_d">Vishnu enters yoga-nidra; Chaturmas begins. Ashadhi Ekadashi, the Pandharpur Wari, culminates today.</string>
@@ -670,4 +704,66 @@
         <item quantity="one">in %d day</item>
         <item quantity="other">in %d days</item>
     </plurals>
+    <string-array name="samvatsara">
+        <item>Prabhava</item>
+        <item>Vibhava</item>
+        <item>Shukla</item>
+        <item>Pramoda</item>
+        <item>Prajapati</item>
+        <item>Angirasa</item>
+        <item>Shrimukha</item>
+        <item>Bhava</item>
+        <item>Yuva</item>
+        <item>Dhatri</item>
+        <item>Ishvara</item>
+        <item>Bahudhanya</item>
+        <item>Pramathi</item>
+        <item>Vikrama</item>
+        <item>Vrisha</item>
+        <item>Chitrabhanu</item>
+        <item>Subhanu</item>
+        <item>Tarana</item>
+        <item>Parthiva</item>
+        <item>Vyaya</item>
+        <item>Sarvajit</item>
+        <item>Sarvadhari</item>
+        <item>Virodhi</item>
+        <item>Vikriti</item>
+        <item>Khara</item>
+        <item>Nandana</item>
+        <item>Vijaya</item>
+        <item>Jaya</item>
+        <item>Manmatha</item>
+        <item>Durmukha</item>
+        <item>Hemalamba</item>
+        <item>Vilamba</item>
+        <item>Vikari</item>
+        <item>Sharvari</item>
+        <item>Plava</item>
+        <item>Shubhakrit</item>
+        <item>Shobhakrit</item>
+        <item>Krodhi</item>
+        <item>Vishvavasu</item>
+        <item>Parabhava</item>
+        <item>Plavanga</item>
+        <item>Kilaka</item>
+        <item>Saumya</item>
+        <item>Sadharana</item>
+        <item>Virodhakrit</item>
+        <item>Paridhavi</item>
+        <item>Pramadi</item>
+        <item>Ananda</item>
+        <item>Rakshasa</item>
+        <item>Nala</item>
+        <item>Pingala</item>
+        <item>Kalayukta</item>
+        <item>Siddharthi</item>
+        <item>Raudra</item>
+        <item>Durmati</item>
+        <item>Dundubhi</item>
+        <item>Rudhirodgari</item>
+        <item>Raktakshi</item>
+        <item>Krodhana</item>
+        <item>Kshaya</item>
+    </string-array>
 </resources>

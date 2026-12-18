@@ -73,6 +73,8 @@ data class Observance(
     val fasting: Boolean = false,
     /** For vrats broken at moonrise (Sankashti, Karva Chauth): that evening's moonrise in the engine's city. */
     val moonrise: ZonedDateTime? = null,
+    /** For Ekadashi: the window for breaking the fast the next morning. */
+    val parana: TimeSpan? = null,
 )
 
 data class TimeSpan(val start: ZonedDateTime, val end: ZonedDateTime)
@@ -327,6 +329,25 @@ class PanchangEngine(val place: Place, val convention: Convention = Convention.f
     }
 
     /**
+     * Shraddha day for a tithi: the day whose aparahna (the fourth fifth of daylight) it overlaps most, the earlier
+     * on a tie, as Drik Panchang lists Pitru Paksha for Mumbai (2027: Trayodashi on 28 Sep with 14 minutes of
+     * aparahna). If it touches no aparahna, the aparahna-instant rule decides.
+     */
+    fun aparahnaDay(window: Pair<Double, Double>): LocalDate {
+        val (s, e) = window
+        var best: LocalDate? = null
+        var most = 0.0
+        var d = civilDate(s).minusDays(1)
+        while (!d.isAfter(civilDate(e).plusDays(1))) {
+            val (rise, set) = sunTimes(d)
+            val overlap = minOf(e, rise + (set - rise) * 0.8) - maxOf(s, rise + (set - rise) * 0.6)
+            if (overlap > most) { most = overlap; best = d }
+            d = d.plusDays(1)
+        }
+        return best ?: observedDay(window, Kala.APARAHNA)
+    }
+
+    /**
      * Lakshmi Pujan as the Marathi almanacs place it. [first] is the first evening Amāvāsyā covers pradosh.
      * When Amāvāsyā is also current at the next sunrise and lasts beyond 3½ prahar (seven-eighths) of that
      * day, they keep the puja on that second day (Dharmasindhu, as Date Panchang explained for 1 Nov 2024 and
@@ -338,6 +359,91 @@ class PanchangEngine(val place: Place, val convention: Convention = Convention.f
         val (rise, set) = sunTimes(next)
         return if (window.first <= rise && window.second >= rise + (set - rise) * 7 / 8) next else first
     }
+
+    // ── Ekadashi ────────────────────────────────────────────────────────────
+
+    /** Civil days whose sunrise falls in [a, b). */
+    private fun sunrisesIn(a: Double, b: Double): List<LocalDate> =
+        generateSequence(civilDate(a).minusDays(1)) { it.plusDays(1) }.takeWhile { !it.isAfter(civilDate(b).plusDays(1)) }
+            .filter { sunTimes(it).first.let { r -> r >= a && r < b } }.toList()
+
+    /** Arunodaya: four ghatis (96 minutes) before sunrise. */
+    private fun arunodaya(d: LocalDate) = sunTimes(d).first - 96.0 / 1440
+
+    /**
+     * The Smarta and the Vaishnava (Bhagavat) fast for Ekadashi [t] (11 or 26) of month [m], as Drik Panchang places
+     * them for Mumbai in 2026–2028; the two are the same day most months.
+     *  - Smarta: the day Ekadashi is current at sunrise. If it touches no sunrise, or if Dwadashi is gone by the next
+     *    sunrise (no Dwadashi left for parana), the day before, when Ekadashi runs through the day. If it covers two
+     *    sunrises, the second.
+     *  - Vaishnava: the first day whose arunodaya falls in Ekadashi (Ekadashi touched by Dashami at dawn is rejected),
+     *    else the next day. When Dwadashi covers two sunrises (Vanjuli Mahadwadashi), the first of them.
+     */
+    fun ekadashiDays(m: LunarMonth, t: Int): Pair<LocalDate, LocalDate> {
+        val (s, e) = tithiWindow(m, t)
+        val (ds, de) = tithiWindow(m, t + 1)
+        val udaya = sunrisesIn(s, e)
+        val smarta = when {
+            udaya.size >= 2 -> udaya[1]
+            udaya.size == 1 -> udaya[0].let { d -> if (sunTimes(d.plusDays(1)).first < de) d else d.minusDays(1) }
+            else -> civilDate(s)
+        }
+        val dawn = generateSequence(civilDate(s).minusDays(1)) { it.plusDays(1) }.takeWhile { !it.isAfter(civilDate(e).plusDays(1)) }
+            .filter { arunodaya(it).let { a -> a >= s && a < e } }.toList()
+        var vaishnava = when { dawn.size >= 2 -> dawn[1]; dawn.size == 1 -> dawn[0]; else -> civilDate(e) }
+        sunrisesIn(ds, de).takeIf { it.size >= 2 }?.let { vaishnava = it[0] }
+        return smarta to maxOf(smarta, vaishnava)
+    }
+
+    /**
+     * Ekadashi parana on the day after [fastDay], within Dwadashi and never during Hari Vasara (its first quarter):
+     * in pratahkal (the first fifth of the day) when that is clear, otherwise after madhyahna (the fourth fifth),
+     * as Drik Panchang advises. Null when Dwadashi is not current that day or neither window is open.
+     */
+    fun parana(fastDay: LocalDate): TimeSpan? {
+        val next = fastDay.plusDays(1)
+        val (rise, set) = sunTimes(next)
+        val m = lunarMonthAt(rise)
+        val t = tithiAt(rise)
+        val dwadashi = if (t == 12 || t == 27) t else if (t == 11 || t == 26) t + 1 else return null
+        val (ds, de) = tithiWindow(m, dwadashi)
+        val hariVasaraEnd = ds + (de - ds) / 4
+        val fifth = (set - rise) / 5
+        for ((from, to) in listOf(rise to rise + fifth, rise + 3 * fifth to rise + 4 * fifth)) {
+            val start = maxOf(from, hariVasaraEnd, ds)
+            val end = minOf(to, de)
+            if (end > start) return TimeSpan(zdt(start), zdt(end))
+        }
+        return null
+    }
+
+    // ── Nakshatra windows ───────────────────────────────────────────────────
+
+    /** First instant after [fromJd] at which the sidereal Moon reaches [targetDeg]. */
+    private fun moonReaches(targetDeg: Double, fromJd: Double): Double {
+        fun past(jd: Double) = Astro.norm(Astro.siderealMoon(jd) - targetDeg)
+        var a = fromJd
+        var pa = past(a)
+        while (true) {
+            val b = a + 0.25
+            val pb = past(b)
+            if (pb < pa) { // wrapped through the target
+                var lo = a; var hi = b
+                repeat(36) { val mid = (lo + hi) / 2; if (past(mid) < 180) hi = mid else lo = mid }
+                return (lo + hi) / 2
+            }
+            a = b; pa = pb
+        }
+    }
+
+    /** The next span of nakshatra [n] (0 = Ashwini) after [fromJd]. */
+    fun nakshatraWindowAfter(n: Int, fromJd: Double): Pair<Double, Double> {
+        val span = 360.0 / 27
+        val start = moonReaches(n * span, fromJd)
+        return start to moonReaches(((n + 1) % 27) * span, start + 0.01)
+    }
+
+    fun nakshatraAt(jd: Double) = floor(Astro.siderealMoon(jd) / (360.0 / 27)).toInt()
 
     fun durationText(a: ZonedDateTime, b: ZonedDateTime): Loc {
         val m = Duration.between(a, b).toMinutes()

@@ -278,6 +278,40 @@
     <string name="ai_festival">**%1$s** **%2$s** அன்று வருகிறது (%3$s-க்காக).</string>
     <string name="ai_english_only">_இந்த வழிகாட்டி தற்போது ஆங்கிலத்தில் மட்டுமே எழுதப்பட்டுள்ளது._</string>
     <string name="ekadashi_named">%s ஏகாதசி</string>
+    <string name="ekadashi_smarta">%s (ஸ்மார்த்த)</string>
+    <string name="ekadashi_bhagavat">%s (பாகவத)</string>
+    <string name="ekadashi_bhagavat_d">இம்முறை வைஷ்ணவ (பாகவத) விரதம் ஸ்மார்த்த விரதத்திற்கு ஒரு நாள் பின் வருகிறது, ஏனெனில் முதல் நாள் அருணோதயத்தில் தசமி உள்ளது அல்லது துவாதசி இரண்டு சூரிய உதயங்கள் வரை நீள்கிறது. உங்கள் குடும்ப சம்பிரதாயத்தைப் பின்பற்றுங்கள்.</string>
+    <string name="ekadashi_ashadhi">ஆஷாடி ஏகாதசி · %s</string>
+    <string name="ekadashi_kartiki">கார்த்திகி ஏகாதசி · %s</string>
+    <string name="ekadashi_kartiki_d">விஷ்ணு யோக நித்திரையிலிருந்து எழுகிறார், சாதுர்மாஸ்யம் நிறைவடைகிறது. வார்கரிகள் கார்த்திகி வாரிக்காக பண்டரிபுரத்தில் கூடுகின்றனர்; அதன் பின் துளசி விவாகம் தொடங்குகிறது.</string>
+    <string name="shraddha_named">%s சிராத்தம்</string>
+    <string name="shraddha_avidhava">அவிதவா நவமி சிராத்தம்</string>
+    <string name="shraddha_bharani">பரணி சிராத்தம்</string>
+    <string name="shraddha_magha">மக சிராத்தம்</string>
+    <string name="shraddha_d">இந்தத் திதியில் மறைந்த முன்னோர்களுக்கான சிராத்தம், அபராஹ்ணத்தில் தர்ப்பணம் மற்றும் பிண்டதானத்துடன்.</string>
+    <string name="fest_gopalkala">கோபால்காலா · தஹி ஹண்டி</string>
+    <string name="fest_gopalkala_d">ஜன்மாஷ்டமிக்கு மறுநாள்: குழந்தை கிருஷ்ணனைப் போல இளைஞர் குழுக்கள் மனித கோபுரம் அமைத்து தயிர்ப் பானையை உடைக்கின்றனர், கோபால்காலா பிரசாதம் பகிரப்படுகிறது.</string>
+    <string name="fest_pola">பைல் போளா</string>
+    <string name="fest_pola_d">விவசாயிகள் தங்கள் காளைகளுக்கு ஓய்வு அளித்து, குளிப்பாட்டி அலங்கரித்து, வயலில் ஆண்டு முழுவதும் உழைத்ததற்கு நன்றியாக ஊர்வலமாக அழைத்துச் செல்கின்றனர்.</string>
+    <string name="fest_vasubaras">வசு பாரஸ்</string>
+    <string name="fest_vasubaras_d">மகாராஷ்டிரத்தில் தீபாவளி மாலையில் பசுவையும் கன்றையும் வழிபடுவதுடன் தொடங்குகிறது (கோவத்ஸ துவாதசி).</string>
+    <string name="fest_tulsi_vivah">துளசி விவாகம் தொடக்கம்</string>
+    <string name="fest_tulsi_vivah_d">அந்திப் பொழுதில் துளசிக்கு ஸ்ரீகிருஷ்ணருடன் (சாளக்கிராமம்) திருமணம் நடத்தப்படுகிறது. இது கார்த்திகை பௌர்ணமி வரை நடைபெறும், திருமணப் பருவம் தொடங்குகிறது.</string>
+    <string name="fest_champa_shashti">சம்பா ஷஷ்டி</string>
+    <string name="fest_champa_shashti_d">கண்டோபாவின் ஆறு நாள் நவராத்திரம் மணி, மல்லன் மீதான அவரது வெற்றியுடன் நிறைவடைகிறது. பண்டாரா (மஞ்சள்) அர்ப்பணிக்கப்படுகிறது, பக்தர்கள் ஜேஜுரியில் கூடுகின்றனர்.</string>
+    <string name="fest_shiv_jayanti">சத்ரபதி சிவாஜி மகாராஜ் ஜெயந்தி</string>
+    <string name="fest_shiv_jayanti_tithi">சிவ ஜெயந்தி (திதிப்படி)</string>
+    <string name="fest_shiv_jayanti_d">சத்ரபதி சிவாஜி மகாராஜின் பிறந்தநாள். மகாராஷ்டிரம் இதை பிப்ரவரி 19 அன்று கொண்டாடுகிறது; பல குடும்பங்கள் பால்குன கிருஷ்ண திருதியையிலும் கொண்டாடுகின்றன.</string>
+    <string name="fest_gauri_avahan">ஜ்யேஷ்டா கௌரி ஆவாஹனம்</string>
+    <string name="fest_gauri_avahan_d">அனுஷ நட்சத்திரத்தில் கௌரி (மகாலட்சுமி) வீட்டிற்கு வரவேற்கப்படுகிறாள்; வாசலிலிருந்து கணபதி அருகே உள்ள அவளது ஆசனம் வரை அவளது பாதச்சுவடுகள் வரையப்படுகின்றன.</string>
+    <string name="fest_gauri_pujan">ஜ்யேஷ்டா கௌரி பூஜை</string>
+    <string name="fest_gauri_pujan_d">கேட்டை நட்சத்திரத்தில் கௌரி பூஜையின் முக்கிய நாள்: விருந்து, மஞ்சள்-குங்குமம், மாலை ஆரத்தி.</string>
+    <string name="fest_gauri_visarjan">ஜ்யேஷ்டா கௌரி விசர்ஜனம்</string>
+    <string name="fest_gauri_visarjan_d">மூல நட்சத்திரத்தில் கௌரி அன்புடன் வழியனுப்பப்படுகிறாள், பெரும்பாலும் ஐந்து நாள் கணபதியுடன்.</string>
+    <string name="fest_shravan_somvar">ஷ்ராவண சோமவாரம்</string>
+    <string name="fest_shravan_somvar_d">ஷ்ராவண மாதத் திங்கள், சிவனுக்காக: மாலை வரை விரதம் இருந்து சிவலிங்கத்திற்கு வில்வமும் பாலும் அர்ப்பணியுங்கள்.</string>
+    <string name="fest_margashirsha_guruvar">மார்கசீர்ஷ வியாழன்</string>
+    <string name="fest_margashirsha_guruvar_d">மார்கசீர்ஷ மாத வியாழன்: பெண்கள் மகாலட்சுமி விரதம் இருந்து, கலசம் அமைத்து, விரதக் கதை படிக்கின்றனர்.</string>
     <string name="ekadashi_d">மகாவிஷ்ணுவுக்கான விரதம்: தானியங்கள், பருப்புகளைத் தவிர்த்து, அவர் நாமங்களை ஜபித்து, துவாதசியில் சூரிய உதயத்துக்குப் பின் பாரணை செய்யுங்கள்.</string>
     <string name="ekadashi_nirjala_d">மிகக் கடுமையான ஏகாதசி — ஒரு உதயம் முதல் அடுத்த உதயம் வரை உணவும் நீரும் இல்லை; புண்ணியத்தில் 24 ஏகாதசிகளுக்கும் சமம்.</string>
     <string name="ekadashi_devshayani_d">விஷ்ணு யோகநித்திரையில் ஆழ்கிறார்; சாதுர்மாஸ்யம் தொடங்குகிறது. ஆஷாடி ஏகாதசி — பண்டரிபுர வாரி இன்று நிறைவடைகிறது.</string>
@@ -654,4 +688,66 @@
         <item quantity="one">%d நாளில்</item>
         <item quantity="other">%d நாட்களில்</item>
     </plurals>
+    <string-array name="samvatsara">
+        <item>பிரபவ</item>
+        <item>விபவ</item>
+        <item>சுக்ல</item>
+        <item>பிரமோதூத</item>
+        <item>பிரசோற்பத்தி</item>
+        <item>ஆங்கீரச</item>
+        <item>ஸ்ரீமுக</item>
+        <item>பவ</item>
+        <item>யுவ</item>
+        <item>தாது</item>
+        <item>ஈஸ்வர</item>
+        <item>வெகுதானிய</item>
+        <item>பிரமாதி</item>
+        <item>விக்கிரம</item>
+        <item>விஷு</item>
+        <item>சித்திரபானு</item>
+        <item>சுபானு</item>
+        <item>தாரண</item>
+        <item>பார்த்திப</item>
+        <item>விய</item>
+        <item>சர்வசித்து</item>
+        <item>சர்வதாரி</item>
+        <item>விரோதி</item>
+        <item>விக்ருதி</item>
+        <item>கர</item>
+        <item>நந்தன</item>
+        <item>விஜய</item>
+        <item>ஜய</item>
+        <item>மன்மத</item>
+        <item>துன்முகி</item>
+        <item>ஹேவிளம்பி</item>
+        <item>விளம்பி</item>
+        <item>விகாரி</item>
+        <item>சார்வரி</item>
+        <item>பிலவ</item>
+        <item>சுபகிருது</item>
+        <item>சோபகிருது</item>
+        <item>குரோதி</item>
+        <item>விசுவாவசு</item>
+        <item>பராபவ</item>
+        <item>பிலவங்க</item>
+        <item>கீலக</item>
+        <item>சௌமிய</item>
+        <item>சாதாரண</item>
+        <item>விரோதிகிருது</item>
+        <item>பரிதாபி</item>
+        <item>பிரமாதீச</item>
+        <item>ஆனந்த</item>
+        <item>ராட்சச</item>
+        <item>நள</item>
+        <item>பிங்கள</item>
+        <item>காளயுக்தி</item>
+        <item>சித்தார்த்தி</item>
+        <item>ரௌத்திரி</item>
+        <item>துன்மதி</item>
+        <item>துந்துபி</item>
+        <item>ருத்ரோத்காரி</item>
+        <item>ரக்தாட்சி</item>
+        <item>குரோதன</item>
+        <item>அட்சய</item>
+    </string-array>
 </resources>

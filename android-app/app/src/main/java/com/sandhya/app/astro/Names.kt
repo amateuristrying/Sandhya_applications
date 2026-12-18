@@ -16,6 +16,8 @@ object Names {
     /** "Shukla Dashami"; Purnima and Amavasya stand alone. */
     fun headlineLoc(t: Int): Loc = if (t == 15 || t == 30) tithiLoc(t) else Txt(R.string.paksha_tithi, pakshaLoc(t), tithiLoc(t))
     fun nakshatraLoc(i: Int): Loc = Term(R.array.nakshatra, i)
+    /** The year's name in the sixty-year cycle as the Shalivahana Shaka almanacs give it (Shaka 1947 = Vishvavasu). */
+    fun samvatsaraLoc(shakaYear: Int): Loc = Term(R.array.samvatsara, (shakaYear + 11) % 60)
     fun yogaLoc(i: Int): Loc = Term(R.array.yoga, i)
     fun karanaLoc(i: Int): Loc = Term(R.array.karana, i)
     fun rashiLoc(i: Int): Loc = Term(R.array.rashi, i)
