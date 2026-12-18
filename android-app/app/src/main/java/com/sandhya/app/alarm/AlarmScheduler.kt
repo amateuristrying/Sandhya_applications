@@ -17,10 +17,10 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.sandhya.app.MainActivity
 import com.sandhya.app.R
-import com.sandhya.app.astro.PLACES
 import com.sandhya.app.astro.PanchangEngine
 import com.sandhya.app.data.Alarm
 import com.sandhya.app.data.SONGS
+import com.sandhya.app.data.engineFor
 import org.json.JSONArray
 import com.sandhya.app.l10n.Lang
 import org.json.JSONObject
@@ -110,8 +110,7 @@ object AlarmScheduler {
         loadAlarms(ctx).forEach { schedule(ctx, it) }
         val settings = ctx.getSharedPreferences("sandhya", Context.MODE_PRIVATE).getString("settings", null)?.let { JSONObject(it) }
         if (settings?.optBoolean("festivalReminders") == true) {
-            val place = PLACES.firstOrNull { it.id == settings.optString("placeId") } ?: PLACES.first()
-            syncFestivalReminders(ctx, PanchangEngine(place), true)
+            syncFestivalReminders(ctx, engineFor(settings), true)
         }
     }
 
@@ -138,8 +137,7 @@ object AlarmScheduler {
     /** Title and text for a festival reminder on [date], in the app's current language. */
     fun festivalText(ctx: Context, date: LocalDate): Pair<String, String>? {
         val settings = ctx.getSharedPreferences("sandhya", Context.MODE_PRIVATE).getString("settings", null)?.let { JSONObject(it) }
-        val place = PLACES.firstOrNull { it.id == settings?.optString("placeId") } ?: PLACES.first()
-        val list = remindable(PanchangEngine(place).day(date).observances).ifEmpty { return null }
+        val list = remindable(engineFor(settings).day(date).observances).ifEmpty { return null }
         val r = Lang.resources(ctx)
         return list.joinToString(" · ") { it.name.resolve(r) } to list.first().description.resolve(r)
     }

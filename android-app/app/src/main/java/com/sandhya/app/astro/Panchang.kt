@@ -49,6 +49,20 @@ data class LunarMonth(val startJd: Double, val endJd: Double, val index: Int, va
 
 enum class ObsKind { FESTIVAL, VRAT, EKADASHI, SANKRANTI, MONTHLY }
 
+/**
+ * Which panchang tradition decides a festival when the classical texts allow two days.
+ * [MAHARASHTRA] follows the Marathi almanacs (Date, Soman, Ruikar and the popular wall calendars);
+ * [ALL_INDIA] follows the national drik panchangs. Only Lakshmi Pujan differs so far.
+ */
+enum class Convention {
+    MAHARASHTRA, ALL_INDIA;
+
+    companion object {
+        /** The tradition a city's own almanacs follow, used until the person picks one in Settings. */
+        fun forPlace(place: Place): Convention = if (place.region == "Maharashtra") MAHARASHTRA else ALL_INDIA
+    }
+}
+
 /** A festival or vrat. [name] and [description] are resolved in the app language when shown. */
 data class Observance(
     val key: String,
@@ -105,7 +119,7 @@ data class DayPanchang(
  * Hindu calendar engine for a place. Day = civil day in the place's time zone; the
  * tithi, nakshatra, yoga and karana are those prevailing at local sunrise (udaya tithi).
  */
-class PanchangEngine(val place: Place) {
+class PanchangEngine(val place: Place, val convention: Convention = Convention.forPlace(place)) {
     private val zone = place.zoneId
     private val sunCache = HashMap<LocalDate, Pair<Double, Double>>()
     private val dayCache = HashMap<LocalDate, DayPanchang>()
@@ -280,6 +294,19 @@ class PanchangEngine(val place: Place) {
         }
         val rise = sunTimes(civilDate(s)).first
         return if (s < rise) civilDate(s).minusDays(1) else civilDate(s)
+    }
+
+    /**
+     * Lakshmi Pujan as the Marathi almanacs place it. [first] is the first evening Amāvāsyā covers pradosh.
+     * When Amāvāsyā is also current at the next sunrise and lasts beyond 3½ prahar (seven-eighths) of that
+     * day, they keep the puja on that second day (Dharmasindhu, as Date Panchang explained for 1 Nov 2024 and
+     * 21 Oct 2025, when Kalnirnay and the other Marathi panchangs agreed and the national drik panchangs
+     * chose the day before).
+     */
+    fun lakshmiPujanSecondDay(window: Pair<Double, Double>, first: LocalDate): LocalDate {
+        val next = first.plusDays(1)
+        val (rise, set) = sunTimes(next)
+        return if (window.first <= rise && window.second >= rise + (set - rise) * 7 / 8) next else first
     }
 
     fun durationText(a: ZonedDateTime, b: ZonedDateTime): Loc {

@@ -79,6 +79,10 @@
     <string name="location">ಸ್ಥಳ</string>
     <string name="month_system">ಮಾಸ ಪದ್ಧತಿ</string>
     <string name="month_system_desc">ಪೂರ್ಣಿಮಾಂತ (ಉತ್ತರ ಭಾರತ) ಪದ್ಧತಿಯಲ್ಲಿ ತಿಂಗಳು ಹುಣ್ಣಿಮೆಯಂದು ಮುಗಿಯುತ್ತದೆ; ಅಮಾಂತ (ದಕ್ಷಿಣ ಮತ್ತು ಪಶ್ಚಿಮ) ಪದ್ಧತಿಯಲ್ಲಿ ಅಮಾವಾಸ್ಯೆಯಂದು.</string>
+    <string name="festival_rules">ಹಬ್ಬಗಳ ದಿನಾಂಕಗಳು</string>
+    <string name="festival_rules_desc">ಕೆಲವು ವರ್ಷಗಳಲ್ಲಿ ಪಂಚಾಂಗಗಳು ಬೇರೆ ಬೇರೆ ದಿನಗಳನ್ನು ಆರಿಸುತ್ತವೆ, 2024 ಮತ್ತು 2025ರ ದೀಪಾವಳಿ ಲಕ್ಷ್ಮೀ ಪೂಜೆಯಂತೆ. ಯಾವ ಸಂಪ್ರದಾಯವನ್ನು ಅನುಸರಿಸಬೇಕು ಎಂದು ಆಯ್ಕೆಮಾಡಿ.</string>
+    <string name="convention_maharashtra">ಮಹಾರಾಷ್ಟ್ರ</string>
+    <string name="convention_all_india">ಅಖಿಲ ಭಾರತ</string>
     <string name="purnimanta">ಪೂರ್ಣಿಮಾಂತ</string>
     <string name="amanta">ಅಮಾಂತ</string>
     <string name="notifications">ಅಧಿಸೂಚನೆಗಳು</string>

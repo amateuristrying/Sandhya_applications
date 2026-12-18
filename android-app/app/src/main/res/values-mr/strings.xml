@@ -79,6 +79,10 @@
     <string name="location">स्थान</string>
     <string name="month_system">मास पद्धत</string>
     <string name="month_system_desc">पौर्णिमांत (उत्तर भारत) पद्धतीत महिना पौर्णिमेला संपतो; अमांत (दक्षिण व पश्चिम) पद्धतीत अमावास्येला.</string>
+    <string name="festival_rules">सणांच्या तारखा</string>
+    <string name="festival_rules_desc">काही वर्षी पंचांगे वेगवेगळे दिवस निवडतात, जसे 2024 आणि 2025 मध्ये लक्ष्मीपूजनाच्या वेळी. कोणती परंपरा पाळायची ते निवडा.</string>
+    <string name="convention_maharashtra">महाराष्ट्र</string>
+    <string name="convention_all_india">अखिल भारतीय</string>
     <string name="purnimanta">पौर्णिमांत</string>
     <string name="amanta">अमांत</string>
     <string name="notifications">सूचना</string>

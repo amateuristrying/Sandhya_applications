@@ -79,6 +79,10 @@
     <string name="location">இடம்</string>
     <string name="month_system">மாத முறை</string>
     <string name="month_system_desc">பூர்ணிமாந்த (வட இந்தியா) முறையில் மாதம் பௌர்ணமியில் முடியும்; அமாந்த (தெற்கு, மேற்கு) முறையில் அமாவாசையில்.</string>
+    <string name="festival_rules">பண்டிகை தேதிகள்</string>
+    <string name="festival_rules_desc">சில ஆண்டுகளில் பஞ்சாங்கங்கள் வெவ்வேறு நாட்களைத் தேர்ந்தெடுக்கின்றன, 2024, 2025 தீபாவளி லட்சுமி பூஜை போல. எந்த மரபைப் பின்பற்றுவது என்பதைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="convention_maharashtra">மகாராஷ்டிரா</string>
+    <string name="convention_all_india">அகில இந்திய</string>
     <string name="purnimanta">பூர்ணிமாந்த</string>
     <string name="amanta">அமாந்த</string>
     <string name="notifications">அறிவிப்புகள்</string>

@@ -79,6 +79,10 @@
     <string name="location">स्थान</string>
     <string name="month_system">मास पद्धति</string>
     <string name="month_system_desc">पूर्णिमांत (उत्तर भारत) में मास पूर्णिमा पर समाप्त होता है; अमांत (दक्षिण और पश्चिम) में अमावस्या पर।</string>
+    <string name="festival_rules">पर्व तिथियाँ</string>
+    <string name="festival_rules_desc">कुछ वर्षों में पंचांग अलग-अलग दिन चुनते हैं, जैसे 2024 और 2025 में लक्ष्मी पूजन। चुनें कि किस परंपरा का पालन करें।</string>
+    <string name="convention_maharashtra">महाराष्ट्र</string>
+    <string name="convention_all_india">अखिल भारतीय</string>
     <string name="purnimanta">पूर्णिमांत</string>
     <string name="amanta">अमांत</string>
     <string name="notifications">सूचनाएँ</string>

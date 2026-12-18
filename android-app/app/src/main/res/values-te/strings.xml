@@ -79,6 +79,10 @@
     <string name="location">స్థలం</string>
     <string name="month_system">మాస విధానం</string>
     <string name="month_system_desc">పూర్ణిమాంత (ఉత్తర భారతం) విధానంలో నెల పౌర్ణమితో ముగుస్తుంది; అమాంత (దక్షిణ, పశ్చిమ) విధానంలో అమావాస్యతో.</string>
+    <string name="festival_rules">పండుగ తేదీలు</string>
+    <string name="festival_rules_desc">కొన్ని సంవత్సరాల్లో పంచాంగాలు వేర్వేరు రోజులను ఎంచుకుంటాయి, 2024, 2025 దీపావళి లక్ష్మీ పూజ లాగా. ఏ సంప్రదాయాన్ని పాటించాలో ఎంచుకోండి.</string>
+    <string name="convention_maharashtra">మహారాష్ట్ర</string>
+    <string name="convention_all_india">అఖిల భారత</string>
     <string name="purnimanta">పూర్ణిమాంత</string>
     <string name="amanta">అమాంత</string>
     <string name="notifications">నోటిఫికేషన్‌లు</string>

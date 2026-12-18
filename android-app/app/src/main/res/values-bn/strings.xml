@@ -79,6 +79,10 @@
     <string name="location">স্থান</string>
     <string name="month_system">মাস পদ্ধতি</string>
     <string name="month_system_desc">পূর্ণিমান্ত (উত্তর ভারত) পদ্ধতিতে মাস পূর্ণিমায় শেষ হয়; অমান্ত (দক্ষিণ ও পশ্চিম) পদ্ধতিতে অমাবস্যায়।</string>
+    <string name="festival_rules">উৎসবের তারিখ</string>
+    <string name="festival_rules_desc">কোনো কোনো বছর পঞ্জিকাগুলি আলাদা দিন বেছে নেয়, যেমন 2024 ও 2025 সালে দীপাবলির লক্ষ্মীপূজা। কোন পরম্পরা মানবেন তা বেছে নিন।</string>
+    <string name="convention_maharashtra">মহারাষ্ট্র</string>
+    <string name="convention_all_india">সর্বভারতীয়</string>
     <string name="purnimanta">পূর্ণিমান্ত</string>
     <string name="amanta">অমান্ত</string>
     <string name="notifications">বিজ্ঞপ্তি</string>

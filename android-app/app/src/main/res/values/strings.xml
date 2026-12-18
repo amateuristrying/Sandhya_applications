@@ -81,6 +81,10 @@
     <string name="location">Location</string>
     <string name="month_system">Month system</string>
     <string name="month_system_desc">Pūrṇimānta (North India) ends months on the full moon; Amānta (South &amp; West) on the new moon.</string>
+    <string name="festival_rules">Festival dates</string>
+    <string name="festival_rules_desc">In some years the panchangs choose different days, as for Lakshmi Pujan in 2024 and 2025. Choose which tradition to follow.</string>
+    <string name="convention_maharashtra">Maharashtra</string>
+    <string name="convention_all_india">All-India</string>
     <string name="purnimanta">Pūrṇimānta</string>
     <string name="amanta">Amānta</string>
     <string name="notifications">Notifications</string>

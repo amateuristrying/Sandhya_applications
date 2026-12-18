@@ -110,6 +110,7 @@ object Festivals {
                         val rise = e.sunTimes(next).first
                         if (window.second - rise >= 0.1) day = next
                     }
+                    if (r.key == "diwali" && e.convention == Convention.MAHARASHTRA) day = e.lakshmiPujanSecondDay(window, day)
                     add(Observance(r.key, Txt(r.name), day, r.kind, Txt(r.description), r.fasting))
                     fixedKeys += r.tithi
                     if (r.key == "holika_dahan") {

@@ -79,6 +79,10 @@
     <string name="location">સ્થાન</string>
     <string name="month_system">માસ પદ્ધતિ</string>
     <string name="month_system_desc">પૂર્ણિમાંત (ઉત્તર ભારત) પદ્ધતિમાં મહિનો પૂનમે પૂરો થાય છે; અમાંત (દક્ષિણ અને પશ્ચિમ) પદ્ધતિમાં અમાસે.</string>
+    <string name="festival_rules">તહેવારોની તારીખો</string>
+    <string name="festival_rules_desc">કેટલાંક વર્ષોમાં પંચાંગો જુદા દિવસ પસંદ કરે છે, જેમ 2024 અને 2025માં લક્ષ્મી પૂજન. કઈ પરંપરા અનુસરવી તે પસંદ કરો.</string>
+    <string name="convention_maharashtra">મહારાષ્ટ્ર</string>
+    <string name="convention_all_india">અખિલ ભારતીય</string>
     <string name="purnimanta">પૂર્ણિમાંત</string>
     <string name="amanta">અમાંત</string>
     <string name="notifications">સૂચનાઓ</string>
