@@ -22,6 +22,7 @@ import com.sandhya.app.data.Alarm
 import com.sandhya.app.data.SONGS
 import com.sandhya.app.data.engineFor
 import org.json.JSONArray
+import com.sandhya.app.l10n.Fmt
 import com.sandhya.app.l10n.Lang
 import org.json.JSONObject
 import java.time.LocalDate
@@ -139,7 +140,9 @@ object AlarmScheduler {
         val settings = ctx.getSharedPreferences("sandhya", Context.MODE_PRIVATE).getString("settings", null)?.let { JSONObject(it) }
         val list = remindable(engineFor(settings).day(date).observances).ifEmpty { return null }
         val r = Lang.resources(ctx)
-        return list.joinToString(" · ") { it.name.resolve(r) } to list.first().description.resolve(r)
+        val first = list.first()
+        val moonrise = list.firstNotNullOfOrNull { it.moonrise }?.let { " " + r.getString(R.string.moonrise_at, Fmt.time(it, r.configuration.locales[0])) + "." } ?: ""
+        return list.joinToString(" · ") { it.name.resolve(r) } to first.description.resolve(r) + moonrise
     }
 
     fun notify(ctx: Context, id: Int, channel: String, title: String, text: String) {

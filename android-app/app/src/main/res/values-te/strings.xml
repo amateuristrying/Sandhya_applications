@@ -57,6 +57,10 @@
     <string name="sun_muhurta">సూర్యుడు, ముహూర్తం</string>
     <string name="lbl_sunrise">సూర్యోదయం</string>
     <string name="lbl_sunset">సూర్యాస్తమయం</string>
+    <string name="lbl_moonrise">చంద్రోదయం</string>
+    <string name="lbl_moonset">చంద్రాస్తమయం</string>
+    <string name="moonrise_at">చంద్రోదయం %s</string>
+    <string name="moon_none_today">ఈరోజు లేదు</string>
     <string name="lbl_brahma">బ్రాహ్మీ ముహూర్తం</string>
     <string name="lbl_abhijit">అభిజిత్</string>
     <string name="lbl_rahu">రాహు కాలం</string>

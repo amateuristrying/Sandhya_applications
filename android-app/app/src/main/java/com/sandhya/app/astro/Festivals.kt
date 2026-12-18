@@ -53,7 +53,7 @@ object Festivals {
         Rule("maha_navami", R.string.fest_maha_navami, ASHWIN, 9, Kala.SUNRISE, ObsKind.FESTIVAL, false, R.string.fest_maha_navami_d),
         Rule("dussehra", R.string.fest_dussehra, ASHWIN, 10, Kala.APARAHNA, ObsKind.FESTIVAL, false, R.string.fest_dussehra_d),
         Rule("sharad_purnima", R.string.fest_sharad_purnima, ASHWIN, 15, Kala.PRADOSH, ObsKind.FESTIVAL, false, R.string.fest_sharad_purnima_d),
-        Rule("karva_chauth", R.string.fest_karva_chauth, ASHWIN, 19, Kala.EVENING, ObsKind.VRAT, true, R.string.fest_karva_chauth_d),
+        Rule("karva_chauth", R.string.fest_karva_chauth, ASHWIN, 19, Kala.MOONRISE, ObsKind.VRAT, true, R.string.fest_karva_chauth_d),
         Rule("ahoi_ashtami", R.string.fest_ahoi_ashtami, ASHWIN, 23, Kala.EVENING, ObsKind.VRAT, true, R.string.fest_ahoi_ashtami_d),
         Rule("dhanteras", R.string.fest_dhanteras, ASHWIN, 28, Kala.PRADOSH, ObsKind.FESTIVAL, false, R.string.fest_dhanteras_d),
         Rule("narak_chaturdashi", R.string.fest_narak_chaturdashi, ASHWIN, 29, Kala.SUNRISE, ObsKind.FESTIVAL, false, R.string.fest_narak_chaturdashi_d),
@@ -111,7 +111,8 @@ object Festivals {
                         if (window.second - rise >= 0.1) day = next
                     }
                     if (r.key == "diwali" && e.convention == Convention.MAHARASHTRA) day = e.lakshmiPujanSecondDay(window, day)
-                    add(Observance(r.key, Txt(r.name), day, r.kind, Txt(r.description), r.fasting))
+                    val moonrise = if (r.kala == Kala.MOONRISE) e.zdt(e.kalaJd(day, Kala.MOONRISE)) else null
+                    add(Observance(r.key, Txt(r.name), day, r.kind, Txt(r.description), r.fasting, moonrise))
                     fixedKeys += r.tithi
                     if (r.key == "holika_dahan") {
                         add(Observance("holi", Txt(R.string.fest_holi), day.plusDays(1), ObsKind.FESTIVAL, Txt(R.string.fest_holi_d)))
@@ -145,11 +146,13 @@ object Festivals {
                     Txt(R.string.fest_masik_shivaratri_d), fasting = true))
             }
             run {
-                val day = e.observedDay(e.tithiWindow(m, 19), Kala.EVENING)
+                // Sankashti: the day Krishna Chaturthi is current at moonrise (chandrodaya-vyapini); Angaraki on a Tuesday.
+                val day = e.observedDay(e.tithiWindow(m, 19), Kala.MOONRISE)
                 val angaraki = day.dayOfWeek == DayOfWeek.TUESDAY
-                if (m.adhika || m.index != ASHWIN) add(Observance("sankashti",
+                // In Ashwin it shares the day with Karva Chauth; both are listed, as the almanacs do.
+                add(Observance("sankashti",
                     Txt(if (angaraki) R.string.fest_sankashti_angaraki else R.string.fest_sankashti), day, ObsKind.MONTHLY,
-                    Txt(R.string.fest_sankashti_d), fasting = true))
+                    Txt(R.string.fest_sankashti_d), fasting = true, moonrise = e.zdt(e.kalaJd(day, Kala.MOONRISE))))
             }
             if (m.adhika || m.index != BHADRAPADA) {
                 val day = e.observedDay(e.tithiWindow(m, 4), Kala.MADHYAHNA)

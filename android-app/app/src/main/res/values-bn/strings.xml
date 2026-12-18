@@ -57,6 +57,10 @@
     <string name="sun_muhurta">সূর্য ও মুহূর্ত</string>
     <string name="lbl_sunrise">সূর্যোদয়</string>
     <string name="lbl_sunset">সূর্যাস্ত</string>
+    <string name="lbl_moonrise">চন্দ্রোদয়</string>
+    <string name="lbl_moonset">চন্দ্রাস্ত</string>
+    <string name="moonrise_at">চন্দ্রোদয় %s</string>
+    <string name="moon_none_today">আজ নেই</string>
     <string name="lbl_brahma">ব্রাহ্ম মুহূর্ত</string>
     <string name="lbl_abhijit">অভিজিৎ</string>
     <string name="lbl_rahu">রাহুকাল</string>

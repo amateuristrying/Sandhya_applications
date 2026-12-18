@@ -71,6 +71,8 @@ data class Observance(
     val kind: ObsKind,
     val description: Loc,
     val fasting: Boolean = false,
+    /** For vrats broken at moonrise (Sankashti, Karva Chauth): that evening's moonrise in the engine's city. */
+    val moonrise: ZonedDateTime? = null,
 )
 
 data class TimeSpan(val start: ZonedDateTime, val end: ZonedDateTime)
@@ -79,6 +81,8 @@ data class DayPanchang(
     val date: LocalDate,
     val sunrise: ZonedDateTime,
     val sunset: ZonedDateTime,
+    val moonrise: ZonedDateTime?, // null on the one day a month the Moon does not rise (or set) before midnight
+    val moonset: ZonedDateTime?,
     val tithi: Int,               // 1..30 at sunrise
     val tithiEnds: ZonedDateTime,
     val nextTithi: Int,
@@ -122,6 +126,7 @@ data class DayPanchang(
 class PanchangEngine(val place: Place, val convention: Convention = Convention.forPlace(place)) {
     private val zone = place.zoneId
     private val sunCache = HashMap<LocalDate, Pair<Double, Double>>()
+    private val moonriseCache = HashMap<LocalDate, Double>()
     private val dayCache = HashMap<LocalDate, DayPanchang>()
     private val yearCache = HashMap<Int, List<Observance>>()
     private val monthsCache = mutableListOf<LunarMonth>()
@@ -136,6 +141,25 @@ class PanchangEngine(val place: Place, val convention: Convention = Convention.f
         val rise = Astro.sunCrossing(mid, place.lat, place.lon, rising = true)?.takeIf { it < mid + 1 } ?: (mid + 0.25)
         val set = Astro.sunCrossing(rise, place.lat, place.lon, rising = false)?.takeIf { it < mid + 1.05 } ?: (mid + 0.75)
         rise to set
+    }
+
+    /** (moonrise, moonset) JD within the civil date, either null when it does not happen that day. */
+    fun moonTimes(d: LocalDate): Pair<Double?, Double?> {
+        val mid = localMidnightJd(d)
+        val len = localMidnightJd(d.plusDays(1)) - mid
+        return Astro.moonCrossing(mid, place.lat, place.lon, rising = true, withinDays = len) to
+            Astro.moonCrossing(mid, place.lat, place.lon, rising = false, withinDays = len)
+    }
+
+    /**
+     * The first moonrise after sunset on [d]: the evening rise at which Sankashti and Karva Chauth are broken, even
+     * when it falls after midnight (late summer evenings far from the equator). Two hours after sunset if the Moon
+     * stays down all night, which cannot happen in the Krishna paksha these vrats fall in.
+     */
+    @Synchronized
+    fun eveningMoonrise(d: LocalDate): Double = moonriseCache.getOrPut(d) {
+        val set = sunTimes(d).second
+        Astro.moonCrossing(set, place.lat, place.lon, rising = true, withinDays = 0.75) ?: (set + 120.0 / 1440)
     }
 
     // ── Lunar months ────────────────────────────────────────────────────────
@@ -209,9 +233,11 @@ class PanchangEngine(val place: Place, val convention: Convention = Convention.f
         val noon = (rise + set) / 2
         val muhurta = (set - rise) / 15
         val month = lunarMonthAt(rise)
+        val (moonrise, moonset) = moonTimes(d)
         return DayPanchang(
             date = d,
             sunrise = zdt(rise), sunset = zdt(set),
+            moonrise = moonrise?.let(::zdt), moonset = moonset?.let(::zdt),
             tithi = t, tithiEnds = zdt(tithiEnd), nextTithi = t % 30 + 1,
             nakshatra = nak, nakshatraEnds = zdt(nakshatraEnd(rise)),
             yoga = yoga,
@@ -256,7 +282,7 @@ class PanchangEngine(val place: Place, val convention: Convention = Convention.f
 
     // ── Kāla-based day selection ────────────────────────────────────────────
 
-    enum class Kala { SUNRISE, MADHYAHNA, APARAHNA, PRADOSH, EVENING, NISHITA }
+    enum class Kala { SUNRISE, MADHYAHNA, APARAHNA, PRADOSH, EVENING, MOONRISE, NISHITA }
 
     fun kalaJd(d: LocalDate, k: Kala): Double {
         val (rise, set) = sunTimes(d)
@@ -265,7 +291,8 @@ class PanchangEngine(val place: Place, val convention: Convention = Convention.f
             Kala.MADHYAHNA -> (rise + set) / 2
             Kala.APARAHNA -> rise + (set - rise) * 0.7
             Kala.PRADOSH -> set + 48.0 / 1440
-            Kala.EVENING -> set + 120.0 / 1440   // around moonrise for Chaturthi vrats
+            Kala.EVENING -> set + 120.0 / 1440
+            Kala.MOONRISE -> eveningMoonrise(d)
             Kala.NISHITA -> (set + sunTimes(d.plusDays(1)).first) / 2
         }
     }
@@ -281,7 +308,9 @@ class PanchangEngine(val place: Place, val convention: Convention = Convention.f
 
     /**
      * Civil day on which a tithi is observed: the first day whose [kala] falls inside the tithi.
-     * If the tithi never touches that moment (kṣaya), the day on which it begins.
+     * If the tithi never touches that moment (kṣaya), the day on which it begins; for moonrise vrats, the day
+     * it is current at sunrise (the later day, as Drik Panchang placed Sankashti in Feb 2027, Jan and May 2028,
+     * Apr 2030, May and Aug 2031).
      */
     fun observedDay(window: Pair<Double, Double>, kala: Kala): LocalDate {
         val (s, e) = window
@@ -292,6 +321,7 @@ class PanchangEngine(val place: Place, val convention: Convention = Convention.f
             if (k >= s && k < e) return d
             d = d.plusDays(1)
         }
+        if (kala == Kala.MOONRISE) return observedDay(window, Kala.SUNRISE)
         val rise = sunTimes(civilDate(s)).first
         return if (s < rise) civilDate(s).minusDays(1) else civilDate(s)
     }

@@ -57,6 +57,10 @@
     <string name="sun_muhurta">ಸೂರ್ಯ ಮತ್ತು ಮುಹೂರ್ತ</string>
     <string name="lbl_sunrise">ಸೂರ್ಯೋದಯ</string>
     <string name="lbl_sunset">ಸೂರ್ಯಾಸ್ತ</string>
+    <string name="lbl_moonrise">ಚಂದ್ರೋದಯ</string>
+    <string name="lbl_moonset">ಚಂದ್ರಾಸ್ತ</string>
+    <string name="moonrise_at">ಚಂದ್ರೋದಯ %s</string>
+    <string name="moon_none_today">ಇಂದು ಇಲ್ಲ</string>
     <string name="lbl_brahma">ಬ್ರಾಹ್ಮೀ ಮುಹೂರ್ತ</string>
     <string name="lbl_abhijit">ಅಭಿಜಿತ್</string>
     <string name="lbl_rahu">ರಾಹು ಕಾಲ</string>

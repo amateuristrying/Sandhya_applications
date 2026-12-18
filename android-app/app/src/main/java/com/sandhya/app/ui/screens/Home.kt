@@ -458,6 +458,8 @@ private fun DaySheet(state: AppState, date: LocalDate, onPick: (LocalDate) -> Un
                         stringResource(R.string.samvat_shaka, Fmt.num(d.date.year - 78 - if (d.vikramSamvat == d.date.year + 56) 1 else 0, locale)),
                     stringResource(R.string.lbl_moon_in) to "${Names.rashiLoc(d.moonRashi).str()} ${Names.RASHI_GLYPH[d.moonRashi]}",
                     stringResource(R.string.lbl_sun_in) to "${Names.rashiLoc(d.sunRashi).str()} ${Names.RASHI_GLYPH[d.sunRashi]}",
+                    stringResource(R.string.lbl_moonrise) to (d.moonrise?.let(::t) ?: stringResource(R.string.moon_none_today)),
+                    stringResource(R.string.lbl_moonset) to (d.moonset?.let(::t) ?: stringResource(R.string.moon_none_today)),
                 )
             )
             Gap(20.dp)
@@ -520,6 +522,14 @@ fun ObservanceCard(o: Observance, modifier: Modifier = Modifier) {
             }
             Gap(3.dp)
             Text(o.description.str(), style = sans(13.sp, p.inkSoft, lineHeight = 19.sp))
+            o.moonrise?.let {
+                Gap(6.dp)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Glyph(G.MOON, 14.dp, c)
+                    HGap(6.dp)
+                    Text(stringResource(R.string.moonrise_at, Fmt.time(it, currentLocale())), style = sans(13.sp, p.ink, FontWeight.Medium))
+                }
+            }
         }
     }
 }

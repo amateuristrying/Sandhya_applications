@@ -59,6 +59,10 @@
     <string name="sun_muhurta">Sun &amp; muhurta</string>
     <string name="lbl_sunrise">Sunrise</string>
     <string name="lbl_sunset">Sunset</string>
+    <string name="lbl_moonrise">Moonrise</string>
+    <string name="lbl_moonset">Moonset</string>
+    <string name="moonrise_at">Moonrise %s</string>
+    <string name="moon_none_today">None today</string>
     <string name="lbl_brahma">Brahma muhurta</string>
     <string name="lbl_abhijit">Abhijit</string>
     <string name="lbl_rahu">Rahu kaal</string>

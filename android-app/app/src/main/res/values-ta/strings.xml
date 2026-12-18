@@ -57,6 +57,10 @@
     <string name="sun_muhurta">சூரியனும் முகூர்த்தமும்</string>
     <string name="lbl_sunrise">சூரிய உதயம்</string>
     <string name="lbl_sunset">சூரிய அஸ்தமனம்</string>
+    <string name="lbl_moonrise">சந்திர உதயம்</string>
+    <string name="lbl_moonset">சந்திர அஸ்தமனம்</string>
+    <string name="moonrise_at">சந்திர உதயம் %s</string>
+    <string name="moon_none_today">இன்று இல்லை</string>
     <string name="lbl_brahma">பிரம்ம முகூர்த்தம்</string>
     <string name="lbl_abhijit">அபிஜித்</string>
     <string name="lbl_rahu">ராகு காலம்</string>

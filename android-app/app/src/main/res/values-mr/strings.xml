@@ -57,6 +57,10 @@
     <string name="sun_muhurta">सूर्य आणि मुहूर्त</string>
     <string name="lbl_sunrise">सूर्योदय</string>
     <string name="lbl_sunset">सूर्यास्त</string>
+    <string name="lbl_moonrise">चंद्रोदय</string>
+    <string name="lbl_moonset">चंद्रास्त</string>
+    <string name="moonrise_at">चंद्रोदय %s</string>
+    <string name="moon_none_today">आज नाही</string>
     <string name="lbl_brahma">ब्रह्म मुहूर्त</string>
     <string name="lbl_abhijit">अभिजित</string>
     <string name="lbl_rahu">राहू काळ</string>
