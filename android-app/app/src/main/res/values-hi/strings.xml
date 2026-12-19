@@ -57,6 +57,10 @@
     <string name="sun_muhurta">सूर्य और मुहूर्त</string>
     <string name="lbl_sunrise">सूर्योदय</string>
     <string name="lbl_sunset">सूर्यास्त</string>
+    <string name="lbl_moonrise">चंद्रोदय</string>
+    <string name="lbl_moonset">चंद्रास्त</string>
+    <string name="moonrise_at">चंद्रोदय %s</string>
+    <string name="moon_none_today">आज नहीं</string>
     <string name="lbl_brahma">ब्रह्म मुहूर्त</string>
     <string name="lbl_abhijit">अभिजित</string>
     <string name="lbl_rahu">राहु काल</string>
@@ -79,6 +83,10 @@
     <string name="location">स्थान</string>
     <string name="month_system">मास पद्धति</string>
     <string name="month_system_desc">पूर्णिमांत (उत्तर भारत) में मास पूर्णिमा पर समाप्त होता है; अमांत (दक्षिण और पश्चिम) में अमावस्या पर।</string>
+    <string name="festival_rules">पर्व तिथियाँ</string>
+    <string name="festival_rules_desc">कुछ वर्षों में पंचांग अलग-अलग दिन चुनते हैं, जैसे 2024 और 2025 में लक्ष्मी पूजन। चुनें कि किस परंपरा का पालन करें।</string>
+    <string name="convention_maharashtra">महाराष्ट्र</string>
+    <string name="convention_all_india">अखिल भारतीय</string>
     <string name="purnimanta">पूर्णिमांत</string>
     <string name="amanta">अमांत</string>
     <string name="notifications">सूचनाएँ</string>
@@ -92,6 +100,7 @@
     <string name="about_body">संध्या पंचांग की गणना आपके फ़ोन पर करता है — मीयस के Astronomical Algorithms के अनुसार सूर्य और चंद्र की स्थिति, लाहिड़ी अयनांश, स्थानीय सूर्योदय की तिथि, और पर्व अपने शास्त्रीय काल (सूर्योदय, मध्याह्न, प्रदोष या मध्यरात्रि) के अनुसार। क्षेत्रीय परंपराएँ अलग होती हैं; संदेह हो तो अपनी कुल-परंपरा मानें।</string>
     <string name="created_by">%1$s द्वारा निर्मित</string>
     <string name="version">संस्करण %s</string>
+    <string name="privacy_policy">गोपनीयता नीति</string>
     <string name="save">सहेजें</string>
     <string name="panchang_location">पंचांग का स्थान</string>
     <string name="panchang_location_sub">सूर्योदय — और इसलिए दिन की तिथि — आपके स्थान पर निर्भर करती है।</string>
@@ -269,6 +278,84 @@
     <string name="ai_festival">**%1$s** **%2$s** को है (%3$s के लिए)।</string>
     <string name="ai_english_only">_यह मार्गदर्शिका अभी केवल अंग्रेज़ी में लिखी गई है।_</string>
     <string name="ekadashi_named">%s एकादशी</string>
+    <string name="fest_gudi_padwa">गुढी पाडवा</string>
+    <string name="fest_republic_day">गणतंत्र दिवस</string>
+    <string name="fest_republic_day_d">1950 में भारत का संविधान लागू हुआ। ध्वजारोहण और कर्तव्य पथ पर परेड।</string>
+    <string name="fest_independence_day">स्वतंत्रता दिवस</string>
+    <string name="fest_independence_day_d">15 अगस्त 1947 को भारत स्वतंत्र हुआ। प्रधानमंत्री लाल किले पर ध्वज फहराते हैं।</string>
+    <string name="fest_gandhi_jayanti">गांधी जयंती</string>
+    <string name="fest_gandhi_jayanti_d">महात्मा गांधी की जयंती, जो अंतरराष्ट्रीय अहिंसा दिवस भी है।</string>
+    <string name="fest_ambedkar_jayanti">डॉ. बाबासाहेब आंबेडकर जयंती</string>
+    <string name="fest_ambedkar_jayanti_d">संविधान के मुख्य शिल्पी डॉ. बी. आर. आंबेडकर की जयंती।</string>
+    <string name="fest_maharashtra_day">महाराष्ट्र दिवस</string>
+    <string name="fest_maharashtra_day_d">1 मई 1960 को महाराष्ट्र राज्य का गठन हुआ।</string>
+    <string name="fest_mahaparinirvan">महापरिनिर्वाण दिवस</string>
+    <string name="fest_mahaparinirvan_d">डॉ. बाबासाहेब आंबेडकर की पुण्यतिथि। अनुयायी मुंबई में चैत्यभूमि पर एकत्र होते हैं।</string>
+    <string name="fest_dhammachakra">धम्मचक्र प्रवर्तन दिवस</string>
+    <string name="fest_dhammachakra_d">डॉ. बाबासाहेब आंबेडकर ने 1956 में अशोक विजयादशमी को नागपुर में बौद्ध धर्म अपनाया। लाखों लोग दीक्षाभूमि पर एकत्र होते हैं।</string>
+    <string name="fest_good_friday">गुड फ़्राइडे</string>
+    <string name="fest_good_friday_d">ईसाई प्रार्थना और उपवास के साथ ईसा मसीह के क्रूस पर चढ़ाए जाने को याद करते हैं।</string>
+    <string name="fest_easter">ईस्टर संडे</string>
+    <string name="fest_easter_d">ईसाई ईसा मसीह के पुनरुत्थान का उत्सव मनाते हैं।</string>
+    <string name="fest_christmas">क्रिसमस</string>
+    <string name="fest_christmas_d">ईसा मसीह का जन्म: मध्यरात्रि प्रार्थना, कैरल और प्लम केक।</string>
+    <string name="fest_navroz">पारसी नववर्ष (नवरोज़)</string>
+    <string name="fest_navroz_d">शहंशाही पंचांग के अनुसार पारसी नववर्ष: अग्नि मंदिर में प्रार्थना और उत्सव का भोजन।</string>
+    <string name="fest_mahavir_jayanti">महावीर जयंती</string>
+    <string name="fest_mahavir_jayanti_d">चैत्र शुक्ल त्रयोदशी को 24वें तीर्थंकर भगवान महावीर का जन्म।</string>
+    <string name="fest_guru_nanak">गुरु नानक जयंती (गुरपुरब)</string>
+    <string name="fest_guru_nanak_d">कार्तिक पूर्णिमा को गुरु नानक देव जी की जयंती: प्रभात फेरी, कीर्तन और लंगर।</string>
+    <string name="fest_eclipse_lunar_total">चंद्र ग्रहण · पूर्ण चंद्र ग्रहण</string>
+    <string name="fest_eclipse_lunar_partial">चंद्र ग्रहण · खंडग्रास चंद्र ग्रहण</string>
+    <string name="fest_eclipse_solar_total">सूर्य ग्रहण · पूर्ण सूर्य ग्रहण</string>
+    <string name="fest_eclipse_solar_annular">सूर्य ग्रहण · कंकणाकृति सूर्य ग्रहण</string>
+    <string name="fest_eclipse_solar_partial">सूर्य ग्रहण · खंडग्रास सूर्य ग्रहण</string>
+    <string name="fest_eclipse_lunar_d">परंपरा से जप और ध्यान का समय। सूतक में भोजन न पकाया जाता है न खाया जाता है, और बाद में स्नान और दान किया जाता है। चंद्रमा को देखना सुरक्षित है।</string>
+    <string name="fest_eclipse_solar_d">परंपरा से जप और ध्यान का समय, जिसके बाद स्नान और दान। सूर्य को सीधे कभी न देखें: प्रमाणित ग्रहण चश्मे या पिनहोल प्रोजेक्टर का उपयोग करें।</string>
+    <string name="eclipse_times">आरंभ %1$s · मध्य %2$s · समाप्ति %3$s</string>
+    <string name="eclipse_total">पूर्ण ग्रहण %1$s – %2$s</string>
+    <string name="eclipse_annular">कंकणाकृति %1$s – %2$s</string>
+    <string name="eclipse_magnitude">ग्रास %s</string>
+    <string name="eclipse_visible">%s से दिखाई देगा</string>
+    <string name="eclipse_partly">%s से आंशिक रूप से दिखाई देगा: ग्रहण के दौरान उदय या अस्त होता है</string>
+    <string name="eclipse_not_visible">%s से दिखाई नहीं देगा, इसलिए सूतक नहीं माना जाता</string>
+    <string name="eclipse_sutak">सूतक %s से</string>
+    <string name="holiday_line">केंद्र सरकार कार्यालयों में अवकाश: %s</string>
+    <string name="holiday_line_expected">केंद्र सरकार कार्यालयों में संभावित अवकाश: %s</string>
+    <string name="ekadashi_smarta">%s (स्मार्त)</string>
+    <string name="ekadashi_bhagavat">%s (भागवत)</string>
+    <string name="ekadashi_bhagavat_d">इस बार वैष्णव (भागवत) व्रत स्मार्त व्रत के एक दिन बाद है, क्योंकि पहले दिन अरुणोदय पर दशमी है या द्वादशी दो सूर्योदयों तक है। अपने परिवार की परंपरा का पालन करें।</string>
+    <string name="ekadashi_ashadhi">आषाढ़ी एकादशी · %s</string>
+    <string name="ekadashi_kartiki">कार्तिकी एकादशी · %s</string>
+    <string name="ekadashi_kartiki_d">भगवान विष्णु जागते हैं और चातुर्मास समाप्त होता है। वारकरी कार्तिकी वारी के लिए पंढरपुर में एकत्र होते हैं, और इसके बाद तुलसी विवाह आरंभ होता है।</string>
+    <string name="shraddha_named">%s श्राद्ध</string>
+    <string name="shraddha_avidhava">अविधवा नवमी श्राद्ध</string>
+    <string name="shraddha_bharani">भरणी श्राद्ध</string>
+    <string name="shraddha_magha">मघा श्राद्ध</string>
+    <string name="shraddha_d">इस तिथि पर दिवंगत पूर्वजों का श्राद्ध, अपराह्न में तर्पण और पिंडदान के साथ।</string>
+    <string name="fest_gopalkala">गोपालकाला · दही हांडी</string>
+    <string name="fest_gopalkala_d">जन्माष्टमी के अगले दिन: बाल कृष्ण की तरह टोलियाँ मानव पिरामिड बनाकर दही की हांडी फोड़ती हैं और गोपालकाला प्रसाद बाँटा जाता है।</string>
+    <string name="fest_pola">बैल पोळा</string>
+    <string name="fest_pola_d">किसान अपने बैलों को विश्राम देते हैं, नहलाकर सजाते हैं और खेतों में साल भर के परिश्रम के लिए आभार में उनकी शोभायात्रा निकालते हैं।</string>
+    <string name="fest_vasubaras">वसु बारस</string>
+    <string name="fest_vasubaras_d">महाराष्ट्र में दिवाली संध्या को गाय और बछड़े की पूजा से आरंभ होती है (गोवत्स द्वादशी)।</string>
+    <string name="fest_tulsi_vivah">तुलसी विवाह आरंभ</string>
+    <string name="fest_tulsi_vivah_d">गोधूलि बेला में तुलसी का विवाह श्रीकृष्ण (शालिग्राम) से होता है। विवाह कार्तिक पूर्णिमा तक चलते हैं और विवाह का मौसम आरंभ होता है।</string>
+    <string name="fest_champa_shashti">चंपा षष्ठी</string>
+    <string name="fest_champa_shashti_d">खंडोबा का छह दिन का नवरात्र मणि और मल्ल पर उनकी विजय के साथ पूर्ण होता है। भंडारा (हल्दी) चढ़ाया जाता है और भक्त जेजुरी में एकत्र होते हैं।</string>
+    <string name="fest_shiv_jayanti">छत्रपति शिवाजी महाराज जयंती</string>
+    <string name="fest_shiv_jayanti_tithi">शिव जयंती (तिथि अनुसार)</string>
+    <string name="fest_shiv_jayanti_d">छत्रपति शिवाजी महाराज की जयंती। महाराष्ट्र इसे 19 फ़रवरी को मनाता है और कई परिवार फाल्गुन कृष्ण तृतीया को भी।</string>
+    <string name="fest_gauri_avahan">ज्येष्ठा गौरी आवाहन</string>
+    <string name="fest_gauri_avahan_d">अनुराधा नक्षत्र पर गौरी (महालक्ष्मी) का घर में स्वागत होता है; द्वार से गणपति के पास उनके आसन तक उनके पदचिह्न बनाए जाते हैं।</string>
+    <string name="fest_gauri_pujan">ज्येष्ठा गौरी पूजन</string>
+    <string name="fest_gauri_pujan_d">ज्येष्ठा नक्षत्र पर गौरी पूजा का मुख्य दिन: उत्सव का भोजन, हल्दी-कुमकुम और संध्या आरती।</string>
+    <string name="fest_gauri_visarjan">ज्येष्ठा गौरी विसर्जन</string>
+    <string name="fest_gauri_visarjan_d">मूल नक्षत्र पर गौरी को स्नेह से विदा किया जाता है, अक्सर पाँच दिन के गणपति के साथ।</string>
+    <string name="fest_shravan_somvar">सावन सोमवार</string>
+    <string name="fest_shravan_somvar_d">श्रावण का सोमवार, शिव के लिए: संध्या तक उपवास रखें और शिवलिंग पर बेलपत्र और दूध चढ़ाएँ।</string>
+    <string name="fest_margashirsha_guruvar">मार्गशीर्ष गुरुवार</string>
+    <string name="fest_margashirsha_guruvar_d">मार्गशीर्ष का गुरुवार: महिलाएँ महालक्ष्मी व्रत रखती हैं, कलश स्थापित करती हैं और व्रत कथा पढ़ती हैं।</string>
     <string name="ekadashi_d">भगवान विष्णु के लिए व्रत: अनाज और फलियाँ न लें, उनके नाम जपें, और द्वादशी को सूर्योदय के बाद पारण करें।</string>
     <string name="ekadashi_nirjala_d">सबसे कठिन एकादशी — एक सूर्योदय से अगले सूर्योदय तक न अन्न, न जल; पुण्य में सभी 24 एकादशियों के बराबर।</string>
     <string name="ekadashi_devshayani_d">विष्णु योगनिद्रा में जाते हैं; चातुर्मास आरंभ। आषाढ़ी एकादशी — आज पंढरपुर की वारी पूर्ण होती है।</string>
@@ -645,4 +732,66 @@
         <item quantity="one">%d दिन में</item>
         <item quantity="other">%d दिनों में</item>
     </plurals>
+    <string-array name="samvatsara">
+        <item>प्रभव</item>
+        <item>विभव</item>
+        <item>शुक्ल</item>
+        <item>प्रमोद</item>
+        <item>प्रजापति</item>
+        <item>अंगिरा</item>
+        <item>श्रीमुख</item>
+        <item>भाव</item>
+        <item>युवा</item>
+        <item>धाता</item>
+        <item>ईश्वर</item>
+        <item>बहुधान्य</item>
+        <item>प्रमाथी</item>
+        <item>विक्रम</item>
+        <item>वृष</item>
+        <item>चित्रभानु</item>
+        <item>सुभानु</item>
+        <item>तारण</item>
+        <item>पार्थिव</item>
+        <item>व्यय</item>
+        <item>सर्वजित्</item>
+        <item>सर्वधारी</item>
+        <item>विरोधी</item>
+        <item>विकृति</item>
+        <item>खर</item>
+        <item>नंदन</item>
+        <item>विजय</item>
+        <item>जय</item>
+        <item>मन्मथ</item>
+        <item>दुर्मुख</item>
+        <item>हेमलंबी</item>
+        <item>विलंबी</item>
+        <item>विकारी</item>
+        <item>शार्वरी</item>
+        <item>प्लव</item>
+        <item>शुभकृत्</item>
+        <item>शोभकृत्</item>
+        <item>क्रोधी</item>
+        <item>विश्वावसु</item>
+        <item>पराभव</item>
+        <item>प्लवंग</item>
+        <item>कीलक</item>
+        <item>सौम्य</item>
+        <item>साधारण</item>
+        <item>विरोधकृत्</item>
+        <item>परिधावी</item>
+        <item>प्रमादी</item>
+        <item>आनंद</item>
+        <item>राक्षस</item>
+        <item>नल</item>
+        <item>पिंगल</item>
+        <item>कालयुक्त</item>
+        <item>सिद्धार्थी</item>
+        <item>रौद्र</item>
+        <item>दुर्मति</item>
+        <item>दुंदुभी</item>
+        <item>रुधिरोद्गारी</item>
+        <item>रक्ताक्षी</item>
+        <item>क्रोधन</item>
+        <item>क्षय</item>
+    </string-array>
 </resources>

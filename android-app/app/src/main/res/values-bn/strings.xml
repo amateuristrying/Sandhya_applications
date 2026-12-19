@@ -57,6 +57,10 @@
     <string name="sun_muhurta">সূর্য ও মুহূর্ত</string>
     <string name="lbl_sunrise">সূর্যোদয়</string>
     <string name="lbl_sunset">সূর্যাস্ত</string>
+    <string name="lbl_moonrise">চন্দ্রোদয়</string>
+    <string name="lbl_moonset">চন্দ্রাস্ত</string>
+    <string name="moonrise_at">চন্দ্রোদয় %s</string>
+    <string name="moon_none_today">আজ নেই</string>
     <string name="lbl_brahma">ব্রাহ্ম মুহূর্ত</string>
     <string name="lbl_abhijit">অভিজিৎ</string>
     <string name="lbl_rahu">রাহুকাল</string>
@@ -79,6 +83,10 @@
     <string name="location">স্থান</string>
     <string name="month_system">মাস পদ্ধতি</string>
     <string name="month_system_desc">পূর্ণিমান্ত (উত্তর ভারত) পদ্ধতিতে মাস পূর্ণিমায় শেষ হয়; অমান্ত (দক্ষিণ ও পশ্চিম) পদ্ধতিতে অমাবস্যায়।</string>
+    <string name="festival_rules">উৎসবের তারিখ</string>
+    <string name="festival_rules_desc">কোনো কোনো বছর পঞ্জিকাগুলি আলাদা দিন বেছে নেয়, যেমন 2024 ও 2025 সালে দীপাবলির লক্ষ্মীপূজা। কোন পরম্পরা মানবেন তা বেছে নিন।</string>
+    <string name="convention_maharashtra">মহারাষ্ট্র</string>
+    <string name="convention_all_india">সর্বভারতীয়</string>
     <string name="purnimanta">পূর্ণিমান্ত</string>
     <string name="amanta">অমান্ত</string>
     <string name="notifications">বিজ্ঞপ্তি</string>
@@ -92,6 +100,7 @@
     <string name="about_body">সন্ধ্যা আপনার ফোনেই পঞ্জিকা গণনা করে — মিউসের Astronomical Algorithms অনুযায়ী সূর্য ও চন্দ্রের অবস্থান, লাহিড়ী অয়নাংশ, স্থানীয় সূর্যোদয়ের তিথি, আর উৎসব তাদের শাস্ত্রীয় কাল (সূর্যোদয়, মধ্যাহ্ন, প্রদোষ বা মধ্যরাত্রি) অনুযায়ী। আঞ্চলিক প্রথা ভিন্ন হয়; সন্দেহ হলে পারিবারিক রীতি মানুন।</string>
     <string name="created_by">%1$s দ্বারা নির্মিত</string>
     <string name="version">সংস্করণ %s</string>
+    <string name="privacy_policy">গোপনীয়তা নীতি</string>
     <string name="save">সংরক্ষণ</string>
     <string name="panchang_location">পঞ্জিকার স্থান</string>
     <string name="panchang_location_sub">সূর্যোদয় — আর তাই দিনের তিথি — আপনি কোথায় আছেন তার উপর নির্ভর করে।</string>
@@ -269,6 +278,84 @@
     <string name="ai_festival">**%1$s** পড়েছে **%2$s** (%3$s-এর জন্য)।</string>
     <string name="ai_english_only">_এই পথপ্রদর্শিকা আপাতত শুধু ইংরেজিতে লেখা।_</string>
     <string name="ekadashi_named">%s একাদশী</string>
+    <string name="fest_gudi_padwa">গুড়ি পাড়ওয়া</string>
+    <string name="fest_republic_day">প্রজাতন্ত্র দিবস</string>
+    <string name="fest_republic_day_d">1950 সালে ভারতের সংবিধান কার্যকর হয়। পতাকা উত্তোলন ও কর্তব্য পথে কুচকাওয়াজ।</string>
+    <string name="fest_independence_day">স্বাধীনতা দিবস</string>
+    <string name="fest_independence_day_d">1947 সালের 15 আগস্ট ভারত স্বাধীন হয়। প্রধানমন্ত্রী লালকেল্লায় পতাকা উত্তোলন করেন।</string>
+    <string name="fest_gandhi_jayanti">গান্ধী জয়ন্তী</string>
+    <string name="fest_gandhi_jayanti_d">মহাত্মা গান্ধীর জন্মজয়ন্তী, যা আন্তর্জাতিক অহিংসা দিবসও।</string>
+    <string name="fest_ambedkar_jayanti">ড. বাবাসাহেব আম্বেদকর জয়ন্তী</string>
+    <string name="fest_ambedkar_jayanti_d">সংবিধানের প্রধান রূপকার ড. বি. আর. আম্বেদকরের জন্মজয়ন্তী।</string>
+    <string name="fest_maharashtra_day">মহারাষ্ট্র দিবস</string>
+    <string name="fest_maharashtra_day_d">1960 সালের 1 মে মহারাষ্ট্র রাজ্য গঠিত হয়।</string>
+    <string name="fest_mahaparinirvan">মহাপরিনির্বাণ দিবস</string>
+    <string name="fest_mahaparinirvan_d">ড. বাবাসাহেব আম্বেদকরের প্রয়াণ দিবস। অনুগামীরা মুম্বইয়ের চৈত্যভূমিতে সমবেত হন।</string>
+    <string name="fest_dhammachakra">ধম্মচক্র প্রবর্তন দিবস</string>
+    <string name="fest_dhammachakra_d">1956 সালে অশোক বিজয়াদশমীতে নাগপুরে ড. বাবাসাহেব আম্বেদকর বৌদ্ধধর্ম গ্রহণ করেন। লক্ষ মানুষ দীক্ষাভূমিতে সমবেত হন।</string>
+    <string name="fest_good_friday">গুড ফ্রাইডে</string>
+    <string name="fest_good_friday_d">খ্রিস্টানরা প্রার্থনা ও উপবাসে যিশু খ্রিস্টের ক্রুশবিদ্ধ হওয়াকে স্মরণ করেন।</string>
+    <string name="fest_easter">ইস্টার সানডে</string>
+    <string name="fest_easter_d">খ্রিস্টানরা যিশু খ্রিস্টের পুনরুত্থান উদযাপন করেন।</string>
+    <string name="fest_christmas">বড়দিন</string>
+    <string name="fest_christmas_d">যিশু খ্রিস্টের জন্ম: মধ্যরাতের প্রার্থনা, ক্যারল আর কেক।</string>
+    <string name="fest_navroz">পারসি নববর্ষ (নওরোজ)</string>
+    <string name="fest_navroz_d">শাহেনশাহি পঞ্জিকা অনুযায়ী পারসি নববর্ষ: অগ্নিমন্দিরে প্রার্থনা ও উৎসবের ভোজ।</string>
+    <string name="fest_mahavir_jayanti">মহাবীর জয়ন্তী</string>
+    <string name="fest_mahavir_jayanti_d">চৈত্র শুক্লা ত্রয়োদশীতে 24তম তীর্থঙ্কর ভগবান মহাবীরের জন্ম।</string>
+    <string name="fest_guru_nanak">গুরু নানক জয়ন্তী (গুরপুরব)</string>
+    <string name="fest_guru_nanak_d">কার্তিক পূর্ণিমায় গুরু নানক দেবজির জন্মজয়ন্তী: প্রভাত ফেরি, কীর্তন ও লঙ্গর।</string>
+    <string name="fest_eclipse_lunar_total">চন্দ্রগ্রহণ · পূর্ণগ্রাস চন্দ্রগ্রহণ</string>
+    <string name="fest_eclipse_lunar_partial">চন্দ্রগ্রহণ · খণ্ডগ্রাস চন্দ্রগ্রহণ</string>
+    <string name="fest_eclipse_solar_total">সূর্যগ্রহণ · পূর্ণগ্রাস সূর্যগ্রহণ</string>
+    <string name="fest_eclipse_solar_annular">সূর্যগ্রহণ · বলয়গ্রাস সূর্যগ্রহণ</string>
+    <string name="fest_eclipse_solar_partial">সূর্যগ্রহণ · খণ্ডগ্রাস সূর্যগ্রহণ</string>
+    <string name="fest_eclipse_lunar_d">প্রথাগতভাবে জপ ও ধ্যানের সময়। সূতকে রান্না বা আহার হয় না, পরে স্নান ও দান করা হয়। চাঁদ দেখা নিরাপদ।</string>
+    <string name="fest_eclipse_solar_d">প্রথাগতভাবে জপ ও ধ্যানের সময়, তারপর স্নান ও দান। সূর্যের দিকে কখনো সরাসরি তাকাবেন না: প্রত্যয়িত গ্রহণ-চশমা বা পিনহোল প্রজেক্টর ব্যবহার করুন।</string>
+    <string name="eclipse_times">শুরু %1$s · মধ্য %2$s · শেষ %3$s</string>
+    <string name="eclipse_total">পূর্ণগ্রাস %1$s – %2$s</string>
+    <string name="eclipse_annular">বলয়গ্রাস %1$s – %2$s</string>
+    <string name="eclipse_magnitude">গ্রাসমান %s</string>
+    <string name="eclipse_visible">%s থেকে দেখা যাবে</string>
+    <string name="eclipse_partly">%s থেকে আংশিক দেখা যাবে: গ্রহণের সময় উদয় বা অস্ত হয়</string>
+    <string name="eclipse_not_visible">%s থেকে দেখা যাবে না, তাই সূতক পালন হয় না</string>
+    <string name="eclipse_sutak">সূতক %s থেকে</string>
+    <string name="holiday_line">কেন্দ্রীয় সরকারি অফিসে ছুটি: %s</string>
+    <string name="holiday_line_expected">কেন্দ্রীয় সরকারি অফিসে সম্ভাব্য ছুটি: %s</string>
+    <string name="ekadashi_smarta">%s (স্মার্ত)</string>
+    <string name="ekadashi_bhagavat">%s (ভাগবত)</string>
+    <string name="ekadashi_bhagavat_d">এবার বৈষ্ণব (ভাগবত) ব্রত স্মার্ত ব্রতের এক দিন পরে, কারণ প্রথম দিনের অরুণোদয়ে দশমী রয়েছে বা দ্বাদশী দুই সূর্যোদয় জুড়ে আছে। আপনার পরিবারের পরম্পরা মেনে চলুন।</string>
+    <string name="ekadashi_ashadhi">আষাঢ়ী একাদশী · %s</string>
+    <string name="ekadashi_kartiki">কার্তিকী একাদশী · %s</string>
+    <string name="ekadashi_kartiki_d">ভগবান বিষ্ণু জাগ্রত হন এবং চাতুর্মাস্য শেষ হয়। বারকরিরা কার্তিকী বারির জন্য পন্ধরপুরে সমবেত হন, তারপর তুলসী বিবাহ শুরু হয়।</string>
+    <string name="shraddha_named">%s শ্রাদ্ধ</string>
+    <string name="shraddha_avidhava">অবিধবা নবমী শ্রাদ্ধ</string>
+    <string name="shraddha_bharani">ভরণী শ্রাদ্ধ</string>
+    <string name="shraddha_magha">মঘা শ্রাদ্ধ</string>
+    <string name="shraddha_d">এই তিথিতে প্রয়াত পূর্বপুরুষদের শ্রাদ্ধ, অপরাহ্ণে তর্পণ ও পিণ্ডদান সহ।</string>
+    <string name="fest_gopalkala">গোপালকালা · দই হান্ডি</string>
+    <string name="fest_gopalkala_d">জন্মাষ্টমীর পরদিন: বাল কৃষ্ণের মতো দলগুলি মানব পিরামিড গড়ে দইয়ের হাঁড়ি ভাঙে, আর গোপালকালা প্রসাদ বিতরণ হয়।</string>
+    <string name="fest_pola">বৈল পোলা</string>
+    <string name="fest_pola_d">কৃষকেরা তাঁদের বলদদের বিশ্রাম দেন, স্নান করিয়ে সাজান এবং মাঠে সারা বছরের পরিশ্রমের জন্য কৃতজ্ঞতায় তাদের শোভাযাত্রা করেন।</string>
+    <string name="fest_vasubaras">বসু বারস</string>
+    <string name="fest_vasubaras_d">মহারাষ্ট্রে দীপাবলি শুরু হয় সন্ধ্যায় গাভী ও বাছুরের পূজা দিয়ে (গোবৎস দ্বাদশী)।</string>
+    <string name="fest_tulsi_vivah">তুলসী বিবাহ আরম্ভ</string>
+    <string name="fest_tulsi_vivah_d">গোধূলি লগ্নে তুলসীর বিবাহ হয় শ্রীকৃষ্ণের (শালগ্রাম) সঙ্গে। বিবাহ চলে কার্তিক পূর্ণিমা পর্যন্ত, আর বিয়ের মরসুম শুরু হয়।</string>
+    <string name="fest_champa_shashti">চম্পা ষষ্ঠী</string>
+    <string name="fest_champa_shashti_d">খণ্ডোবার ছয় দিনের নবরাত্র মণি ও মল্লের উপর তাঁর জয় দিয়ে শেষ হয়। ভাণ্ডারা (হলুদ) নিবেদন করা হয় এবং ভক্তরা জেজুরিতে সমবেত হন।</string>
+    <string name="fest_shiv_jayanti">ছত্রপতি শিবাজি মহারাজ জয়ন্তী</string>
+    <string name="fest_shiv_jayanti_tithi">শিব জয়ন্তী (তিথি অনুসারে)</string>
+    <string name="fest_shiv_jayanti_d">ছত্রপতি শিবাজি মহারাজের জন্মজয়ন্তী। মহারাষ্ট্র এটি 19 ফেব্রুয়ারি পালন করে, আর অনেক পরিবার ফাল্গুন কৃষ্ণা তৃতীয়াতেও।</string>
+    <string name="fest_gauri_avahan">জ্যেষ্ঠা গৌরী আবাহন</string>
+    <string name="fest_gauri_avahan_d">অনুরাধা নক্ষত্রে গৌরীকে (মহালক্ষ্মী) ঘরে আবাহন করা হয়; দরজা থেকে গণপতির পাশে তাঁর আসন পর্যন্ত তাঁর পদচিহ্ন আঁকা হয়।</string>
+    <string name="fest_gauri_pujan">জ্যেষ্ঠা গৌরী পূজন</string>
+    <string name="fest_gauri_pujan_d">জ্যেষ্ঠা নক্ষত্রে গৌরী পূজার মূল দিন: উৎসবের ভোজ, হলদি-কুমকুম ও সন্ধ্যারতি।</string>
+    <string name="fest_gauri_visarjan">জ্যেষ্ঠা গৌরী বিসর্জন</string>
+    <string name="fest_gauri_visarjan_d">মূলা নক্ষত্রে গৌরীকে স্নেহে বিদায় জানানো হয়, প্রায়ই পাঁচ দিনের গণপতির সঙ্গে।</string>
+    <string name="fest_shravan_somvar">শ্রাবণ সোমবার</string>
+    <string name="fest_shravan_somvar_d">শ্রাবণের সোমবার, শিবের জন্য: সন্ধ্যা পর্যন্ত উপবাস রাখুন এবং শিবলিঙ্গে বেলপাতা ও দুধ নিবেদন করুন।</string>
+    <string name="fest_margashirsha_guruvar">মার্গশীর্ষ বৃহস্পতিবার</string>
+    <string name="fest_margashirsha_guruvar_d">মার্গশীর্ষের বৃহস্পতিবার: মহিলারা মহালক্ষ্মী ব্রত রাখেন, কলস স্থাপন করেন ও ব্রতকথা পড়েন।</string>
     <string name="ekadashi_d">ভগবান বিষ্ণুর জন্য উপবাস: শস্য ও ডাল এড়িয়ে চলুন, তাঁর নাম জপ করুন এবং দ্বাদশীতে সূর্যোদয়ের পরে পারণ করুন।</string>
     <string name="ekadashi_nirjala_d">সবচেয়ে কঠোর একাদশী — এক সূর্যোদয় থেকে পরের সূর্যোদয় পর্যন্ত অন্ন-জল নেই; পুণ্যে সমস্ত 24টি একাদশীর সমান।</string>
     <string name="ekadashi_devshayani_d">বিষ্ণু যোগনিদ্রায় যান; চাতুর্মাস্য শুরু। আষাঢ়ী একাদশী — আজ পান্ধারপুরের বারী সম্পূর্ণ হয়।</string>
@@ -645,4 +732,66 @@
         <item quantity="one">%d দিন পরে</item>
         <item quantity="other">%d দিন পরে</item>
     </plurals>
+    <string-array name="samvatsara">
+        <item>প্রভব</item>
+        <item>বিভব</item>
+        <item>শুক্ল</item>
+        <item>প্রমোদ</item>
+        <item>প্রজাপতি</item>
+        <item>অংগিরা</item>
+        <item>শ্রীমুখ</item>
+        <item>ভাব</item>
+        <item>যুবা</item>
+        <item>ধাতা</item>
+        <item>ঈশ্বর</item>
+        <item>বহুধান্য</item>
+        <item>প্রমাথী</item>
+        <item>বিক্রম</item>
+        <item>বৃষ</item>
+        <item>চিত্রভানু</item>
+        <item>সুভানু</item>
+        <item>তারণ</item>
+        <item>পার্থিব</item>
+        <item>ব্যয</item>
+        <item>সর্বজিত্</item>
+        <item>সর্বধারী</item>
+        <item>বিরোধী</item>
+        <item>বিকৃতি</item>
+        <item>খর</item>
+        <item>নংদন</item>
+        <item>বিজয</item>
+        <item>জয</item>
+        <item>মন্মথ</item>
+        <item>দুর্মুখ</item>
+        <item>হেমলংবী</item>
+        <item>বিলংবী</item>
+        <item>বিকারী</item>
+        <item>শার্বরী</item>
+        <item>প্লব</item>
+        <item>শুভকৃত্</item>
+        <item>শোভকৃত্</item>
+        <item>ক্রোধী</item>
+        <item>বিশ্বাবসু</item>
+        <item>পরাভব</item>
+        <item>প্লবংগ</item>
+        <item>কীলক</item>
+        <item>সৌম্য</item>
+        <item>সাধারণ</item>
+        <item>বিরোধকৃত্</item>
+        <item>পরিধাবী</item>
+        <item>প্রমাদী</item>
+        <item>আনংদ</item>
+        <item>রাক্ষস</item>
+        <item>নল</item>
+        <item>পিংগল</item>
+        <item>কালযুক্ত</item>
+        <item>সিদ্ধার্থী</item>
+        <item>রৌদ্র</item>
+        <item>দুর্মতি</item>
+        <item>দুংদুভী</item>
+        <item>রুধিরোদ্গারী</item>
+        <item>রক্তাক্ষী</item>
+        <item>ক্রোধন</item>
+        <item>ক্ষয</item>
+    </string-array>
 </resources>

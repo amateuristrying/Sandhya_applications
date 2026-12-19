@@ -7,6 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import com.sandhya.app.alarm.AlarmScheduler
+import com.sandhya.app.astro.Convention
 import com.sandhya.app.astro.PLACES
 import com.sandhya.app.astro.PanchangEngine
 import com.sandhya.app.astro.Place
@@ -23,6 +24,8 @@ data class Settings(
     val theme: ThemeMode = ThemeMode.SYSTEM,
     val placeId: String = "ujjain",
     val purnimanta: Boolean = true,
+    /** Festival-date tradition the person picked; null follows the city ([Convention.forPlace]). */
+    val convention: Convention? = null,
     val festivalReminders: Boolean = false,
     val socials: Map<String, String> = emptyMap(),
 )
@@ -43,6 +46,19 @@ data class FastLog(val id: Long, val title: String, val type: String, val startM
 data class ActiveFast(val title: String, val type: String, val startMs: Long)
 
 /** All user state; persisted as JSON in SharedPreferences (nothing leaves the device). */
+/** The Panchang engine for the chosen city and festival tradition. */
+fun engineFor(s: Settings): PanchangEngine {
+    val place = PLACES.firstOrNull { it.id == s.placeId } ?: PLACES.first()
+    return PanchangEngine(place, s.convention ?: Convention.forPlace(place))
+}
+
+/** [engineFor] from the saved settings JSON, for code that runs without the app open (alarms, boot). */
+fun engineFor(saved: JSONObject?): PanchangEngine {
+    val place = PLACES.firstOrNull { it.id == saved?.optString("placeId") } ?: PLACES.first()
+    val c = Convention.entries.firstOrNull { it.name == saved?.optString("convention") }
+    return PanchangEngine(place, c ?: Convention.forPlace(place))
+}
+
 class AppState(app: Application) : AndroidViewModel(app) {
     private val prefs = app.getSharedPreferences("sandhya", Context.MODE_PRIVATE)
 
@@ -76,6 +92,7 @@ class AppState(app: Application) : AndroidViewModel(app) {
                 theme = runCatching { ThemeMode.valueOf(o.optString("theme")) }.getOrDefault(ThemeMode.SYSTEM),
                 placeId = o.optString("placeId", "ujjain"),
                 purnimanta = o.optBoolean("purnimanta", true),
+                convention = Convention.entries.firstOrNull { it.name == o.optString("convention") },
                 festivalReminders = o.optBoolean("festivalReminders", false),
                 socials = soc?.keys()?.asSequence()?.associateWith { soc.optString(it) } ?: emptyMap(),
             )
@@ -96,7 +113,7 @@ class AppState(app: Application) : AndroidViewModel(app) {
             List(a.length()) { i -> a.getJSONObject(i).let { FastLog(it.getLong("id"), it.optString("title"), it.optString("type"), it.getLong("start"), it.getLong("end")) } }
         } ?: emptyList()
         activeFast = prefs.getString("activeFast", null)?.let { JSONObject(it).let { o -> ActiveFast(o.optString("title"), o.optString("type"), o.getLong("start")) } }
-        engine = PanchangEngine(PLACES.firstOrNull { it.id == settings.placeId } ?: PLACES.first())
+        engine = engineFor(settings)
     }
 
     // ── Name ──
@@ -109,14 +126,15 @@ class AppState(app: Application) : AndroidViewModel(app) {
 
     // ── Settings ──
     fun updateSettings(s: Settings) {
-        val placeChanged = s.placeId != settings.placeId
+        val engineChanged = s.placeId != settings.placeId || s.convention != settings.convention
         settings = s
         prefs.edit().putString("settings", JSONObject().apply {
             put("theme", s.theme.name); put("placeId", s.placeId); put("purnimanta", s.purnimanta)
+            s.convention?.let { put("convention", it.name) }
             put("festivalReminders", s.festivalReminders)
             put("socials", JSONObject().apply { s.socials.forEach { (k, v) -> put(k, v) } })
         }.toString()).apply()
-        if (placeChanged) engine = PanchangEngine(PLACES.firstOrNull { it.id == s.placeId } ?: PLACES.first())
+        if (engineChanged) engine = engineFor(s)
         AlarmScheduler.syncFestivalReminders(getApplication(), engine, s.festivalReminders)
     }
 

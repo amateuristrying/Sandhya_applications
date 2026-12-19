@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.sp
 import android.Manifest
 import android.os.Build
 import com.sandhya.app.R
+import com.sandhya.app.astro.Convention
 import com.sandhya.app.astro.PLACES
 import com.sandhya.app.data.AppState
 import com.sandhya.app.data.NAME_MAX
@@ -129,6 +130,12 @@ fun SettingsScreen(state: AppState, onBack: () -> Unit) {
                     Text(stringResource(R.string.month_system_desc), style = sans(12.sp, p.muted))
                     Gap(10.dp)
                     Segmented(listOf(stringResource(R.string.purnimanta), stringResource(R.string.amanta)), if (s.purnimanta) 0 else 1) { state.updateSettings(s.copy(purnimanta = it == 0)) }
+                    Gap(16.dp)
+                    Text(stringResource(R.string.festival_rules), style = sans(15.sp, p.ink, FontWeight.Medium))
+                    Text(stringResource(R.string.festival_rules_desc), style = sans(12.sp, p.muted))
+                    Gap(10.dp)
+                    Segmented(listOf(stringResource(R.string.convention_maharashtra), stringResource(R.string.convention_all_india)),
+                        state.engine.convention.ordinal) { state.updateSettings(s.copy(convention = Convention.entries[it])) }
                 }
                 Section(stringResource(R.string.notifications), 4) {
                     ToggleRow(G.BELL, stringResource(R.string.fest_reminders), stringResource(R.string.fest_reminders_sub, Fmt.time(LocalTime.of(6, 30), locale)), s.festivalReminders) {
@@ -155,6 +162,8 @@ fun SettingsScreen(state: AppState, onBack: () -> Unit) {
                         style = sans(13.sp, p.inkSoft, lineHeight = 19.sp))
                     Gap(8.dp)
                     Text(stringResource(R.string.version, appVersion()), style = sans(12.sp, p.muted))
+                    Hairline(Modifier.padding(top = 12.dp, bottom = 2.dp))
+                    PrivacyRow()
                 }
                 Gap(26.dp)
                 CreatedBy(Modifier.align(Alignment.CenterHorizontally).reveal(7, step = 60))
@@ -236,6 +245,19 @@ private fun appVersion(): String {
 }
 
 private const val SOFIGN = "sofign.com"
+private const val PRIVACY_URL = "https://sandhya.sofign.com/privacy"
+
+/** Opens the privacy policy in the browser (Google Play requires a link inside the app as well as on the listing). */
+@Composable
+private fun PrivacyRow() {
+    val p = pal
+    val uri = LocalUriHandler.current
+    Row(Modifier.fillMaxWidth().pressable(pressedScale = 0.98f) { runCatching { uri.openUri(PRIVACY_URL) } }.padding(vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically) {
+        Text(stringResource(R.string.privacy_policy), style = sans(15.sp, p.ink, FontWeight.Medium), modifier = Modifier.weight(1f))
+        Glyph(G.CHEVRON, 16.dp, p.muted)
+    }
+}
 
 /** The studio credit at the foot of Settings. Tapping it opens sofign.com in the phone's browser. */
 @Composable

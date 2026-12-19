@@ -17,11 +17,12 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.sandhya.app.MainActivity
 import com.sandhya.app.R
-import com.sandhya.app.astro.PLACES
 import com.sandhya.app.astro.PanchangEngine
 import com.sandhya.app.data.Alarm
 import com.sandhya.app.data.SONGS
+import com.sandhya.app.data.engineFor
 import org.json.JSONArray
+import com.sandhya.app.l10n.Fmt
 import com.sandhya.app.l10n.Lang
 import org.json.JSONObject
 import java.time.LocalDate
@@ -110,8 +111,7 @@ object AlarmScheduler {
         loadAlarms(ctx).forEach { schedule(ctx, it) }
         val settings = ctx.getSharedPreferences("sandhya", Context.MODE_PRIVATE).getString("settings", null)?.let { JSONObject(it) }
         if (settings?.optBoolean("festivalReminders") == true) {
-            val place = PLACES.firstOrNull { it.id == settings.optString("placeId") } ?: PLACES.first()
-            syncFestivalReminders(ctx, PanchangEngine(place), true)
+            syncFestivalReminders(ctx, engineFor(settings), true)
         }
     }
 
@@ -133,15 +133,17 @@ object AlarmScheduler {
         }.start()
     }
 
-    fun remindable(list: List<com.sandhya.app.astro.Observance>) = list.filter { it.kind != com.sandhya.app.astro.ObsKind.MONTHLY || it.fasting }
+    fun remindable(list: List<com.sandhya.app.astro.Observance>) =
+        list.filter { (it.kind != com.sandhya.app.astro.ObsKind.MONTHLY || it.fasting) && it.kind != com.sandhya.app.astro.ObsKind.CIVIC }
 
     /** Title and text for a festival reminder on [date], in the app's current language. */
     fun festivalText(ctx: Context, date: LocalDate): Pair<String, String>? {
         val settings = ctx.getSharedPreferences("sandhya", Context.MODE_PRIVATE).getString("settings", null)?.let { JSONObject(it) }
-        val place = PLACES.firstOrNull { it.id == settings?.optString("placeId") } ?: PLACES.first()
-        val list = remindable(PanchangEngine(place).day(date).observances).ifEmpty { return null }
+        val list = remindable(engineFor(settings).day(date).observances).ifEmpty { return null }
         val r = Lang.resources(ctx)
-        return list.joinToString(" · ") { it.name.resolve(r) } to list.first().description.resolve(r)
+        val first = list.first()
+        val moonrise = list.firstNotNullOfOrNull { it.moonrise }?.let { " " + r.getString(R.string.moonrise_at, Fmt.time(it, r.configuration.locales[0])) + "." } ?: ""
+        return list.joinToString(" · ") { it.name.resolve(r) } to first.description.resolve(r) + moonrise
     }
 
     fun notify(ctx: Context, id: Int, channel: String, title: String, text: String) {

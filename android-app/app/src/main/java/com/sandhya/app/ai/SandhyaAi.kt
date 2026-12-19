@@ -91,6 +91,7 @@ class LocalSandhya(private val engine: PanchangEngine, private val res: Resource
             append(res.getString(R.string.ai_today_yoga, Names.yogaLoc(d.yoga).resolve(res), Names.karanaLoc(d.karanaIndex).resolve(res)) + "\n")
             append(res.getString(R.string.ai_today_month, d.purnimantaMonthLoc.resolve(res), Fmt.num(d.vikramSamvat, locale)) + "\n")
             append(res.getString(R.string.ai_today_sun, t(d.sunrise), t(d.sunset)) + "\n")
+            d.observances.firstNotNullOfOrNull { it.moonrise }?.let { append(res.getString(R.string.moonrise_at, t(it)) + "\n") }
             append(res.getString(R.string.ai_today_rahu, t(d.rahuKaal.start), t(d.rahuKaal.end)))
             if (obs.isNotEmpty()) append("\n\n" + res.getString(R.string.ai_today_observed, obs))
             append("\n\n" + res.getString(R.string.ai_today_place, engine.place.nameLoc.resolve(res)))

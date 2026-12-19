@@ -57,6 +57,10 @@
     <string name="sun_muhurta">સૂર્ય અને મુહૂર્ત</string>
     <string name="lbl_sunrise">સૂર્યોદય</string>
     <string name="lbl_sunset">સૂર્યાસ્ત</string>
+    <string name="lbl_moonrise">ચંદ્રોદય</string>
+    <string name="lbl_moonset">ચંદ્રાસ્ત</string>
+    <string name="moonrise_at">ચંદ્રોદય %s</string>
+    <string name="moon_none_today">આજે નહીં</string>
     <string name="lbl_brahma">બ્રહ્મ મુહૂર્ત</string>
     <string name="lbl_abhijit">અભિજિત</string>
     <string name="lbl_rahu">રાહુ કાળ</string>
@@ -79,6 +83,10 @@
     <string name="location">સ્થાન</string>
     <string name="month_system">માસ પદ્ધતિ</string>
     <string name="month_system_desc">પૂર્ણિમાંત (ઉત્તર ભારત) પદ્ધતિમાં મહિનો પૂનમે પૂરો થાય છે; અમાંત (દક્ષિણ અને પશ્ચિમ) પદ્ધતિમાં અમાસે.</string>
+    <string name="festival_rules">તહેવારોની તારીખો</string>
+    <string name="festival_rules_desc">કેટલાંક વર્ષોમાં પંચાંગો જુદા દિવસ પસંદ કરે છે, જેમ 2024 અને 2025માં લક્ષ્મી પૂજન. કઈ પરંપરા અનુસરવી તે પસંદ કરો.</string>
+    <string name="convention_maharashtra">મહારાષ્ટ્ર</string>
+    <string name="convention_all_india">અખિલ ભારતીય</string>
     <string name="purnimanta">પૂર્ણિમાંત</string>
     <string name="amanta">અમાંત</string>
     <string name="notifications">સૂચનાઓ</string>
@@ -92,6 +100,7 @@
     <string name="about_body">સંધ્યા પંચાંગની ગણતરી તમારા ફોન પર કરે છે — મીયસના Astronomical Algorithms મુજબ સૂર્ય-ચંદ્રની સ્થિતિ, લાહિરી અયનાંશ, સ્થાનિક સૂર્યોદયની તિથિ, અને તહેવારો તેમના શાસ્ત્રીય કાળ (સૂર્યોદય, મધ્યાહ્ન, પ્રદોષ કે મધ્યરાત્રિ) મુજબ. પ્રાદેશિક રિવાજો જુદા હોય છે; શંકા હોય તો તમારી કુળ-પરંપરા અનુસરો.</string>
     <string name="created_by">%1$s દ્વારા નિર્મિત</string>
     <string name="version">આવૃત્તિ %s</string>
+    <string name="privacy_policy">ગોપનીયતા નીતિ</string>
     <string name="save">સાચવો</string>
     <string name="panchang_location">પંચાંગનું સ્થાન</string>
     <string name="panchang_location_sub">સૂર્યોદય — અને તેથી દિવસની તિથિ — તમે ક્યાં છો તેના પર આધાર રાખે છે.</string>
@@ -269,6 +278,84 @@
     <string name="ai_festival">**%1$s** **%2$s** એ છે (%3$s માટે).</string>
     <string name="ai_english_only">_આ માર્ગદર્શિકા હાલ ફક્ત અંગ્રેજીમાં લખાયેલી છે._</string>
     <string name="ekadashi_named">%s એકાદશી</string>
+    <string name="fest_gudi_padwa">ગુડી પડવો</string>
+    <string name="fest_republic_day">પ્રજાસત્તાક દિન</string>
+    <string name="fest_republic_day_d">1950માં ભારતનું બંધારણ અમલમાં આવ્યું. ધ્વજવંદન અને કર્તવ્ય પથ પર પરેડ.</string>
+    <string name="fest_independence_day">સ્વાતંત્ર્ય દિન</string>
+    <string name="fest_independence_day_d">15 ઑગસ્ટ 1947ના રોજ ભારત સ્વતંત્ર થયું. વડાપ્રધાન લાલ કિલ્લા પર ધ્વજ ફરકાવે છે.</string>
+    <string name="fest_gandhi_jayanti">ગાંધી જયંતી</string>
+    <string name="fest_gandhi_jayanti_d">મહાત્મા ગાંધીની જન્મજયંતી, જે આંતરરાષ્ટ્રીય અહિંસા દિવસ પણ છે.</string>
+    <string name="fest_ambedkar_jayanti">ડૉ. બાબાસાહેબ આંબેડકર જયંતી</string>
+    <string name="fest_ambedkar_jayanti_d">બંધારણના મુખ્ય ઘડવૈયા ડૉ. બી. આર. આંબેડકરની જન્મજયંતી.</string>
+    <string name="fest_maharashtra_day">મહારાષ્ટ્ર દિન</string>
+    <string name="fest_maharashtra_day_d">1 મે 1960ના રોજ મહારાષ્ટ્ર રાજ્યની રચના થઈ.</string>
+    <string name="fest_mahaparinirvan">મહાપરિનિર્વાણ દિન</string>
+    <string name="fest_mahaparinirvan_d">ડૉ. બાબાસાહેબ આંબેડકરની પુણ્યતિથિ. અનુયાયીઓ મુંબઈમાં ચૈત્યભૂમિ પર ભેગા થાય છે.</string>
+    <string name="fest_dhammachakra">ધમ્મચક્ર પ્રવર્તન દિન</string>
+    <string name="fest_dhammachakra_d">ડૉ. બાબાસાહેબ આંબેડકરે 1956માં અશોક વિજયાદશમીએ નાગપુરમાં બૌદ્ધ ધર્મ અપનાવ્યો. લાખો લોકો દીક્ષાભૂમિ પર ભેગા થાય છે.</string>
+    <string name="fest_good_friday">ગુડ ફ્રાઇડે</string>
+    <string name="fest_good_friday_d">ખ્રિસ્તીઓ પ્રાર્થના અને ઉપવાસ સાથે ઈસુ ખ્રિસ્તના વધસ્તંભને યાદ કરે છે.</string>
+    <string name="fest_easter">ઈસ્ટર સન્ડે</string>
+    <string name="fest_easter_d">ખ્રિસ્તીઓ ઈસુ ખ્રિસ્તના પુનરુત્થાનનો ઉત્સવ ઊજવે છે.</string>
+    <string name="fest_christmas">નાતાલ</string>
+    <string name="fest_christmas_d">ઈસુ ખ્રિસ્તનો જન્મ: મધ્યરાત્રિ પ્રાર્થના, કેરોલ અને પ્લમ કેક.</string>
+    <string name="fest_navroz">પારસી નવું વર્ષ (નવરોઝ)</string>
+    <string name="fest_navroz_d">શહેનશાહી પંચાંગ પ્રમાણે પારસી નવું વર્ષ: અગિયારીમાં પ્રાર્થના અને તહેવારનું ભોજન.</string>
+    <string name="fest_mahavir_jayanti">મહાવીર જયંતી</string>
+    <string name="fest_mahavir_jayanti_d">ચૈત્ર સુદ તેરસે 24મા તીર્થંકર ભગવાન મહાવીરનો જન્મ.</string>
+    <string name="fest_guru_nanak">ગુરુ નાનક જયંતી (ગુરપૂરબ)</string>
+    <string name="fest_guru_nanak_d">કારતક પૂનમે ગુરુ નાનક દેવજીની જન્મજયંતી: પ્રભાત ફેરી, કીર્તન અને લંગર.</string>
+    <string name="fest_eclipse_lunar_total">ચંદ્રગ્રહણ · ખગ્રાસ ચંદ્રગ્રહણ</string>
+    <string name="fest_eclipse_lunar_partial">ચંદ્રગ્રહણ · ખંડગ્રાસ ચંદ્રગ્રહણ</string>
+    <string name="fest_eclipse_solar_total">સૂર્યગ્રહણ · ખગ્રાસ સૂર્યગ્રહણ</string>
+    <string name="fest_eclipse_solar_annular">સૂર્યગ્રહણ · કંકણાકૃતિ સૂર્યગ્રહણ</string>
+    <string name="fest_eclipse_solar_partial">સૂર્યગ્રહણ · ખંડગ્રાસ સૂર્યગ્રહણ</string>
+    <string name="fest_eclipse_lunar_d">પરંપરાથી જપ અને ધ્યાનનો સમય. સૂતકમાં ભોજન રાંધતા કે ખાતા નથી, અને પછી સ્નાન અને દાન કરાય છે. ચંદ્રને જોવો સુરક્ષિત છે.</string>
+    <string name="fest_eclipse_solar_d">પરંપરાથી જપ અને ધ્યાનનો સમય, પછી સ્નાન અને દાન. સૂર્ય સામે ક્યારેય સીધું ન જુઓ: પ્રમાણિત ગ્રહણ ચશ્માં કે પિનહોલ પ્રોજેક્ટર વાપરો.</string>
+    <string name="eclipse_times">શરૂ %1$s · મધ્ય %2$s · પૂર્ણ %3$s</string>
+    <string name="eclipse_total">ખગ્રાસ %1$s – %2$s</string>
+    <string name="eclipse_annular">કંકણાકૃતિ %1$s – %2$s</string>
+    <string name="eclipse_magnitude">ગ્રાસ %s</string>
+    <string name="eclipse_visible">%sથી દેખાશે</string>
+    <string name="eclipse_partly">%sથી આંશિક દેખાશે: ગ્રહણ દરમિયાન ઉદય કે અસ્ત થાય છે</string>
+    <string name="eclipse_not_visible">%sથી દેખાશે નહીં, તેથી સૂતક પાળવામાં આવતું નથી</string>
+    <string name="eclipse_sutak">સૂતક %sથી</string>
+    <string name="holiday_line">કેન્દ્ર સરકારી કચેરીઓમાં રજા: %s</string>
+    <string name="holiday_line_expected">કેન્દ્ર સરકારી કચેરીઓમાં અપેક્ષિત રજા: %s</string>
+    <string name="ekadashi_smarta">%s (સ્માર્ત)</string>
+    <string name="ekadashi_bhagavat">%s (ભાગવત)</string>
+    <string name="ekadashi_bhagavat_d">આ વખતે વૈષ્ણવ (ભાગવત) વ્રત સ્માર્ત વ્રતના એક દિવસ પછી છે, કારણ કે પહેલા દિવસે અરુણોદયે દશમી છે અથવા દ્વાદશી બે સૂર્યોદય સુધી છે. તમારા કુટુંબની પરંપરા અનુસરો.</string>
+    <string name="ekadashi_ashadhi">અષાઢી એકાદશી · %s</string>
+    <string name="ekadashi_kartiki">કાર્તિકી એકાદશી · %s</string>
+    <string name="ekadashi_kartiki_d">ભગવાન વિષ્ણુ જાગે છે અને ચાતુર્માસ પૂરો થાય છે. વારકરીઓ કાર્તિકી વારી માટે પંઢરપુરમાં ભેગા થાય છે, અને પછી તુલસી વિવાહ શરૂ થાય છે.</string>
+    <string name="shraddha_named">%s શ્રાદ્ધ</string>
+    <string name="shraddha_avidhava">અવિધવા નવમી શ્રાદ્ધ</string>
+    <string name="shraddha_bharani">ભરણી શ્રાદ્ધ</string>
+    <string name="shraddha_magha">મઘા શ્રાદ્ધ</string>
+    <string name="shraddha_d">આ તિથિએ અવસાન પામેલા પિતૃઓનું શ્રાદ્ધ, અપરાહ્નમાં તર્પણ અને પિંડદાન સાથે.</string>
+    <string name="fest_gopalkala">ગોપાલકાલા · દહીં હાંડી</string>
+    <string name="fest_gopalkala_d">જન્માષ્ટમીના બીજા દિવસે: બાળ કૃષ્ણની જેમ ટોળીઓ માનવ પિરામિડ બનાવી દહીંની હાંડી ફોડે છે અને ગોપાલકાલાનો પ્રસાદ વહેંચાય છે.</string>
+    <string name="fest_pola">બૈલ પોળા</string>
+    <string name="fest_pola_d">ખેડૂતો પોતાના બળદોને આરામ આપે છે, નવડાવીને શણગારે છે અને ખેતરમાં વર્ષભરની મહેનત માટે આભાર રૂપે તેમની સવારી કાઢે છે.</string>
+    <string name="fest_vasubaras">વસુ બારસ (વાઘ બારસ)</string>
+    <string name="fest_vasubaras_d">મહારાષ્ટ્રમાં દિવાળી સાંજે ગાય અને વાછરડાની પૂજાથી શરૂ થાય છે (ગોવત્સ દ્વાદશી).</string>
+    <string name="fest_tulsi_vivah">તુલસી વિવાહ પ્રારંભ</string>
+    <string name="fest_tulsi_vivah_d">ગોધૂલિ વેળાએ તુલસીના વિવાહ શ્રીકૃષ્ણ (શાલિગ્રામ) સાથે થાય છે. વિવાહ કાર્તિક પૂર્ણિમા સુધી ચાલે છે અને લગ્નની મોસમ શરૂ થાય છે.</string>
+    <string name="fest_champa_shashti">ચંપા ષષ્ઠી</string>
+    <string name="fest_champa_shashti_d">ખંડોબાનું છ દિવસનું નવરાત્ર મણિ અને મલ્લ પરના તેમના વિજય સાથે પૂરું થાય છે. ભંડારો (હળદર) ચઢાવાય છે અને ભક્તો જેજુરીમાં ભેગા થાય છે.</string>
+    <string name="fest_shiv_jayanti">છત્રપતિ શિવાજી મહારાજ જયંતી</string>
+    <string name="fest_shiv_jayanti_tithi">શિવ જયંતી (તિથિ પ્રમાણે)</string>
+    <string name="fest_shiv_jayanti_d">છત્રપતિ શિવાજી મહારાજની જન્મજયંતી. મહારાષ્ટ્ર તેને 19 ફેબ્રુઆરીએ ઊજવે છે અને ઘણા પરિવારો ફાગણ વદ ત્રીજે પણ.</string>
+    <string name="fest_gauri_avahan">જ્યેષ્ઠા ગૌરી આવાહન</string>
+    <string name="fest_gauri_avahan_d">અનુરાધા નક્ષત્રે ગૌરી (મહાલક્ષ્મી)નું ઘરમાં સ્વાગત થાય છે; બારણાથી ગણપતિ પાસેના તેમના આસન સુધી તેમનાં પગલાં દોરાય છે.</string>
+    <string name="fest_gauri_pujan">જ્યેષ્ઠા ગૌરી પૂજન</string>
+    <string name="fest_gauri_pujan_d">જ્યેષ્ઠા નક્ષત્રે ગૌરી પૂજાનો મુખ્ય દિવસ: ઉત્સવનું ભોજન, હળદર-કંકુ અને સાંજની આરતી.</string>
+    <string name="fest_gauri_visarjan">જ્યેષ્ઠા ગૌરી વિસર્જન</string>
+    <string name="fest_gauri_visarjan_d">મૂળ નક્ષત્રે ગૌરીને પ્રેમથી વિદાય અપાય છે, ઘણી વાર પાંચ દિવસના ગણપતિ સાથે.</string>
+    <string name="fest_shravan_somvar">શ્રાવણ સોમવાર</string>
+    <string name="fest_shravan_somvar_d">શ્રાવણનો સોમવાર, શિવ માટે: સાંજ સુધી ઉપવાસ રાખો અને શિવલિંગ પર બીલીપત્ર અને દૂધ ચઢાવો.</string>
+    <string name="fest_margashirsha_guruvar">માગશર ગુરુવાર</string>
+    <string name="fest_margashirsha_guruvar_d">માગશરનો ગુરુવાર: સ્ત્રીઓ મહાલક્ષ્મી વ્રત રાખે છે, કળશ સ્થાપે છે અને વ્રતકથા વાંચે છે.</string>
     <string name="ekadashi_d">ભગવાન વિષ્ણુ માટે ઉપવાસ: અનાજ અને કઠોળ ટાળો, તેમનાં નામ જપો અને દ્વાદશીએ સૂર્યોદય પછી પારણાં કરો.</string>
     <string name="ekadashi_nirjala_d">સૌથી કઠોર એકાદશી — એક સૂર્યોદયથી બીજા સૂર્યોદય સુધી અન્ન-જળ નહીં; પુણ્યમાં બધી 24 એકાદશી બરાબર.</string>
     <string name="ekadashi_devshayani_d">વિષ્ણુ યોગનિદ્રામાં જાય છે; ચાતુર્માસ શરૂ થાય છે. અષાઢી એકાદશી — આજે પંઢરપુરની વારી પૂર્ણ થાય છે.</string>
@@ -645,4 +732,66 @@
         <item quantity="one">%d દિવસમાં</item>
         <item quantity="other">%d દિવસમાં</item>
     </plurals>
+    <string-array name="samvatsara">
+        <item>પ્રભવ</item>
+        <item>વિભવ</item>
+        <item>શુક્લ</item>
+        <item>પ્રમોદ</item>
+        <item>પ્રજાપતિ</item>
+        <item>અંગિરા</item>
+        <item>શ્રીમુખ</item>
+        <item>ભાવ</item>
+        <item>યુવા</item>
+        <item>ધાતા</item>
+        <item>ઈશ્વર</item>
+        <item>બહુધાન્ય</item>
+        <item>પ્રમાથી</item>
+        <item>વિક્રમ</item>
+        <item>વૃષ</item>
+        <item>ચિત્રભાનુ</item>
+        <item>સુભાનુ</item>
+        <item>તારણ</item>
+        <item>પાર્થિવ</item>
+        <item>વ્યય</item>
+        <item>સર્વજિત્</item>
+        <item>સર્વધારી</item>
+        <item>વિરોધી</item>
+        <item>વિકૃતિ</item>
+        <item>ખર</item>
+        <item>નંદન</item>
+        <item>વિજય</item>
+        <item>જય</item>
+        <item>મન્મથ</item>
+        <item>દુર્મુખ</item>
+        <item>હેમલંબી</item>
+        <item>વિલંબી</item>
+        <item>વિકારી</item>
+        <item>શાર્વરી</item>
+        <item>પ્લવ</item>
+        <item>શુભકૃત્</item>
+        <item>શોભકૃત્</item>
+        <item>ક્રોધી</item>
+        <item>વિશ્વાવસુ</item>
+        <item>પરાભવ</item>
+        <item>પ્લવંગ</item>
+        <item>કીલક</item>
+        <item>સૌમ્ય</item>
+        <item>સાધારણ</item>
+        <item>વિરોધકૃત્</item>
+        <item>પરિધાવી</item>
+        <item>પ્રમાદી</item>
+        <item>આનંદ</item>
+        <item>રાક્ષસ</item>
+        <item>નલ</item>
+        <item>પિંગલ</item>
+        <item>કાલયુક્ત</item>
+        <item>સિદ્ધાર્થી</item>
+        <item>રૌદ્ર</item>
+        <item>દુર્મતિ</item>
+        <item>દુંદુભી</item>
+        <item>રુધિરોદ્ગારી</item>
+        <item>રક્તાક્ષી</item>
+        <item>ક્રોધન</item>
+        <item>ક્ષય</item>
+    </string-array>
 </resources>

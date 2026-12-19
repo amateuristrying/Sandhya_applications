@@ -70,6 +70,9 @@ import androidx.annotation.StringRes
 import androidx.compose.ui.res.stringResource
 import com.sandhya.app.R
 import com.sandhya.app.astro.DayPanchang
+import com.sandhya.app.astro.EclipseInfo
+import com.sandhya.app.astro.EclipseKind
+import com.sandhya.app.astro.Visibility
 import com.sandhya.app.l10n.Fmt
 import com.sandhya.app.l10n.Loc
 import com.sandhya.app.l10n.currentLocale
@@ -117,6 +120,8 @@ fun kindColor(p: Palette, o: Observance) = when (o.kind) {
     ObsKind.SANKRANTI -> p.saffron
     ObsKind.VRAT -> p.saffron
     ObsKind.MONTHLY -> p.inkSoft
+    ObsKind.CIVIC -> p.leaf
+    ObsKind.ECLIPSE -> p.ink
 }
 
 /** Home: sidebar + calendar + day sheet. */
@@ -368,7 +373,7 @@ private fun MonthGrid(engine: PanchangEngine, ym: YearMonth, selected: LocalDate
 private fun DayCell(date: LocalDate, d: DayPanchang?, selected: Boolean, today: Boolean, sunday: Boolean, h: Dp, onClick: () -> Unit) {
     val p = pal
     val sel by animateFloatAsState(if (selected) 1f else 0f, spring(0.55f, 500f), label = "sel")
-    val numColor = when { selected -> p.onInk; sunday -> p.accent; else -> p.ink }
+    val numColor = when { selected -> p.onInk; sunday || d?.holidays?.isNotEmpty() == true -> p.accent; else -> p.ink }
     val circle = minOf(h - 4.dp, 50.dp)
     Box(Modifier.size(circle).pressable(pressedScale = 0.9f, onClick = onClick), contentAlignment = Alignment.Center) {
         Box(Modifier.size(circle).graphicsLayer { scaleX = sel; scaleY = sel; alpha = sel }.clip(CircleShape).background(p.ink))
@@ -427,6 +432,11 @@ private fun DaySheet(state: AppState, date: LocalDate, onPick: (LocalDate) -> Un
                         Text(Fmt.percent(floor(d.moonIllumination * 100) / 100, locale), style = sans(10.sp, p.muted))
                     }
                 }
+                d.holidays.forEach { h ->
+                    Gap(6.dp)
+                    Text(stringResource(if (h.official) R.string.holiday_line else R.string.holiday_line_expected, h.name.str()),
+                        style = sans(12.sp, p.accent, FontWeight.Medium))
+                }
                 Gap(14.dp)
                 Eyebrow(stringResource(R.string.tithi_at_sunrise))
                 Gap(2.dp)
@@ -455,9 +465,13 @@ private fun DaySheet(state: AppState, date: LocalDate, onPick: (LocalDate) -> Un
                     stringResource(R.string.lbl_lunar_month) to stringResource(R.string.month_purnimanta, d.purnimantaMonthLoc.str()) + "\n" +
                         stringResource(R.string.month_amanta, d.month.loc.str()),
                     stringResource(R.string.lbl_samvat) to stringResource(R.string.samvat_vikram, Fmt.num(d.vikramSamvat, locale)) + "\n" +
-                        stringResource(R.string.samvat_shaka, Fmt.num(d.date.year - 78 - if (d.vikramSamvat == d.date.year + 56) 1 else 0, locale)),
+                        (d.date.year - 78 - if (d.vikramSamvat == d.date.year + 56) 1 else 0).let { shaka ->
+                            stringResource(R.string.samvat_shaka, Fmt.num(shaka, locale)) + " · " + Names.samvatsaraLoc(shaka).str()
+                        },
                     stringResource(R.string.lbl_moon_in) to "${Names.rashiLoc(d.moonRashi).str()} ${Names.RASHI_GLYPH[d.moonRashi]}",
                     stringResource(R.string.lbl_sun_in) to "${Names.rashiLoc(d.sunRashi).str()} ${Names.RASHI_GLYPH[d.sunRashi]}",
+                    stringResource(R.string.lbl_moonrise) to (d.moonrise?.let(::t) ?: stringResource(R.string.moon_none_today)),
+                    stringResource(R.string.lbl_moonset) to (d.moonset?.let(::t) ?: stringResource(R.string.moon_none_today)),
                 )
             )
             Gap(20.dp)
@@ -520,7 +534,44 @@ fun ObservanceCard(o: Observance, modifier: Modifier = Modifier) {
             }
             Gap(3.dp)
             Text(o.description.str(), style = sans(13.sp, p.inkSoft, lineHeight = 19.sp))
+            o.eclipse?.let { e -> EclipseLines(e, o.date, c) }
+            o.parana?.let {
+                Gap(6.dp)
+                val l = currentLocale()
+                Text(stringResource(R.string.parana_line, "${Fmt.date(it.start, "EEEdMMM", l)}, ${Fmt.time(it.start, l)} – ${Fmt.time(it.end, l)}"),
+                    style = sans(13.sp, p.ink, FontWeight.Medium))
+            }
+            o.moonrise?.let {
+                Gap(6.dp)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Glyph(G.MOON, 14.dp, c)
+                    HGap(6.dp)
+                    Text(stringResource(R.string.moonrise_at, Fmt.time(it, currentLocale())), style = sans(13.sp, p.ink, FontWeight.Medium))
+                }
+            }
         }
+    }
+}
+
+@Composable
+private fun EclipseLines(e: EclipseInfo, day: LocalDate, accent: androidx.compose.ui.graphics.Color) {
+    val p = pal
+    val l = currentLocale()
+    // Times on another day than the card's carry their weekday, e.g. the end of an eclipse after midnight.
+    fun t(z: java.time.ZonedDateTime) = if (z.toLocalDate() == day) Fmt.time(z, l) else "${Fmt.date(z, "EEE", l)} ${Fmt.time(z, l)}"
+    val city = placeName(e.place)
+    val lines = buildList {
+        add(stringResource(R.string.eclipse_times, t(e.begin), t(e.max), t(e.end)))
+        e.inner?.let { add(stringResource(if (e.kind == EclipseKind.SOLAR_ANNULAR) R.string.eclipse_annular else R.string.eclipse_total, t(it.start), t(it.end))) }
+        add(stringResource(R.string.eclipse_magnitude, String.format(l, "%.2f", e.magnitude)))
+        add(stringResource(when (e.visibility) {
+            Visibility.FULL -> R.string.eclipse_visible; Visibility.PARTLY -> R.string.eclipse_partly; Visibility.NONE -> R.string.eclipse_not_visible
+        }, city))
+        e.sutak?.let { add(stringResource(R.string.eclipse_sutak, t(it))) }
+    }
+    Gap(6.dp)
+    lines.forEachIndexed { i, line ->
+        Text(line, style = sans(13.sp, if (i == 0) p.ink else p.inkSoft, if (i == 0) FontWeight.Medium else FontWeight.Normal, lineHeight = 18.sp))
     }
 }
 

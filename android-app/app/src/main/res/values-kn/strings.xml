@@ -57,6 +57,10 @@
     <string name="sun_muhurta">ಸೂರ್ಯ ಮತ್ತು ಮುಹೂರ್ತ</string>
     <string name="lbl_sunrise">ಸೂರ್ಯೋದಯ</string>
     <string name="lbl_sunset">ಸೂರ್ಯಾಸ್ತ</string>
+    <string name="lbl_moonrise">ಚಂದ್ರೋದಯ</string>
+    <string name="lbl_moonset">ಚಂದ್ರಾಸ್ತ</string>
+    <string name="moonrise_at">ಚಂದ್ರೋದಯ %s</string>
+    <string name="moon_none_today">ಇಂದು ಇಲ್ಲ</string>
     <string name="lbl_brahma">ಬ್ರಾಹ್ಮೀ ಮುಹೂರ್ತ</string>
     <string name="lbl_abhijit">ಅಭಿಜಿತ್</string>
     <string name="lbl_rahu">ರಾಹು ಕಾಲ</string>
@@ -79,6 +83,10 @@
     <string name="location">ಸ್ಥಳ</string>
     <string name="month_system">ಮಾಸ ಪದ್ಧತಿ</string>
     <string name="month_system_desc">ಪೂರ್ಣಿಮಾಂತ (ಉತ್ತರ ಭಾರತ) ಪದ್ಧತಿಯಲ್ಲಿ ತಿಂಗಳು ಹುಣ್ಣಿಮೆಯಂದು ಮುಗಿಯುತ್ತದೆ; ಅಮಾಂತ (ದಕ್ಷಿಣ ಮತ್ತು ಪಶ್ಚಿಮ) ಪದ್ಧತಿಯಲ್ಲಿ ಅಮಾವಾಸ್ಯೆಯಂದು.</string>
+    <string name="festival_rules">ಹಬ್ಬಗಳ ದಿನಾಂಕಗಳು</string>
+    <string name="festival_rules_desc">ಕೆಲವು ವರ್ಷಗಳಲ್ಲಿ ಪಂಚಾಂಗಗಳು ಬೇರೆ ಬೇರೆ ದಿನಗಳನ್ನು ಆರಿಸುತ್ತವೆ, 2024 ಮತ್ತು 2025ರ ದೀಪಾವಳಿ ಲಕ್ಷ್ಮೀ ಪೂಜೆಯಂತೆ. ಯಾವ ಸಂಪ್ರದಾಯವನ್ನು ಅನುಸರಿಸಬೇಕು ಎಂದು ಆಯ್ಕೆಮಾಡಿ.</string>
+    <string name="convention_maharashtra">ಮಹಾರಾಷ್ಟ್ರ</string>
+    <string name="convention_all_india">ಅಖಿಲ ಭಾರತ</string>
     <string name="purnimanta">ಪೂರ್ಣಿಮಾಂತ</string>
     <string name="amanta">ಅಮಾಂತ</string>
     <string name="notifications">ಅಧಿಸೂಚನೆಗಳು</string>
@@ -92,6 +100,7 @@
     <string name="about_body">ಸಂಧ್ಯಾ ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲೇ ಪಂಚಾಂಗವನ್ನು ಲೆಕ್ಕಿಸುತ್ತದೆ — ಮೀಯಸ್‌ರ Astronomical Algorithms ಪ್ರಕಾರ ಸೂರ್ಯ-ಚಂದ್ರರ ಸ್ಥಾನ, ಲಾಹಿರಿ ಅಯನಾಂಶ, ಸ್ಥಳೀಯ ಸೂರ್ಯೋದಯದ ತಿಥಿ, ಮತ್ತು ಹಬ್ಬಗಳನ್ನು ಅವುಗಳ ಶಾಸ್ತ್ರೀಯ ಕಾಲದ (ಸೂರ್ಯೋದಯ, ಮಧ್ಯಾಹ್ನ, ಪ್ರದೋಷ ಅಥವಾ ಮಧ್ಯರಾತ್ರಿ) ಪ್ರಕಾರ. ಪ್ರಾದೇಶಿಕ ಆಚರಣೆಗಳು ಬೇರೆಯಾಗಿರುತ್ತವೆ; ಸಂದೇಹವಿದ್ದರೆ ನಿಮ್ಮ ಕುಟುಂಬ ಸಂಪ್ರದಾಯವನ್ನು ಅನುಸರಿಸಿ.</string>
     <string name="created_by">%1$s ನಿಂದ ರಚಿಸಲಾಗಿದೆ</string>
     <string name="version">ಆವೃತ್ತಿ %s</string>
+    <string name="privacy_policy">ಗೌಪ್ಯತಾ ನೀತಿ</string>
     <string name="save">ಉಳಿಸಿ</string>
     <string name="panchang_location">ಪಂಚಾಂಗದ ಸ್ಥಳ</string>
     <string name="panchang_location_sub">ಸೂರ್ಯೋದಯ — ಆದ್ದರಿಂದ ದಿನದ ತಿಥಿ — ನೀವು ಇರುವ ಸ್ಥಳವನ್ನು ಅವಲಂಬಿಸಿದೆ.</string>
@@ -269,6 +278,84 @@
     <string name="ai_festival">**%1$s** **%2$s** ರಂದು ಬರುತ್ತದೆ (%3$s ಗಾಗಿ).</string>
     <string name="ai_english_only">_ಈ ಮಾರ್ಗದರ್ಶಿ ಸದ್ಯಕ್ಕೆ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಮಾತ್ರ ಬರೆಯಲಾಗಿದೆ._</string>
     <string name="ekadashi_named">%s ಏಕಾದಶಿ</string>
+    <string name="fest_gudi_padwa">ಗುಡಿ ಪಾಡ್ವಾ</string>
+    <string name="fest_republic_day">ಗಣರಾಜ್ಯೋತ್ಸವ</string>
+    <string name="fest_republic_day_d">1950ರಲ್ಲಿ ಭಾರತದ ಸಂವಿಧಾನ ಜಾರಿಗೆ ಬಂದಿತು. ಧ್ವಜಾರೋಹಣ ಮತ್ತು ಕರ್ತವ್ಯ ಪಥದಲ್ಲಿ ಪಥಸಂಚಲನ.</string>
+    <string name="fest_independence_day">ಸ್ವಾತಂತ್ರ್ಯ ದಿನಾಚರಣೆ</string>
+    <string name="fest_independence_day_d">1947ರ ಆಗಸ್ಟ್ 15ರಂದು ಭಾರತ ಸ್ವತಂತ್ರವಾಯಿತು. ಪ್ರಧಾನಮಂತ್ರಿ ಕೆಂಪುಕೋಟೆಯಲ್ಲಿ ಧ್ವಜಾರೋಹಣ ಮಾಡುತ್ತಾರೆ.</string>
+    <string name="fest_gandhi_jayanti">ಗಾಂಧಿ ಜಯಂತಿ</string>
+    <string name="fest_gandhi_jayanti_d">ಮಹಾತ್ಮ ಗಾಂಧಿಯವರ ಜಯಂತಿ; ಅಂತರರಾಷ್ಟ್ರೀಯ ಅಹಿಂಸಾ ದಿನವೂ ಹೌದು.</string>
+    <string name="fest_ambedkar_jayanti">ಡಾ. ಬಾಬಾಸಾಹೇಬ್ ಅಂಬೇಡ್ಕರ್ ಜಯಂತಿ</string>
+    <string name="fest_ambedkar_jayanti_d">ಸಂವಿಧಾನದ ಪ್ರಮುಖ ಶಿಲ್ಪಿ ಡಾ. ಬಿ. ಆರ್. ಅಂಬೇಡ್ಕರ್ ಅವರ ಜಯಂತಿ.</string>
+    <string name="fest_maharashtra_day">ಮಹಾರಾಷ್ಟ್ರ ದಿನ</string>
+    <string name="fest_maharashtra_day_d">1960ರ ಮೇ 1ರಂದು ಮಹಾರಾಷ್ಟ್ರ ರಾಜ್ಯ ರಚನೆಯಾಯಿತು.</string>
+    <string name="fest_mahaparinirvan">ಮಹಾಪರಿನಿರ್ವಾಣ ದಿನ</string>
+    <string name="fest_mahaparinirvan_d">ಡಾ. ಬಾಬಾಸಾಹೇಬ್ ಅಂಬೇಡ್ಕರ್ ಅವರ ಪುಣ್ಯತಿಥಿ. ಅನುಯಾಯಿಗಳು ಮುಂಬೈನ ಚೈತ್ಯಭೂಮಿಯಲ್ಲಿ ಸೇರುತ್ತಾರೆ.</string>
+    <string name="fest_dhammachakra">ಧಮ್ಮಚಕ್ರ ಪ್ರವರ್ತನ ದಿನ</string>
+    <string name="fest_dhammachakra_d">1956ರಲ್ಲಿ ಅಶೋಕ ವಿಜಯದಶಮಿಯಂದು ನಾಗಪುರದಲ್ಲಿ ಡಾ. ಬಾಬಾಸಾಹೇಬ್ ಅಂಬೇಡ್ಕರ್ ಬೌದ್ಧ ಧರ್ಮ ಸ್ವೀಕರಿಸಿದರು. ಲಕ್ಷಾಂತರ ಜನ ದೀಕ್ಷಾಭೂಮಿಯಲ್ಲಿ ಸೇರುತ್ತಾರೆ.</string>
+    <string name="fest_good_friday">ಗುಡ್ ಫ್ರೈಡೇ</string>
+    <string name="fest_good_friday_d">ಕ್ರೈಸ್ತರು ಪ್ರಾರ್ಥನೆ ಮತ್ತು ಉಪವಾಸದೊಂದಿಗೆ ಯೇಸು ಕ್ರಿಸ್ತನನ್ನು ಶಿಲುಬೆಗೇರಿಸಿದುದನ್ನು ಸ್ಮರಿಸುತ್ತಾರೆ.</string>
+    <string name="fest_easter">ಈಸ್ಟರ್ ಭಾನುವಾರ</string>
+    <string name="fest_easter_d">ಕ್ರೈಸ್ತರು ಯೇಸು ಕ್ರಿಸ್ತನ ಪುನರುತ್ಥಾನವನ್ನು ಆಚರಿಸುತ್ತಾರೆ.</string>
+    <string name="fest_christmas">ಕ್ರಿಸ್‌ಮಸ್</string>
+    <string name="fest_christmas_d">ಯೇಸು ಕ್ರಿಸ್ತನ ಜನನ: ಮಧ್ಯರಾತ್ರಿಯ ಪ್ರಾರ್ಥನೆ, ಕ್ಯಾರೊಲ್‌ಗಳು ಮತ್ತು ಕೇಕ್.</string>
+    <string name="fest_navroz">ಪಾರ್ಸಿ ಹೊಸ ವರ್ಷ (ನವ್‌ರೋಜ್)</string>
+    <string name="fest_navroz_d">ಶಹೆನ್‌ಶಾಹಿ ಕ್ಯಾಲೆಂಡರ್ ಪ್ರಕಾರ ಪಾರ್ಸಿ ಹೊಸ ವರ್ಷ: ಅಗ್ನಿ ದೇವಾಲಯದಲ್ಲಿ ಪ್ರಾರ್ಥನೆ ಮತ್ತು ಹಬ್ಬದ ಊಟ.</string>
+    <string name="fest_mahavir_jayanti">ಮಹಾವೀರ ಜಯಂತಿ</string>
+    <string name="fest_mahavir_jayanti_d">ಚೈತ್ರ ಶುಕ್ಲ ತ್ರಯೋದಶಿಯಂದು 24ನೇ ತೀರ್ಥಂಕರ ಭಗವಾನ್ ಮಹಾವೀರರ ಜನನ.</string>
+    <string name="fest_guru_nanak">ಗುರು ನಾನಕ್ ಜಯಂತಿ (ಗುರುಪುರಬ್)</string>
+    <string name="fest_guru_nanak_d">ಕಾರ್ತಿಕ ಹುಣ್ಣಿಮೆಯಂದು ಗುರು ನಾನಕ್ ದೇವ್ ಜಿ ಅವರ ಜಯಂತಿ: ಪ್ರಭಾತ್ ಫೇರಿ, ಕೀರ್ತನೆ ಮತ್ತು ಲಂಗರ್.</string>
+    <string name="fest_eclipse_lunar_total">ಚಂದ್ರ ಗ್ರಹಣ · ಖಗ್ರಾಸ ಚಂದ್ರ ಗ್ರಹಣ</string>
+    <string name="fest_eclipse_lunar_partial">ಚಂದ್ರ ಗ್ರಹಣ · ಖಂಡಗ್ರಾಸ ಚಂದ್ರ ಗ್ರಹಣ</string>
+    <string name="fest_eclipse_solar_total">ಸೂರ್ಯ ಗ್ರಹಣ · ಖಗ್ರಾಸ ಸೂರ್ಯ ಗ್ರಹಣ</string>
+    <string name="fest_eclipse_solar_annular">ಸೂರ್ಯ ಗ್ರಹಣ · ಕಂಕಣ ಸೂರ್ಯ ಗ್ರಹಣ</string>
+    <string name="fest_eclipse_solar_partial">ಸೂರ್ಯ ಗ್ರಹಣ · ಖಂಡಗ್ರಾಸ ಸೂರ್ಯ ಗ್ರಹಣ</string>
+    <string name="fest_eclipse_lunar_d">ಸಂಪ್ರದಾಯದಂತೆ ಜಪ ಮತ್ತು ಧ್ಯಾನದ ಸಮಯ. ಸೂತಕದಲ್ಲಿ ಅಡುಗೆ ಮಾಡುವುದಿಲ್ಲ, ಊಟ ಮಾಡುವುದಿಲ್ಲ; ನಂತರ ಸ್ನಾನ ಮತ್ತು ದಾನ ಮಾಡುತ್ತಾರೆ. ಚಂದ್ರನನ್ನು ನೋಡುವುದು ಸುರಕ್ಷಿತ.</string>
+    <string name="fest_eclipse_solar_d">ಸಂಪ್ರದಾಯದಂತೆ ಜಪ ಮತ್ತು ಧ್ಯಾನದ ಸಮಯ; ನಂತರ ಸ್ನಾನ ಮತ್ತು ದಾನ. ಸೂರ್ಯನನ್ನು ನೇರವಾಗಿ ಎಂದಿಗೂ ನೋಡಬೇಡಿ: ಪ್ರಮಾಣೀಕೃತ ಗ್ರಹಣ ಕನ್ನಡಕ ಅಥವಾ ಪಿನ್‌ಹೋಲ್ ಪ್ರೊಜೆಕ್ಟರ್ ಬಳಸಿ.</string>
+    <string name="eclipse_times">ಆರಂಭ %1$s · ಮಧ್ಯ %2$s · ಅಂತ್ಯ %3$s</string>
+    <string name="eclipse_total">ಖಗ್ರಾಸ %1$s – %2$s</string>
+    <string name="eclipse_annular">ಕಂಕಣ %1$s – %2$s</string>
+    <string name="eclipse_magnitude">ಗ್ರಾಸಮಾನ %s</string>
+    <string name="eclipse_visible">%s ನಿಂದ ಕಾಣಿಸುತ್ತದೆ</string>
+    <string name="eclipse_partly">%s ನಿಂದ ಭಾಗಶಃ ಕಾಣಿಸುತ್ತದೆ: ಗ್ರಹಣದ ವೇಳೆ ಉದಯ ಅಥವಾ ಅಸ್ತ ಆಗುತ್ತದೆ</string>
+    <string name="eclipse_not_visible">%s ನಿಂದ ಕಾಣಿಸುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಸೂತಕ ಪಾಲಿಸುವುದಿಲ್ಲ</string>
+    <string name="eclipse_sutak">ಸೂತಕ %s ರಿಂದ</string>
+    <string name="holiday_line">ಕೇಂದ್ರ ಸರ್ಕಾರಿ ಕಚೇರಿಗಳಿಗೆ ರಜೆ: %s</string>
+    <string name="holiday_line_expected">ಕೇಂದ್ರ ಸರ್ಕಾರಿ ಕಚೇರಿಗಳಿಗೆ ನಿರೀಕ್ಷಿತ ರಜೆ: %s</string>
+    <string name="ekadashi_smarta">%s (ಸ್ಮಾರ್ತ)</string>
+    <string name="ekadashi_bhagavat">%s (ಭಾಗವತ)</string>
+    <string name="ekadashi_bhagavat_d">ಈ ಬಾರಿ ವೈಷ್ಣವ (ಭಾಗವತ) ವ್ರತ ಸ್ಮಾರ್ತ ವ್ರತಕ್ಕಿಂತ ಒಂದು ದಿನ ನಂತರ ಇದೆ, ಏಕೆಂದರೆ ಮೊದಲ ದಿನದ ಅರುಣೋದಯದಲ್ಲಿ ದಶಮಿ ಇದೆ ಅಥವಾ ದ್ವಾದಶಿ ಎರಡು ಸೂರ್ಯೋದಯಗಳವರೆಗೆ ಇದೆ. ನಿಮ್ಮ ಕುಟುಂಬದ ಸಂಪ್ರದಾಯವನ್ನು ಅನುಸರಿಸಿ.</string>
+    <string name="ekadashi_ashadhi">ಆಷಾಢಿ ಏಕಾದಶಿ · %s</string>
+    <string name="ekadashi_kartiki">ಕಾರ್ತಿಕಿ ಏಕಾದಶಿ · %s</string>
+    <string name="ekadashi_kartiki_d">ವಿಷ್ಣು ಯೋಗನಿದ್ರೆಯಿಂದ ಎಚ್ಚರಗೊಳ್ಳುತ್ತಾನೆ, ಚಾತುರ್ಮಾಸ್ಯ ಮುಗಿಯುತ್ತದೆ. ವಾರಕರಿಗಳು ಕಾರ್ತಿಕಿ ವಾರಿಗಾಗಿ ಪಂಢರಪುರದಲ್ಲಿ ಸೇರುತ್ತಾರೆ; ನಂತರ ತುಳಸಿ ವಿವಾಹ ಆರಂಭವಾಗುತ್ತದೆ.</string>
+    <string name="shraddha_named">%s ಶ್ರಾದ್ಧ</string>
+    <string name="shraddha_avidhava">ಅವಿಧವಾ ನವಮಿ ಶ್ರಾದ್ಧ</string>
+    <string name="shraddha_bharani">ಭರಣಿ ಶ್ರಾದ್ಧ</string>
+    <string name="shraddha_magha">ಮಘಾ ಶ್ರಾದ್ಧ</string>
+    <string name="shraddha_d">ಈ ತಿಥಿಯಂದು ಮೃತರಾದ ಪಿತೃಗಳಿಗೆ ಶ್ರಾದ್ಧ, ಅಪರಾಹ್ಣದಲ್ಲಿ ತರ್ಪಣ ಮತ್ತು ಪಿಂಡದಾನದೊಂದಿಗೆ.</string>
+    <string name="fest_gopalkala">ಗೋಪಾಲ್‌ಕಾಲಾ · ದಹಿ ಹಂಡಿ</string>
+    <string name="fest_gopalkala_d">ಜನ್ಮಾಷ್ಟಮಿಯ ಮರುದಿನ: ಬಾಲಕೃಷ್ಣನಂತೆ ಯುವ ತಂಡಗಳು ಮಾನವ ಪಿರಮಿಡ್ ಕಟ್ಟಿ ಮೊಸರಿನ ಮಡಕೆ ಒಡೆಯುತ್ತಾರೆ, ಗೋಪಾಲ್‌ಕಾಲಾ ಪ್ರಸಾದ ಹಂಚುತ್ತಾರೆ.</string>
+    <string name="fest_pola">ಬೈಲ್ ಪೋಳಾ</string>
+    <string name="fest_pola_d">ರೈತರು ತಮ್ಮ ಎತ್ತುಗಳಿಗೆ ವಿಶ್ರಾಂತಿ ನೀಡಿ, ಸ್ನಾನ ಮಾಡಿಸಿ ಅಲಂಕರಿಸಿ, ಹೊಲದಲ್ಲಿ ವರ್ಷವಿಡೀ ದುಡಿದದ್ದಕ್ಕೆ ಕೃತಜ್ಞತೆಯಾಗಿ ಮೆರವಣಿಗೆ ಮಾಡುತ್ತಾರೆ.</string>
+    <string name="fest_vasubaras">ವಸು ಬಾರಸ್</string>
+    <string name="fest_vasubaras_d">ಮಹಾರಾಷ್ಟ್ರದಲ್ಲಿ ದೀಪಾವಳಿ ಸಂಜೆ ಹಸು ಮತ್ತು ಕರುವಿನ ಪೂಜೆಯೊಂದಿಗೆ ಆರಂಭವಾಗುತ್ತದೆ (ಗೋವತ್ಸ ದ್ವಾದಶಿ).</string>
+    <string name="fest_tulsi_vivah">ತುಳಸಿ ವಿವಾಹ ಆರಂಭ</string>
+    <string name="fest_tulsi_vivah_d">ಗೋಧೂಳಿ ಸಮಯದಲ್ಲಿ ತುಳಸಿಗೆ ಶ್ರೀಕೃಷ್ಣನೊಂದಿಗೆ (ಸಾಲಿಗ್ರಾಮ) ವಿವಾಹ ಮಾಡುತ್ತಾರೆ. ವಿವಾಹಗಳು ಕಾರ್ತಿಕ ಹುಣ್ಣಿಮೆಯವರೆಗೆ ನಡೆಯುತ್ತವೆ, ಮದುವೆಯ ಕಾಲ ಆರಂಭವಾಗುತ್ತದೆ.</string>
+    <string name="fest_champa_shashti">ಚಂಪಾ ಷಷ್ಠಿ</string>
+    <string name="fest_champa_shashti_d">ಖಂಡೋಬಾನ ಆರು ದಿನಗಳ ನವರಾತ್ರ ಮಣಿ ಮತ್ತು ಮಲ್ಲರ ಮೇಲಿನ ಅವನ ವಿಜಯದೊಂದಿಗೆ ಮುಗಿಯುತ್ತದೆ. ಭಂಡಾರ (ಅರಿಶಿನ) ಅರ್ಪಿಸುತ್ತಾರೆ, ಭಕ್ತರು ಜೇಜುರಿಯಲ್ಲಿ ಸೇರುತ್ತಾರೆ.</string>
+    <string name="fest_shiv_jayanti">ಛತ್ರಪತಿ ಶಿವಾಜಿ ಮಹಾರಾಜ್ ಜಯಂತಿ</string>
+    <string name="fest_shiv_jayanti_tithi">ಶಿವ ಜಯಂತಿ (ತಿಥಿ ಪ್ರಕಾರ)</string>
+    <string name="fest_shiv_jayanti_d">ಛತ್ರಪತಿ ಶಿವಾಜಿ ಮಹಾರಾಜರ ಜನ್ಮದಿನ. ಮಹಾರಾಷ್ಟ್ರ ಇದನ್ನು ಫೆಬ್ರವರಿ 19ರಂದು ಆಚರಿಸುತ್ತದೆ; ಅನೇಕ ಕುಟುಂಬಗಳು ಫಾಲ್ಗುಣ ಬಹುಳ ತದಿಗೆಯಂದೂ ಆಚರಿಸುತ್ತವೆ.</string>
+    <string name="fest_gauri_avahan">ಜ್ಯೇಷ್ಠಾ ಗೌರಿ ಆವಾಹನೆ</string>
+    <string name="fest_gauri_avahan_d">ಅನುರಾಧಾ ನಕ್ಷತ್ರದಲ್ಲಿ ಗೌರಿಯನ್ನು (ಮಹಾಲಕ್ಷ್ಮಿ) ಮನೆಗೆ ಸ್ವಾಗತಿಸುತ್ತಾರೆ; ಬಾಗಿಲಿನಿಂದ ಗಣಪತಿಯ ಬಳಿಯ ಅವಳ ಆಸನದವರೆಗೆ ಅವಳ ಹೆಜ್ಜೆಗುರುತುಗಳನ್ನು ಬಿಡಿಸುತ್ತಾರೆ.</string>
+    <string name="fest_gauri_pujan">ಜ್ಯೇಷ್ಠಾ ಗೌರಿ ಪೂಜೆ</string>
+    <string name="fest_gauri_pujan_d">ಜ್ಯೇಷ್ಠಾ ನಕ್ಷತ್ರದಲ್ಲಿ ಗೌರಿ ಪೂಜೆಯ ಮುಖ್ಯ ದಿನ: ಹಬ್ಬದ ಊಟ, ಅರಿಶಿನ-ಕುಂಕುಮ ಮತ್ತು ಸಂಜೆಯ ಆರತಿ.</string>
+    <string name="fest_gauri_visarjan">ಜ್ಯೇಷ್ಠಾ ಗೌರಿ ವಿಸರ್ಜನೆ</string>
+    <string name="fest_gauri_visarjan_d">ಮೂಲಾ ನಕ್ಷತ್ರದಲ್ಲಿ ಗೌರಿಗೆ ಪ್ರೀತಿಯಿಂದ ಬೀಳ್ಕೊಡುತ್ತಾರೆ, ಹಲವು ಬಾರಿ ಐದು ದಿನಗಳ ಗಣಪತಿಯೊಂದಿಗೆ.</string>
+    <string name="fest_shravan_somvar">ಶ್ರಾವಣ ಸೋಮವಾರ</string>
+    <string name="fest_shravan_somvar_d">ಶ್ರಾವಣ ಮಾಸದ ಸೋಮವಾರ, ಶಿವನಿಗಾಗಿ: ಸಂಜೆಯವರೆಗೆ ಉಪವಾಸವಿದ್ದು ಶಿವಲಿಂಗಕ್ಕೆ ಬಿಲ್ವಪತ್ರೆ ಮತ್ತು ಹಾಲು ಅರ್ಪಿಸಿ.</string>
+    <string name="fest_margashirsha_guruvar">ಮಾರ್ಗಶಿರ ಗುರುವಾರ</string>
+    <string name="fest_margashirsha_guruvar_d">ಮಾರ್ಗಶಿರ ಮಾಸದ ಗುರುವಾರ: ಮಹಿಳೆಯರು ಮಹಾಲಕ್ಷ್ಮಿ ವ್ರತ ಮಾಡಿ, ಕಲಶ ಸ್ಥಾಪಿಸಿ, ವ್ರತ ಕಥೆ ಓದುತ್ತಾರೆ.</string>
     <string name="ekadashi_d">ಶ್ರೀ ಮಹಾವಿಷ್ಣುವಿಗಾಗಿ ಉಪವಾಸ: ಧಾನ್ಯ ಮತ್ತು ಕಾಳುಗಳನ್ನು ತ್ಯಜಿಸಿ, ಅವನ ನಾಮ ಜಪಿಸಿ, ದ್ವಾದಶಿಯಂದು ಸೂರ್ಯೋದಯದ ನಂತರ ಪಾರಣೆ ಮಾಡಿ.</string>
     <string name="ekadashi_nirjala_d">ಅತ್ಯಂತ ಕಠಿಣ ಏಕಾದಶಿ — ಒಂದು ಸೂರ್ಯೋದಯದಿಂದ ಮರುದಿನದ ಸೂರ್ಯೋದಯದವರೆಗೆ ಅನ್ನ-ನೀರು ಇಲ್ಲ; ಪುಣ್ಯದಲ್ಲಿ 24 ಏಕಾದಶಿಗಳಿಗೆ ಸಮ.</string>
     <string name="ekadashi_devshayani_d">ವಿಷ್ಣು ಯೋಗನಿದ್ರೆಗೆ ಹೋಗುತ್ತಾನೆ; ಚಾತುರ್ಮಾಸ್ಯ ಆರಂಭ. ಆಷಾಢ ಏಕಾದಶಿ — ಪಂಢರಪುರದ ವಾರಿ ಇಂದು ಪೂರ್ಣಗೊಳ್ಳುತ್ತದೆ.</string>
@@ -645,4 +732,66 @@
         <item quantity="one">%d ದಿನದಲ್ಲಿ</item>
         <item quantity="other">%d ದಿನಗಳಲ್ಲಿ</item>
     </plurals>
+    <string-array name="samvatsara">
+        <item>ಪ್ರಭವ</item>
+        <item>ವಿಭವ</item>
+        <item>ಶುಕ್ಲ</item>
+        <item>ಪ್ರಮೋದೂತ</item>
+        <item>ಪ್ರಜೋತ್ಪತ್ತಿ</item>
+        <item>ಆಂಗೀರಸ</item>
+        <item>ಶ್ರೀಮುಖ</item>
+        <item>ಭಾವ</item>
+        <item>ಯುವ</item>
+        <item>ಧಾತು</item>
+        <item>ಈಶ್ವರ</item>
+        <item>ಬಹುಧಾನ್ಯ</item>
+        <item>ಪ್ರಮಾಥಿ</item>
+        <item>ವಿಕ್ರಮ</item>
+        <item>ವಿಷು</item>
+        <item>ಚಿತ್ರಭಾನು</item>
+        <item>ಸುಭಾನು</item>
+        <item>ತಾರಣ</item>
+        <item>ಪಾರ್ಥಿವ</item>
+        <item>ವ್ಯಯ</item>
+        <item>ಸರ್ವಜಿತ್</item>
+        <item>ಸರ್ವಧಾರಿ</item>
+        <item>ವಿರೋಧಿ</item>
+        <item>ವಿಕೃತಿ</item>
+        <item>ಖರ</item>
+        <item>ನಂದನ</item>
+        <item>ವಿಜಯ</item>
+        <item>ಜಯ</item>
+        <item>ಮನ್ಮಥ</item>
+        <item>ದುರ್ಮುಖಿ</item>
+        <item>ಹೇವಿಳಂಬಿ</item>
+        <item>ವಿಳಂಬಿ</item>
+        <item>ವಿಕಾರಿ</item>
+        <item>ಶಾರ್ವರಿ</item>
+        <item>ಪ್ಲವ</item>
+        <item>ಶುಭಕೃತ್</item>
+        <item>ಶೋಭಕೃತ್</item>
+        <item>ಕ್ರೋಧಿ</item>
+        <item>ವಿಶ್ವಾವಸು</item>
+        <item>ಪರಾಭವ</item>
+        <item>ಪ್ಲವಂಗ</item>
+        <item>ಕೀಲಕ</item>
+        <item>ಸೌಮ್ಯ</item>
+        <item>ಸಾಧಾರಣ</item>
+        <item>ವಿರೋಧಿಕೃತ್</item>
+        <item>ಪರಿಧಾವಿ</item>
+        <item>ಪ್ರಮಾದೀಚ</item>
+        <item>ಆನಂದ</item>
+        <item>ರಾಕ್ಷಸ</item>
+        <item>ನಳ</item>
+        <item>ಪಿಂಗಳ</item>
+        <item>ಕಾಳಯುಕ್ತಿ</item>
+        <item>ಸಿದ್ಧಾರ್ಥಿ</item>
+        <item>ರೌದ್ರಿ</item>
+        <item>ದುರ್ಮತಿ</item>
+        <item>ದುಂದುಭಿ</item>
+        <item>ರುಧಿರೋದ್ಗಾರಿ</item>
+        <item>ರಕ್ತಾಕ್ಷಿ</item>
+        <item>ಕ್ರೋಧನ</item>
+        <item>ಅಕ್ಷಯ</item>
+    </string-array>
 </resources>

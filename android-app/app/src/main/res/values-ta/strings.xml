@@ -57,6 +57,10 @@
     <string name="sun_muhurta">சூரியனும் முகூர்த்தமும்</string>
     <string name="lbl_sunrise">சூரிய உதயம்</string>
     <string name="lbl_sunset">சூரிய அஸ்தமனம்</string>
+    <string name="lbl_moonrise">சந்திர உதயம்</string>
+    <string name="lbl_moonset">சந்திர அஸ்தமனம்</string>
+    <string name="moonrise_at">சந்திர உதயம் %s</string>
+    <string name="moon_none_today">இன்று இல்லை</string>
     <string name="lbl_brahma">பிரம்ம முகூர்த்தம்</string>
     <string name="lbl_abhijit">அபிஜித்</string>
     <string name="lbl_rahu">ராகு காலம்</string>
@@ -79,6 +83,10 @@
     <string name="location">இடம்</string>
     <string name="month_system">மாத முறை</string>
     <string name="month_system_desc">பூர்ணிமாந்த (வட இந்தியா) முறையில் மாதம் பௌர்ணமியில் முடியும்; அமாந்த (தெற்கு, மேற்கு) முறையில் அமாவாசையில்.</string>
+    <string name="festival_rules">பண்டிகை தேதிகள்</string>
+    <string name="festival_rules_desc">சில ஆண்டுகளில் பஞ்சாங்கங்கள் வெவ்வேறு நாட்களைத் தேர்ந்தெடுக்கின்றன, 2024, 2025 தீபாவளி லட்சுமி பூஜை போல. எந்த மரபைப் பின்பற்றுவது என்பதைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="convention_maharashtra">மகாராஷ்டிரா</string>
+    <string name="convention_all_india">அகில இந்திய</string>
     <string name="purnimanta">பூர்ணிமாந்த</string>
     <string name="amanta">அமாந்த</string>
     <string name="notifications">அறிவிப்புகள்</string>
@@ -92,6 +100,7 @@
     <string name="about_body">சந்தியா உங்கள் ஃபோனிலேயே பஞ்சாங்கத்தைக் கணக்கிடுகிறது — மீயஸின் Astronomical Algorithms படி சூரிய, சந்திர நிலைகள், லாஹிரி அயனாம்சம், உள்ளூர் சூரிய உதயத் திதி, பண்டிகைகள் அவற்றின் சாஸ்திரக் காலப்படி (உதயம், நண்பகல், பிரதோஷம், நள்ளிரவு). வட்டார வழக்கங்கள் மாறுபடும்; சந்தேகம் இருந்தால் உங்கள் குடும்ப மரபைப் பின்பற்றுங்கள்.</string>
     <string name="created_by">%1$s ஆல் உருவாக்கப்பட்டது</string>
     <string name="version">பதிப்பு %s</string>
+    <string name="privacy_policy">தனியுரிமைக் கொள்கை</string>
     <string name="save">சேமி</string>
     <string name="panchang_location">பஞ்சாங்க இடம்</string>
     <string name="panchang_location_sub">சூரிய உதயம் — எனவே அன்றைய திதி — நீங்கள் இருக்கும் இடத்தைப் பொறுத்தது.</string>
@@ -269,6 +278,84 @@
     <string name="ai_festival">**%1$s** **%2$s** அன்று வருகிறது (%3$s-க்காக).</string>
     <string name="ai_english_only">_இந்த வழிகாட்டி தற்போது ஆங்கிலத்தில் மட்டுமே எழுதப்பட்டுள்ளது._</string>
     <string name="ekadashi_named">%s ஏகாதசி</string>
+    <string name="fest_gudi_padwa">குடி பாட்வா</string>
+    <string name="fest_republic_day">குடியரசு தினம்</string>
+    <string name="fest_republic_day_d">1950இல் இந்திய அரசியலமைப்பு நடைமுறைக்கு வந்தது. கொடியேற்றமும் கர்தவ்ய பாதையில் அணிவகுப்பும்.</string>
+    <string name="fest_independence_day">சுதந்திர தினம்</string>
+    <string name="fest_independence_day_d">1947 ஆகஸ்ட் 15 அன்று இந்தியா சுதந்திரம் பெற்றது. பிரதமர் செங்கோட்டையில் கொடியேற்றுகிறார்.</string>
+    <string name="fest_gandhi_jayanti">காந்தி ஜெயந்தி</string>
+    <string name="fest_gandhi_jayanti_d">மகாத்மா காந்தியின் பிறந்தநாள்; சர்வதேச அகிம்சை தினமும் இதுவே.</string>
+    <string name="fest_ambedkar_jayanti">டாக்டர் பாபாசாகேப் அம்பேத்கர் ஜெயந்தி</string>
+    <string name="fest_ambedkar_jayanti_d">அரசியலமைப்பின் முதன்மைச் சிற்பி டாக்டர் பி. ஆர். அம்பேத்கரின் பிறந்தநாள்.</string>
+    <string name="fest_maharashtra_day">மகாராஷ்டிர தினம்</string>
+    <string name="fest_maharashtra_day_d">1960 மே 1 அன்று மகாராஷ்டிர மாநிலம் உருவானது.</string>
+    <string name="fest_mahaparinirvan">மகாபரிநிர்வாண தினம்</string>
+    <string name="fest_mahaparinirvan_d">டாக்டர் பாபாசாகேப் அம்பேத்கரின் நினைவு நாள். பின்பற்றுவோர் மும்பை சைத்யபூமியில் கூடுகின்றனர்.</string>
+    <string name="fest_dhammachakra">தம்மசக்கர பிரவர்த்தன தினம்</string>
+    <string name="fest_dhammachakra_d">1956இல் அசோக விஜயதசமி அன்று நாக்பூரில் டாக்டர் பாபாசாகேப் அம்பேத்கர் பௌத்தத்தைத் தழுவினார். லட்சக்கணக்கானோர் தீட்சாபூமியில் கூடுகின்றனர்.</string>
+    <string name="fest_good_friday">புனித வெள்ளி</string>
+    <string name="fest_good_friday_d">கிறிஸ்தவர்கள் பிரார்த்தனையுடனும் நோன்புடனும் இயேசு கிறிஸ்து சிலுவையில் அறையப்பட்டதை நினைவுகூர்கின்றனர்.</string>
+    <string name="fest_easter">ஈஸ்டர் ஞாயிறு</string>
+    <string name="fest_easter_d">கிறிஸ்தவர்கள் இயேசு கிறிஸ்துவின் உயிர்த்தெழுதலைக் கொண்டாடுகின்றனர்.</string>
+    <string name="fest_christmas">கிறிஸ்துமஸ்</string>
+    <string name="fest_christmas_d">இயேசு கிறிஸ்துவின் பிறப்பு: நள்ளிரவுத் திருப்பலி, கரோல்கள், கேக்.</string>
+    <string name="fest_navroz">பார்சி புத்தாண்டு (நவ்ரோஸ்)</string>
+    <string name="fest_navroz_d">ஷஹன்ஷாஹி நாட்காட்டிப்படி பார்சி புத்தாண்டு: அக்னி ஆலயத்தில் பிரார்த்தனையும் விருந்தும்.</string>
+    <string name="fest_mahavir_jayanti">மகாவீர் ஜெயந்தி</string>
+    <string name="fest_mahavir_jayanti_d">சித்திரை சுக்ல திரயோதசியில் 24ஆவது தீர்த்தங்கரர் பகவான் மகாவீரரின் பிறப்பு.</string>
+    <string name="fest_guru_nanak">குரு நானக் ஜெயந்தி (குருபுரப்)</string>
+    <string name="fest_guru_nanak_d">கார்த்திகை பௌர்ணமியில் குரு நானக் தேவ் ஜியின் பிறந்தநாள்: பிரபாத் பேரி, கீர்த்தனை, லங்கர்.</string>
+    <string name="fest_eclipse_lunar_total">சந்திர கிரகணம் · முழு சந்திர கிரகணம்</string>
+    <string name="fest_eclipse_lunar_partial">சந்திர கிரகணம் · பகுதி சந்திர கிரகணம்</string>
+    <string name="fest_eclipse_solar_total">சூரிய கிரகணம் · முழு சூரிய கிரகணம்</string>
+    <string name="fest_eclipse_solar_annular">சூரிய கிரகணம் · வளைய சூரிய கிரகணம்</string>
+    <string name="fest_eclipse_solar_partial">சூரிய கிரகணம் · பகுதி சூரிய கிரகணம்</string>
+    <string name="fest_eclipse_lunar_d">மரபுப்படி ஜபம், தியானத்திற்கான நேரம். சூதகத்தில் உணவு சமைப்பதோ உண்பதோ இல்லை; பின்னர் நீராடி தானம் செய்வர். சந்திரனைப் பார்ப்பது பாதுகாப்பானது.</string>
+    <string name="fest_eclipse_solar_d">மரபுப்படி ஜபம், தியானத்திற்கான நேரம்; பின்னர் நீராடி தானம். சூரியனை நேரடியாக ஒருபோதும் பார்க்காதீர்கள்: சான்றளிக்கப்பட்ட கிரகணக் கண்ணாடி அல்லது ஊசித்துளை புரொஜெக்டரைப் பயன்படுத்துங்கள்.</string>
+    <string name="eclipse_times">தொடக்கம் %1$s · உச்சம் %2$s · முடிவு %3$s</string>
+    <string name="eclipse_total">முழு கிரகணம் %1$s – %2$s</string>
+    <string name="eclipse_annular">வளைய நிலை %1$s – %2$s</string>
+    <string name="eclipse_magnitude">அளவு %s</string>
+    <string name="eclipse_visible">%s இலிருந்து தெரியும்</string>
+    <string name="eclipse_partly">%s இலிருந்து பகுதியாகத் தெரியும்: கிரகணத்தின்போது உதயம் அல்லது அஸ்தமனம் நிகழ்கிறது</string>
+    <string name="eclipse_not_visible">%s இலிருந்து தெரியாது, எனவே சூதகம் கடைப்பிடிக்கப்படுவதில்லை</string>
+    <string name="eclipse_sutak">சூதகம் %s முதல்</string>
+    <string name="holiday_line">மத்திய அரசு அலுவலகங்களுக்கு விடுமுறை: %s</string>
+    <string name="holiday_line_expected">மத்திய அரசு அலுவலகங்களுக்கு எதிர்பார்க்கப்படும் விடுமுறை: %s</string>
+    <string name="ekadashi_smarta">%s (ஸ்மார்த்த)</string>
+    <string name="ekadashi_bhagavat">%s (பாகவத)</string>
+    <string name="ekadashi_bhagavat_d">இம்முறை வைஷ்ணவ (பாகவத) விரதம் ஸ்மார்த்த விரதத்திற்கு ஒரு நாள் பின் வருகிறது, ஏனெனில் முதல் நாள் அருணோதயத்தில் தசமி உள்ளது அல்லது துவாதசி இரண்டு சூரிய உதயங்கள் வரை நீள்கிறது. உங்கள் குடும்ப சம்பிரதாயத்தைப் பின்பற்றுங்கள்.</string>
+    <string name="ekadashi_ashadhi">ஆஷாடி ஏகாதசி · %s</string>
+    <string name="ekadashi_kartiki">கார்த்திகி ஏகாதசி · %s</string>
+    <string name="ekadashi_kartiki_d">விஷ்ணு யோக நித்திரையிலிருந்து எழுகிறார், சாதுர்மாஸ்யம் நிறைவடைகிறது. வார்கரிகள் கார்த்திகி வாரிக்காக பண்டரிபுரத்தில் கூடுகின்றனர்; அதன் பின் துளசி விவாகம் தொடங்குகிறது.</string>
+    <string name="shraddha_named">%s சிராத்தம்</string>
+    <string name="shraddha_avidhava">அவிதவா நவமி சிராத்தம்</string>
+    <string name="shraddha_bharani">பரணி சிராத்தம்</string>
+    <string name="shraddha_magha">மக சிராத்தம்</string>
+    <string name="shraddha_d">இந்தத் திதியில் மறைந்த முன்னோர்களுக்கான சிராத்தம், அபராஹ்ணத்தில் தர்ப்பணம் மற்றும் பிண்டதானத்துடன்.</string>
+    <string name="fest_gopalkala">கோபால்காலா · தஹி ஹண்டி</string>
+    <string name="fest_gopalkala_d">ஜன்மாஷ்டமிக்கு மறுநாள்: குழந்தை கிருஷ்ணனைப் போல இளைஞர் குழுக்கள் மனித கோபுரம் அமைத்து தயிர்ப் பானையை உடைக்கின்றனர், கோபால்காலா பிரசாதம் பகிரப்படுகிறது.</string>
+    <string name="fest_pola">பைல் போளா</string>
+    <string name="fest_pola_d">விவசாயிகள் தங்கள் காளைகளுக்கு ஓய்வு அளித்து, குளிப்பாட்டி அலங்கரித்து, வயலில் ஆண்டு முழுவதும் உழைத்ததற்கு நன்றியாக ஊர்வலமாக அழைத்துச் செல்கின்றனர்.</string>
+    <string name="fest_vasubaras">வசு பாரஸ்</string>
+    <string name="fest_vasubaras_d">மகாராஷ்டிரத்தில் தீபாவளி மாலையில் பசுவையும் கன்றையும் வழிபடுவதுடன் தொடங்குகிறது (கோவத்ஸ துவாதசி).</string>
+    <string name="fest_tulsi_vivah">துளசி விவாகம் தொடக்கம்</string>
+    <string name="fest_tulsi_vivah_d">அந்திப் பொழுதில் துளசிக்கு ஸ்ரீகிருஷ்ணருடன் (சாளக்கிராமம்) திருமணம் நடத்தப்படுகிறது. இது கார்த்திகை பௌர்ணமி வரை நடைபெறும், திருமணப் பருவம் தொடங்குகிறது.</string>
+    <string name="fest_champa_shashti">சம்பா ஷஷ்டி</string>
+    <string name="fest_champa_shashti_d">கண்டோபாவின் ஆறு நாள் நவராத்திரம் மணி, மல்லன் மீதான அவரது வெற்றியுடன் நிறைவடைகிறது. பண்டாரா (மஞ்சள்) அர்ப்பணிக்கப்படுகிறது, பக்தர்கள் ஜேஜுரியில் கூடுகின்றனர்.</string>
+    <string name="fest_shiv_jayanti">சத்ரபதி சிவாஜி மகாராஜ் ஜெயந்தி</string>
+    <string name="fest_shiv_jayanti_tithi">சிவ ஜெயந்தி (திதிப்படி)</string>
+    <string name="fest_shiv_jayanti_d">சத்ரபதி சிவாஜி மகாராஜின் பிறந்தநாள். மகாராஷ்டிரம் இதை பிப்ரவரி 19 அன்று கொண்டாடுகிறது; பல குடும்பங்கள் பால்குன கிருஷ்ண திருதியையிலும் கொண்டாடுகின்றன.</string>
+    <string name="fest_gauri_avahan">ஜ்யேஷ்டா கௌரி ஆவாஹனம்</string>
+    <string name="fest_gauri_avahan_d">அனுஷ நட்சத்திரத்தில் கௌரி (மகாலட்சுமி) வீட்டிற்கு வரவேற்கப்படுகிறாள்; வாசலிலிருந்து கணபதி அருகே உள்ள அவளது ஆசனம் வரை அவளது பாதச்சுவடுகள் வரையப்படுகின்றன.</string>
+    <string name="fest_gauri_pujan">ஜ்யேஷ்டா கௌரி பூஜை</string>
+    <string name="fest_gauri_pujan_d">கேட்டை நட்சத்திரத்தில் கௌரி பூஜையின் முக்கிய நாள்: விருந்து, மஞ்சள்-குங்குமம், மாலை ஆரத்தி.</string>
+    <string name="fest_gauri_visarjan">ஜ்யேஷ்டா கௌரி விசர்ஜனம்</string>
+    <string name="fest_gauri_visarjan_d">மூல நட்சத்திரத்தில் கௌரி அன்புடன் வழியனுப்பப்படுகிறாள், பெரும்பாலும் ஐந்து நாள் கணபதியுடன்.</string>
+    <string name="fest_shravan_somvar">ஷ்ராவண சோமவாரம்</string>
+    <string name="fest_shravan_somvar_d">ஷ்ராவண மாதத் திங்கள், சிவனுக்காக: மாலை வரை விரதம் இருந்து சிவலிங்கத்திற்கு வில்வமும் பாலும் அர்ப்பணியுங்கள்.</string>
+    <string name="fest_margashirsha_guruvar">மார்கசீர்ஷ வியாழன்</string>
+    <string name="fest_margashirsha_guruvar_d">மார்கசீர்ஷ மாத வியாழன்: பெண்கள் மகாலட்சுமி விரதம் இருந்து, கலசம் அமைத்து, விரதக் கதை படிக்கின்றனர்.</string>
     <string name="ekadashi_d">மகாவிஷ்ணுவுக்கான விரதம்: தானியங்கள், பருப்புகளைத் தவிர்த்து, அவர் நாமங்களை ஜபித்து, துவாதசியில் சூரிய உதயத்துக்குப் பின் பாரணை செய்யுங்கள்.</string>
     <string name="ekadashi_nirjala_d">மிகக் கடுமையான ஏகாதசி — ஒரு உதயம் முதல் அடுத்த உதயம் வரை உணவும் நீரும் இல்லை; புண்ணியத்தில் 24 ஏகாதசிகளுக்கும் சமம்.</string>
     <string name="ekadashi_devshayani_d">விஷ்ணு யோகநித்திரையில் ஆழ்கிறார்; சாதுர்மாஸ்யம் தொடங்குகிறது. ஆஷாடி ஏகாதசி — பண்டரிபுர வாரி இன்று நிறைவடைகிறது.</string>
@@ -645,4 +732,66 @@
         <item quantity="one">%d நாளில்</item>
         <item quantity="other">%d நாட்களில்</item>
     </plurals>
+    <string-array name="samvatsara">
+        <item>பிரபவ</item>
+        <item>விபவ</item>
+        <item>சுக்ல</item>
+        <item>பிரமோதூத</item>
+        <item>பிரசோற்பத்தி</item>
+        <item>ஆங்கீரச</item>
+        <item>ஸ்ரீமுக</item>
+        <item>பவ</item>
+        <item>யுவ</item>
+        <item>தாது</item>
+        <item>ஈஸ்வர</item>
+        <item>வெகுதானிய</item>
+        <item>பிரமாதி</item>
+        <item>விக்கிரம</item>
+        <item>விஷு</item>
+        <item>சித்திரபானு</item>
+        <item>சுபானு</item>
+        <item>தாரண</item>
+        <item>பார்த்திப</item>
+        <item>விய</item>
+        <item>சர்வசித்து</item>
+        <item>சர்வதாரி</item>
+        <item>விரோதி</item>
+        <item>விக்ருதி</item>
+        <item>கர</item>
+        <item>நந்தன</item>
+        <item>விஜய</item>
+        <item>ஜய</item>
+        <item>மன்மத</item>
+        <item>துன்முகி</item>
+        <item>ஹேவிளம்பி</item>
+        <item>விளம்பி</item>
+        <item>விகாரி</item>
+        <item>சார்வரி</item>
+        <item>பிலவ</item>
+        <item>சுபகிருது</item>
+        <item>சோபகிருது</item>
+        <item>குரோதி</item>
+        <item>விசுவாவசு</item>
+        <item>பராபவ</item>
+        <item>பிலவங்க</item>
+        <item>கீலக</item>
+        <item>சௌமிய</item>
+        <item>சாதாரண</item>
+        <item>விரோதிகிருது</item>
+        <item>பரிதாபி</item>
+        <item>பிரமாதீச</item>
+        <item>ஆனந்த</item>
+        <item>ராட்சச</item>
+        <item>நள</item>
+        <item>பிங்கள</item>
+        <item>காளயுக்தி</item>
+        <item>சித்தார்த்தி</item>
+        <item>ரௌத்திரி</item>
+        <item>துன்மதி</item>
+        <item>துந்துபி</item>
+        <item>ருத்ரோத்காரி</item>
+        <item>ரக்தாட்சி</item>
+        <item>குரோதன</item>
+        <item>அட்சய</item>
+    </string-array>
 </resources>
