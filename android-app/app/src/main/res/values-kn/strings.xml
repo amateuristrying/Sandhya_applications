@@ -299,16 +299,6 @@
     <string name="fest_easter_d">ಕ್ರೈಸ್ತರು ಯೇಸು ಕ್ರಿಸ್ತನ ಪುನರುತ್ಥಾನವನ್ನು ಆಚರಿಸುತ್ತಾರೆ.</string>
     <string name="fest_christmas">ಕ್ರಿಸ್‌ಮಸ್</string>
     <string name="fest_christmas_d">ಯೇಸು ಕ್ರಿಸ್ತನ ಜನನ: ಮಧ್ಯರಾತ್ರಿಯ ಪ್ರಾರ್ಥನೆ, ಕ್ಯಾರೊಲ್‌ಗಳು ಮತ್ತು ಕೇಕ್.</string>
-    <string name="fest_ramzan">ರಂಜಾನ್ ಆರಂಭ</string>
-    <string name="fest_ramzan_d">ಮುಂಜಾನೆಯಿಂದ ಸೂರ್ಯಾಸ್ತದವರೆಗೆ ಉಪವಾಸದ ತಿಂಗಳು ಆರಂಭವಾಗುತ್ತದೆ. ನಿರೀಕ್ಷಿತ ದಿನಾಂಕ: ಚಂದ್ರದರ್ಶನವನ್ನು ಅವಲಂಬಿಸಿದೆ.</string>
-    <string name="fest_id_ul_fitr">ರಂಜಾನ್ (ಈದ್-ಉಲ್-ಫಿತರ್)</string>
-    <string name="fest_id_ul_fitr_d">ರಂಜಾನ್‌ನ ಸಮಾಪ್ತಿ: ಈದ್ ನಮಾಜ್, ಶೀರ್ ಖುರ್ಮಾ ಮತ್ತು ಬಂಧುಮಿತ್ರರ ಭೇಟಿ. ನಿರೀಕ್ಷಿತ ದಿನಾಂಕ: ಚಂದ್ರದರ್ಶನವನ್ನು ಅವಲಂಬಿಸಿದೆ.</string>
-    <string name="fest_bakrid">ಬಕ್ರೀದ್ (ಈದ್-ಉಲ್-ಜುಹಾ)</string>
-    <string name="fest_bakrid_d">ಪ್ರವಾದಿ ಇಬ್ರಾಹೀಮರ ಶ್ರದ್ಧೆಯನ್ನು ಸ್ಮರಿಸುವ ತ್ಯಾಗದ ಹಬ್ಬ. ನಿರೀಕ್ಷಿತ ದಿನಾಂಕ: ಚಂದ್ರದರ್ಶನವನ್ನು ಅವಲಂಬಿಸಿದೆ.</string>
-    <string name="fest_muharram">ಮೊಹರಂ (ಆಶೂರಾ)</string>
-    <string name="fest_muharram_d">ಮೊಹರಂನ ಹತ್ತನೇ ದಿನ, ಇಮಾಮ್ ಹುಸೇನರ ಶೋಕದ ದಿನ. ನಿರೀಕ್ಷಿತ ದಿನಾಂಕ: ಚಂದ್ರದರ್ಶನವನ್ನು ಅವಲಂಬಿಸಿದೆ.</string>
-    <string name="fest_milad">ಈದ್-ಎ-ಮಿಲಾದ್</string>
-    <string name="fest_milad_d">ಪ್ರವಾದಿ ಮುಹಮ್ಮದರ ಜನ್ಮದಿನ. ನಿರೀಕ್ಷಿತ ದಿನಾಂಕ: ಚಂದ್ರದರ್ಶನವನ್ನು ಅವಲಂಬಿಸಿದೆ.</string>
     <string name="fest_navroz">ಪಾರ್ಸಿ ಹೊಸ ವರ್ಷ (ನವ್‌ರೋಜ್)</string>
     <string name="fest_navroz_d">ಶಹೆನ್‌ಶಾಹಿ ಕ್ಯಾಲೆಂಡರ್ ಪ್ರಕಾರ ಪಾರ್ಸಿ ಹೊಸ ವರ್ಷ: ಅಗ್ನಿ ದೇವಾಲಯದಲ್ಲಿ ಪ್ರಾರ್ಥನೆ ಮತ್ತು ಹಬ್ಬದ ಊಟ.</string>
     <string name="fest_mahavir_jayanti">ಮಹಾವೀರ ಜಯಂತಿ</string>

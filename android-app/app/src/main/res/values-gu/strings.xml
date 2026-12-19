@@ -299,16 +299,6 @@
     <string name="fest_easter_d">ખ્રિસ્તીઓ ઈસુ ખ્રિસ્તના પુનરુત્થાનનો ઉત્સવ ઊજવે છે.</string>
     <string name="fest_christmas">નાતાલ</string>
     <string name="fest_christmas_d">ઈસુ ખ્રિસ્તનો જન્મ: મધ્યરાત્રિ પ્રાર્થના, કેરોલ અને પ્લમ કેક.</string>
-    <string name="fest_ramzan">રમઝાન પ્રારંભ</string>
-    <string name="fest_ramzan_d">પરોઢથી સૂર્યાસ્ત સુધી રોઝાનો મહિનો શરૂ થાય છે. અપેક્ષિત તારીખ: ચંદ્રદર્શન પર આધાર રાખે છે.</string>
-    <string name="fest_id_ul_fitr">ઈદ-ઉલ-ફિત્ર</string>
-    <string name="fest_id_ul_fitr_d">રમઝાનની પૂર્ણાહુતિ: ઈદની નમાજ, શીર ખુરમા અને પરિવાર-મિત્રોની મુલાકાત. અપેક્ષિત તારીખ: ચંદ્રદર્શન પર આધાર રાખે છે.</string>
-    <string name="fest_bakrid">ઈદ-ઉલ-ઝુહા (બકરી ઈદ)</string>
-    <string name="fest_bakrid_d">પયગંબર ઇબ્રાહીમની શ્રદ્ધાની યાદમાં કુરબાનીનો તહેવાર. અપેક્ષિત તારીખ: ચંદ્રદર્શન પર આધાર રાખે છે.</string>
-    <string name="fest_muharram">મોહરમ (આશુરા)</string>
-    <string name="fest_muharram_d">મોહરમની દસમી તારીખ, ઇમામ હુસૈનના શોકનો દિવસ. અપેક્ષિત તારીખ: ચંદ્રદર્શન પર આધાર રાખે છે.</string>
-    <string name="fest_milad">ઈદ-એ-મિલાદ</string>
-    <string name="fest_milad_d">પયગંબર મુહમ્મદનો જન્મદિવસ. અપેક્ષિત તારીખ: ચંદ્રદર્શન પર આધાર રાખે છે.</string>
     <string name="fest_navroz">પારસી નવું વર્ષ (નવરોઝ)</string>
     <string name="fest_navroz_d">શહેનશાહી પંચાંગ પ્રમાણે પારસી નવું વર્ષ: અગિયારીમાં પ્રાર્થના અને તહેવારનું ભોજન.</string>
     <string name="fest_mahavir_jayanti">મહાવીર જયંતી</string>

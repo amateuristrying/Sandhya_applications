@@ -299,16 +299,6 @@
     <string name="fest_easter_d">ख्रिस्ती बांधव येशू ख्रिस्तांच्या पुनरुत्थानाचा उत्सव साजरा करतात.</string>
     <string name="fest_christmas">नाताळ</string>
     <string name="fest_christmas_d">येशू ख्रिस्तांचा जन्म: मध्यरात्रीची प्रार्थना, कॅरल्स आणि प्लम केक.</string>
-    <string name="fest_ramzan">रमजान प्रारंभ</string>
-    <string name="fest_ramzan_d">पहाटेपासून सूर्यास्तापर्यंत रोजांचा महिना सुरू होतो. अपेक्षित तारीख: चंद्रदर्शनावर अवलंबून.</string>
-    <string name="fest_id_ul_fitr">रमजान ईद (ईद-उल-फित्र)</string>
-    <string name="fest_id_ul_fitr_d">रमजानची सांगता: ईदची नमाज, शीर खुर्मा आणि आप्तेष्टांच्या भेटी. अपेक्षित तारीख: चंद्रदर्शनावर अवलंबून.</string>
-    <string name="fest_bakrid">बकरी ईद (ईद-उल-झुहा)</string>
-    <string name="fest_bakrid_d">प्रेषित इब्राहीम यांच्या श्रद्धेच्या स्मरणार्थ कुर्बानीचा सण. अपेक्षित तारीख: चंद्रदर्शनावर अवलंबून.</string>
-    <string name="fest_muharram">मोहरम (आशुरा)</string>
-    <string name="fest_muharram_d">मोहरमची दहावी तारीख, इमाम हुसैन यांच्या शोकाचा दिवस. अपेक्षित तारीख: चंद्रदर्शनावर अवलंबून.</string>
-    <string name="fest_milad">ईद-ए-मिलाद</string>
-    <string name="fest_milad_d">प्रेषित मुहम्मद यांचा जन्मदिवस. अपेक्षित तारीख: चंद्रदर्शनावर अवलंबून.</string>
     <string name="fest_navroz">पारशी नववर्ष (नवरोज)</string>
     <string name="fest_navroz_d">शहेनशाही दिनदर्शिकेनुसार पारशी नववर्ष: अग्यारीत प्रार्थना आणि सणाचे भोजन.</string>
     <string name="fest_mahavir_jayanti">महावीर जयंती</string>

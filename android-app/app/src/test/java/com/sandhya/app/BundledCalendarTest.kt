@@ -11,7 +11,7 @@ import java.time.LocalDate
 
 /**
  * Holidays, other faiths' dates and eclipse cards. References: DoP&T O.M. 12/2/2023-JCA of 16 July 2026 (2027
- * gazetted and restricted lists), the CGEWCC Mumbai list for 2027, and reported Indian dates for 2025–2026.
+ * gazetted and restricted lists) and the CGEWCC Mumbai list for 2027.
  */
 class BundledCalendarTest {
     private fun engine(id: String) = PanchangEngine(PLACES.first { it.id == id })
@@ -33,27 +33,15 @@ class BundledCalendarTest {
         verdict()
     }
 
-    /** India's sighted dates in 2025 and Eid 2026; 2027 takes the published dates. */
-    @Test fun islamic() {
-        for ((k, want) in mapOf("ramzan" to "2025-03-02", "id_ul_fitr" to "2025-03-31", "bakrid" to "2025-06-07",
-            "muharram" to "2025-07-06", "milad" to "2025-09-05")) expect("$k 2025", listOf(want), date(delhi, k, 2025))
-        expect("Eid 2026", listOf("2026-03-21"), date(delhi, "id_ul_fitr", 2026))
-        for ((k, want) in mapOf("id_ul_fitr" to "2027-03-10", "bakrid" to "2027-05-17", "muharram" to "2027-06-16", "milad" to "2027-08-15")) {
-            expect("$k 2027 Delhi", listOf(want), date(delhi, k, 2027))
-            expect("$k 2027 Mumbai", listOf(want), date(mumbai, k, 2027))
-        }
-        verdict()
-    }
-
     @Test fun holidays() {
         val d27 = delhi.holidaysForYear(2027)
-        expect("Delhi 2027 count", 17, d27.size)
+        expect("Delhi 2027 count", 13, d27.size)
         assertTrue(d27.all { it.official })
         expect("Mumbai 2027 has Gudi Padwa", true, mumbai.holidaysForYear(2027).any { it.key == "nava_varsha" && it.date == LocalDate.of(2027, 4, 7) })
         expect("Mumbai Diwali 2027 marked on the day sheet", true, mumbai.day(LocalDate.of(2027, 10, 29)).holidays.isNotEmpty())
         expect("London has no Indian holidays", 0, engine("london").holidaysForYear(2027).size)
         val d28 = delhi.holidaysForYear(2028)
-        expect("Delhi 2028 projected count", 17, d28.size)
+        expect("Delhi 2028 projected count", 13, d28.size)
         assertTrue(d28.none { it.official })
         verdict()
     }

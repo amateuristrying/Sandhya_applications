@@ -299,16 +299,6 @@
     <string name="fest_easter_d">ईसाई ईसा मसीह के पुनरुत्थान का उत्सव मनाते हैं।</string>
     <string name="fest_christmas">क्रिसमस</string>
     <string name="fest_christmas_d">ईसा मसीह का जन्म: मध्यरात्रि प्रार्थना, कैरल और प्लम केक।</string>
-    <string name="fest_ramzan">रमज़ान आरंभ</string>
-    <string name="fest_ramzan_d">भोर से सूर्यास्त तक रोज़े का महीना आरंभ होता है। संभावित तिथि: चाँद दिखने पर निर्भर।</string>
-    <string name="fest_id_ul_fitr">ईद-उल-फ़ित्र</string>
-    <string name="fest_id_ul_fitr_d">रमज़ान का समापन: ईद की नमाज़, शीर खुरमा और परिवार व मित्रों से मिलना। संभावित तिथि: चाँद दिखने पर निर्भर।</string>
-    <string name="fest_bakrid">ईद-उल-ज़ुहा (बकरीद)</string>
-    <string name="fest_bakrid_d">पैग़ंबर इब्राहीम की आस्था की याद में क़ुर्बानी का त्योहार। संभावित तिथि: चाँद दिखने पर निर्भर।</string>
-    <string name="fest_muharram">मुहर्रम (आशूरा)</string>
-    <string name="fest_muharram_d">मुहर्रम की दसवीं तारीख़, इमाम हुसैन के शोक का दिन। संभावित तिथि: चाँद दिखने पर निर्भर।</string>
-    <string name="fest_milad">ईद-ए-मिलाद</string>
-    <string name="fest_milad_d">पैग़ंबर मुहम्मद का जन्मदिन। संभावित तिथि: चाँद दिखने पर निर्भर।</string>
     <string name="fest_navroz">पारसी नववर्ष (नवरोज़)</string>
     <string name="fest_navroz_d">शहंशाही पंचांग के अनुसार पारसी नववर्ष: अग्नि मंदिर में प्रार्थना और उत्सव का भोजन।</string>
     <string name="fest_mahavir_jayanti">महावीर जयंती</string>

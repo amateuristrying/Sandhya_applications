@@ -27,10 +27,10 @@ object OfficialHolidays {
 
     /** Holiday key → name. Keys are also the observance keys their projected dates come from. */
     val NAMES: Map<String, Int> = mapOf(
-        "republic_day" to R.string.fest_republic_day, "id_ul_fitr" to R.string.fest_id_ul_fitr, "holi" to R.string.fest_holi,
+        "republic_day" to R.string.fest_republic_day, "holi" to R.string.fest_holi,
         "good_friday" to R.string.fest_good_friday, "ram_navami" to R.string.fest_ram_navami, "nava_varsha" to R.string.fest_gudi_padwa,
-        "mahavir_jayanti" to R.string.fest_mahavir_jayanti, "bakrid" to R.string.fest_bakrid, "buddha_purnima" to R.string.fest_buddha_purnima,
-        "muharram" to R.string.fest_muharram, "independence_day" to R.string.fest_independence_day, "milad" to R.string.fest_milad,
+        "mahavir_jayanti" to R.string.fest_mahavir_jayanti, "buddha_purnima" to R.string.fest_buddha_purnima,
+        "independence_day" to R.string.fest_independence_day,
         "janmashtami" to R.string.fest_janmashtami, "gandhi_jayanti" to R.string.fest_gandhi_jayanti, "dussehra" to R.string.fest_dussehra,
         "diwali" to R.string.fest_diwali, "guru_nanak" to R.string.fest_guru_nanak, "christmas" to R.string.fest_christmas,
     )
@@ -40,13 +40,16 @@ object OfficialHolidays {
         "gandhi_jayanti" to MonthDay.of(10, 2), "christmas" to MonthDay.of(12, 25),
     )
 
-    /** The holidays each list carries every year (the 14 compulsory ones plus the committee's three choices). */
+    /**
+     * The holidays each list carries every year (the 14 compulsory ones plus the committee's three choices), less the
+     * Islamic holidays, which Sandhya does not list.
+     */
     private val KEYS = mapOf(
-        ListId.DELHI to listOf("republic_day", "id_ul_fitr", "holi", "good_friday", "ram_navami", "mahavir_jayanti", "bakrid",
-            "buddha_purnima", "muharram", "independence_day", "milad", "janmashtami", "gandhi_jayanti", "dussehra", "diwali",
+        ListId.DELHI to listOf("republic_day", "holi", "good_friday", "ram_navami", "mahavir_jayanti",
+            "buddha_purnima", "independence_day", "janmashtami", "gandhi_jayanti", "dussehra", "diwali",
             "guru_nanak", "christmas"),
-        ListId.MAHARASHTRA to listOf("republic_day", "id_ul_fitr", "holi", "good_friday", "nava_varsha", "mahavir_jayanti", "bakrid",
-            "buddha_purnima", "muharram", "independence_day", "milad", "janmashtami", "gandhi_jayanti", "dussehra", "diwali",
+        ListId.MAHARASHTRA to listOf("republic_day", "holi", "good_friday", "nava_varsha", "mahavir_jayanti",
+            "buddha_purnima", "independence_day", "janmashtami", "gandhi_jayanti", "dussehra", "diwali",
             "guru_nanak", "christmas"),
     )
 
@@ -57,16 +60,17 @@ object OfficialHolidays {
      * Published lists.
      *  - DELHI 2027: DoP&T O.M. No. 12/2/2023-JCA of 16 July 2026, Annexure I (gazetted holidays, Delhi/New Delhi).
      *  - MAHARASHTRA 2027: Central Government Employees Welfare Coordination Committee, Mumbai, list for central
-     *    government offices in Maharashtra under that O.M.; the Islamic dates may change with the moon.
+     *    government offices in Maharashtra under that O.M.
+     *  Both lists leave out the orders' Islamic holidays.
      */
     val PUBLISHED: Map<Pair<ListId, Int>, Map<String, LocalDate>> = mapOf(
         (ListId.DELHI to 2027) to list(2027, """
-            republic_day 01-26, id_ul_fitr 03-10, holi 03-23, good_friday 03-26, ram_navami 04-15, mahavir_jayanti 04-19,
-            bakrid 05-17, buddha_purnima 05-20, muharram 06-16, independence_day 08-15, milad 08-15, janmashtami 08-25,
+            republic_day 01-26, holi 03-23, good_friday 03-26, ram_navami 04-15, mahavir_jayanti 04-19,
+            buddha_purnima 05-20, independence_day 08-15, janmashtami 08-25,
             gandhi_jayanti 10-02, dussehra 10-09, diwali 10-29, guru_nanak 11-14, christmas 12-25"""),
         (ListId.MAHARASHTRA to 2027) to list(2027, """
-            republic_day 01-26, id_ul_fitr 03-10, holi 03-23, good_friday 03-26, nava_varsha 04-07, mahavir_jayanti 04-19,
-            bakrid 05-17, buddha_purnima 05-20, muharram 06-16, independence_day 08-15, milad 08-15, janmashtami 08-25,
+            republic_day 01-26, holi 03-23, good_friday 03-26, nava_varsha 04-07, mahavir_jayanti 04-19,
+            buddha_purnima 05-20, independence_day 08-15, janmashtami 08-25,
             gandhi_jayanti 10-02, dussehra 10-09, diwali 10-29, guru_nanak 11-14, christmas 12-25"""),
     )
 

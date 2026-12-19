@@ -134,7 +134,7 @@ object Festivals {
     /** Parsi New Year (Shahenshahi): a 365-day year, so Navroz falls a day earlier after every leap day. */
     fun navroz(y: Int): LocalDate = LocalDate.of(2023, 8, 16).plusDays(365L * (y - 2023))
 
-    /** National days, Christian and Parsi dates, and the expected Islamic festivals. */
+    /** National days, and Christian and Parsi dates. */
     private fun addCivic(e: PanchangEngine, year: Int, add: (Observance) -> Unit) {
         fun civic(key: String, date: LocalDate, @StringRes name: Int, @StringRes text: Int) =
             add(Observance(key, Txt(name), date, ObsKind.CIVIC, Txt(text)))
@@ -153,24 +153,6 @@ object Festivals {
         if (e.convention == Convention.MAHARASHTRA) {
             civic("maharashtra_day", LocalDate.of(year, 5, 1), R.string.fest_maharashtra_day, R.string.fest_maharashtra_day_d)
             civic("mahaparinirvan", LocalDate.of(year, 12, 6), R.string.fest_mahaparinirvan, R.string.fest_mahaparinirvan_d)
-        }
-        // Islamic festivals: the government's published date where there is one, else the crescent estimate.
-        val (lat, lon) = if (india) 28.6139 to 77.2090 else e.place.lat to e.place.lon
-        val months = Islamic.months(LocalDate.of(year, 1, 1).minusDays(15), LocalDate.of(year, 12, 31), lat, lon, e.place.zoneId)
-        for (m in months) {
-            val events = when (m.month) {
-                9 -> listOf(Triple("ramzan", 0L, R.string.fest_ramzan to R.string.fest_ramzan_d))
-                10 -> listOf(Triple("id_ul_fitr", 0L, R.string.fest_id_ul_fitr to R.string.fest_id_ul_fitr_d))
-                12 -> listOf(Triple("bakrid", 9L, R.string.fest_bakrid to R.string.fest_bakrid_d))
-                1 -> listOf(Triple("muharram", 9L, R.string.fest_muharram to R.string.fest_muharram_d))
-                3 -> listOf(Triple("milad", 11L, R.string.fest_milad to R.string.fest_milad_d))
-                else -> emptyList()
-            }
-            for ((key, offset, res) in events) {
-                val estimate = m.start.plusDays(offset)
-                val date = OfficialHolidays.published(e.place, key, estimate.year) ?: estimate
-                civic(key, date, res.first, res.second)
-            }
         }
     }
 

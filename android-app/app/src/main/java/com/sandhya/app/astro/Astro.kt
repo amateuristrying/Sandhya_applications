@@ -245,7 +245,7 @@ object Astro {
         return null
     }
 
-    // ── Equatorial positions (for eclipses and crescent visibility) ────────
+    // ── Equatorial positions (for eclipses) ────────
 
     /** Geocentric right ascension and declination (degrees) and distance (km) of date. */
     data class Equ(val ra: Double, val dec: Double, val distKm: Double)

@@ -299,16 +299,6 @@
     <string name="fest_easter_d">கிறிஸ்தவர்கள் இயேசு கிறிஸ்துவின் உயிர்த்தெழுதலைக் கொண்டாடுகின்றனர்.</string>
     <string name="fest_christmas">கிறிஸ்துமஸ்</string>
     <string name="fest_christmas_d">இயேசு கிறிஸ்துவின் பிறப்பு: நள்ளிரவுத் திருப்பலி, கரோல்கள், கேக்.</string>
-    <string name="fest_ramzan">ரமலான் தொடக்கம்</string>
-    <string name="fest_ramzan_d">விடியல் முதல் சூரிய மறைவு வரை நோன்பிருக்கும் மாதம் தொடங்குகிறது. எதிர்பார்க்கப்படும் நாள்: பிறை தெரிவதைப் பொறுத்தது.</string>
-    <string name="fest_id_ul_fitr">ரம்ஜான் (ஈதுல் பித்ர்)</string>
-    <string name="fest_id_ul_fitr_d">ரமலானின் நிறைவு: பெருநாள் தொழுகை, ஷீர் குர்மா, உறவினர் நண்பர்களைச் சந்தித்தல். எதிர்பார்க்கப்படும் நாள்: பிறை தெரிவதைப் பொறுத்தது.</string>
-    <string name="fest_bakrid">பக்ரீத் (ஈதுல் அழ்ஹா)</string>
-    <string name="fest_bakrid_d">நபி இப்ராஹீமின் இறைநம்பிக்கையை நினைவுகூரும் தியாகத் திருநாள். எதிர்பார்க்கப்படும் நாள்: பிறை தெரிவதைப் பொறுத்தது.</string>
-    <string name="fest_muharram">முஹர்ரம் (ஆஷூரா)</string>
-    <string name="fest_muharram_d">முஹர்ரம் மாதத்தின் பத்தாம் நாள், இமாம் ஹுசைனுக்கான துக்க நாள். எதிர்பார்க்கப்படும் நாள்: பிறை தெரிவதைப் பொறுத்தது.</string>
-    <string name="fest_milad">மீலாது நபி</string>
-    <string name="fest_milad_d">நபிகள் நாயகம் முஹம்மதுவின் பிறந்தநாள். எதிர்பார்க்கப்படும் நாள்: பிறை தெரிவதைப் பொறுத்தது.</string>
     <string name="fest_navroz">பார்சி புத்தாண்டு (நவ்ரோஸ்)</string>
     <string name="fest_navroz_d">ஷஹன்ஷாஹி நாட்காட்டிப்படி பார்சி புத்தாண்டு: அக்னி ஆலயத்தில் பிரார்த்தனையும் விருந்தும்.</string>
     <string name="fest_mahavir_jayanti">மகாவீர் ஜெயந்தி</string>

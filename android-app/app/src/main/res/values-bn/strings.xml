@@ -299,16 +299,6 @@
     <string name="fest_easter_d">খ্রিস্টানরা যিশু খ্রিস্টের পুনরুত্থান উদযাপন করেন।</string>
     <string name="fest_christmas">বড়দিন</string>
     <string name="fest_christmas_d">যিশু খ্রিস্টের জন্ম: মধ্যরাতের প্রার্থনা, ক্যারল আর কেক।</string>
-    <string name="fest_ramzan">রমজান শুরু</string>
-    <string name="fest_ramzan_d">ভোর থেকে সূর্যাস্ত পর্যন্ত রোজার মাস শুরু হয়। সম্ভাব্য তারিখ: চাঁদ দেখার উপর নির্ভর করে।</string>
-    <string name="fest_id_ul_fitr">ঈদ-উল-ফিতর</string>
-    <string name="fest_id_ul_fitr_d">রমজানের সমাপ্তি: ঈদের নামাজ, সেমাই আর আত্মীয়-বন্ধুদের সঙ্গে দেখা। সম্ভাব্য তারিখ: চাঁদ দেখার উপর নির্ভর করে।</string>
-    <string name="fest_bakrid">ঈদ-উল-আজহা (বকরি ঈদ)</string>
-    <string name="fest_bakrid_d">নবী ইব্রাহিমের বিশ্বাসের স্মরণে কুরবানির উৎসব। সম্ভাব্য তারিখ: চাঁদ দেখার উপর নির্ভর করে।</string>
-    <string name="fest_muharram">মহরম (আশুরা)</string>
-    <string name="fest_muharram_d">মহরমের দশম দিন, ইমাম হুসাইনের শোকের দিন। সম্ভাব্য তারিখ: চাঁদ দেখার উপর নির্ভর করে।</string>
-    <string name="fest_milad">ঈদ-এ-মিলাদ</string>
-    <string name="fest_milad_d">নবী মুহাম্মদের জন্মদিন। সম্ভাব্য তারিখ: চাঁদ দেখার উপর নির্ভর করে।</string>
     <string name="fest_navroz">পারসি নববর্ষ (নওরোজ)</string>
     <string name="fest_navroz_d">শাহেনশাহি পঞ্জিকা অনুযায়ী পারসি নববর্ষ: অগ্নিমন্দিরে প্রার্থনা ও উৎসবের ভোজ।</string>
     <string name="fest_mahavir_jayanti">মহাবীর জয়ন্তী</string>

@@ -13,21 +13,18 @@ The regression tests check them against published almanacs: run `./gradlew testD
 
 1. **Central government holidays** in `app/src/main/java/com/sandhya/app/astro/OfficialHolidays.kt`.
    - DoP&T publishes the Delhi list (gazetted holidays, Annexure I) around July for the next year.
-     Add it under `ListId.DELHI` for that year.
+     Add it under `ListId.DELHI` for that year, leaving out the Islamic holidays (Sandhya does not list them).
    - The Central Government Employees Welfare Coordination Committee, Mumbai, publishes the Maharashtra list a few
      months later. Add it under `ListId.MAHARASHTRA`.
    - Bump `VERSION` and cite the order (number and date) in the KDoc above `PUBLISHED`.
    - Until a year is listed, Sandhya projects it from its own dates and labels it "expected".
      `BundledCalendarTest.projectionAgainstPublished2027` shows how a projection compares with the published list;
      add a test like it for each new year and look into any difference.
-2. **Islamic dates.** The published list's Id-ul-Fitr, Bakrid, Muharram and Id-e-Milad replace Sandhya's crescent
-   estimate automatically once the list is in `OfficialHolidays`. Check the previous year's sighted dates against
-   the estimate (`BundledCalendarTest.islamic`) and add them as cases.
-3. **Maharashtra state holidays.** The state's General Administration Department list (usually early December) is
+2. **Maharashtra state holidays.** The state's General Administration Department list (usually early December) is
    not bundled yet. If it is added, give it its own `ListId` and label it as the state list.
-4. **Spot-check a printed Marathi almanac** for the new year: Lakshmi Pujan, Sankashti days, Smarta/Bhagavat
+3. **Spot-check a printed Marathi almanac** for the new year: Lakshmi Pujan, Sankashti days, Smarta/Bhagavat
    Ekadashi, Gauri, Pola, Vasu Baras, Tulsi Vivah. Add a regression case for every disagreement you settle.
-5. Bump `versionCode`/`versionName`, build the bundle and upload to Play.
+4. Bump `versionCode`/`versionName`, build the bundle and upload to Play.
 
 ## Sources
 

@@ -299,16 +299,6 @@
     <string name="fest_easter_d">క్రైస్తవులు యేసు క్రీస్తు పునరుత్థానాన్ని జరుపుకుంటారు.</string>
     <string name="fest_christmas">క్రిస్మస్</string>
     <string name="fest_christmas_d">యేసు క్రీస్తు జననం: అర్ధరాత్రి ప్రార్థన, కరోల్స్, కేక్.</string>
-    <string name="fest_ramzan">రంజాన్ ప్రారంభం</string>
-    <string name="fest_ramzan_d">తెల్లవారుజాము నుండి సూర్యాస్తమయం వరకు ఉపవాసాల మాసం మొదలవుతుంది. అంచనా తేదీ: నెలవంక కనిపించడంపై ఆధారపడుతుంది.</string>
-    <string name="fest_id_ul_fitr">రంజాన్ (ఈద్-ఉల్-ఫితర్)</string>
-    <string name="fest_id_ul_fitr_d">రంజాన్ ముగింపు: ఈద్ నమాజ్, షీర్ ఖుర్మా, బంధుమిత్రుల సందర్శన. అంచనా తేదీ: నెలవంక కనిపించడంపై ఆధారపడుతుంది.</string>
-    <string name="fest_bakrid">బక్రీద్ (ఈద్-ఉల్-జుహా)</string>
-    <string name="fest_bakrid_d">ప్రవక్త ఇబ్రాహీం విశ్వాసాన్ని స్మరించే త్యాగాల పండుగ. అంచనా తేదీ: నెలవంక కనిపించడంపై ఆధారపడుతుంది.</string>
-    <string name="fest_muharram">మొహర్రం (ఆషూరా)</string>
-    <string name="fest_muharram_d">మొహర్రం పదవ రోజు, ఇమామ్ హుస్సేన్ కోసం సంతాప దినం. అంచనా తేదీ: నెలవంక కనిపించడంపై ఆధారపడుతుంది.</string>
-    <string name="fest_milad">మిలాద్-ఉన్-నబీ</string>
-    <string name="fest_milad_d">ప్రవక్త ముహమ్మద్ జన్మదినం. అంచనా తేదీ: నెలవంక కనిపించడంపై ఆధారపడుతుంది.</string>
     <string name="fest_navroz">పార్సీ నూతన సంవత్సరం (నవ్‌రోజ్)</string>
     <string name="fest_navroz_d">షహెన్‌షాహీ క్యాలెండర్ ప్రకారం పార్సీ నూతన సంవత్సరం: అగ్ని ఆలయంలో ప్రార్థన, పండుగ భోజనం.</string>
     <string name="fest_mahavir_jayanti">మహావీర్ జయంతి</string>

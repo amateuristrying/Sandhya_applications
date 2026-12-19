@@ -301,16 +301,6 @@
     <string name="fest_easter_d">Christians celebrate the resurrection of Jesus Christ.</string>
     <string name="fest_christmas">Christmas</string>
     <string name="fest_christmas_d">The birth of Jesus Christ: midnight mass, carols and plum cake.</string>
-    <string name="fest_ramzan">Ramzan begins</string>
-    <string name="fest_ramzan_d">The month of fasting from dawn to sunset begins. Expected date: it depends on the sighting of the moon.</string>
-    <string name="fest_id_ul_fitr">Id-ul-Fitr</string>
-    <string name="fest_id_ul_fitr_d">The end of Ramzan: Eid prayers, sheer khurma and visits to family and friends. Expected date: it depends on the sighting of the moon.</string>
-    <string name="fest_bakrid">Id-ul-Zuha (Bakri Id)</string>
-    <string name="fest_bakrid_d">The festival of sacrifice, remembering Prophet Ibrahim\'s faith. Expected date: it depends on the sighting of the moon.</string>
-    <string name="fest_muharram">Muharram (Ashura)</string>
-    <string name="fest_muharram_d">The tenth of Muharram, a day of mourning for Imam Hussain. Expected date: it depends on the sighting of the moon.</string>
-    <string name="fest_milad">Id-e-Milad</string>
-    <string name="fest_milad_d">The birthday of Prophet Muhammad. Expected date: it depends on the sighting of the moon.</string>
     <string name="fest_navroz">Parsi New Year (Navroz)</string>
     <string name="fest_navroz_d">The Parsi new year by the Shahenshahi calendar: prayers at the fire temple and a festive meal.</string>
     <string name="fest_mahavir_jayanti">Mahavir Jayanti</string>
