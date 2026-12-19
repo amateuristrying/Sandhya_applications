@@ -92,3 +92,11 @@ Created by sofign.com.
 | Financial features | My app doesn't provide any financial features |
 | Government app | No |
 | News app | No |
+
+## Release notes: 1.0.4 (versionCode 5) (500 characters)
+
+```
+Moonrise and moonset every day; Sankashti by moonrise with Angaraki marked. Smarta and Bhagavat Ekadashi with the parana window. Marathi almanac dates for Lakshmi Pujan, Jyeshtha Gauri, Bail Pola, Vasu Baras and shraddha, with an all-India option. Lunar and solar eclipses with local times and sutak. Central government holidays and the samvatsara name.
+```
+
+Bundle: `android-app/app/build/outputs/bundle/release/app-release.aab`
