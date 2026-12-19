@@ -31,6 +31,7 @@ object Festivals {
     val RULES = listOf(
         Rule("nava_varsha", R.string.fest_nava_varsha, CHAITRA, 1, Kala.SUNRISE, ObsKind.FESTIVAL, false, R.string.fest_nava_varsha_d),
         Rule("ram_navami", R.string.fest_ram_navami, CHAITRA, 9, Kala.MADHYAHNA, ObsKind.FESTIVAL, true, R.string.fest_ram_navami_d),
+        Rule("mahavir_jayanti", R.string.fest_mahavir_jayanti, CHAITRA, 13, Kala.SUNRISE, ObsKind.CIVIC, false, R.string.fest_mahavir_jayanti_d),
         Rule("hanuman_jayanti", R.string.fest_hanuman_jayanti, CHAITRA, 15, Kala.SUNRISE, ObsKind.FESTIVAL, false, R.string.fest_hanuman_jayanti_d),
         Rule("akshaya_tritiya", R.string.fest_akshaya_tritiya, VAISHAKHA, 3, Kala.SUNRISE, ObsKind.FESTIVAL, false, R.string.fest_akshaya_tritiya_d),
         Rule("narasimha_jayanti", R.string.fest_narasimha_jayanti, VAISHAKHA, 14, Kala.EVENING, ObsKind.FESTIVAL, true, R.string.fest_narasimha_jayanti_d),
@@ -97,6 +98,82 @@ object Festivals {
         9 to (R.string.fest_sankranti_makar to R.string.fest_sankranti_makar_d),
     )
 
+    private fun eclipseName(k: EclipseKind) = when (k) {
+        EclipseKind.LUNAR_TOTAL -> R.string.fest_eclipse_lunar_total
+        EclipseKind.LUNAR_PARTIAL -> R.string.fest_eclipse_lunar_partial
+        EclipseKind.SOLAR_TOTAL -> R.string.fest_eclipse_solar_total
+        EclipseKind.SOLAR_ANNULAR -> R.string.fest_eclipse_solar_annular
+        EclipseKind.SOLAR_PARTIAL -> R.string.fest_eclipse_solar_partial
+    }
+
+    /**
+     * Partial and total lunar eclipses (with whether they can be seen here) and the solar eclipses seen here, on the
+     * Hindu day they begin in (before sunrise counts as the previous day). Sutak, kept only when the eclipse is
+     * visible, starts three prahar (9 hours) before a lunar eclipse and four (12 hours) before a solar one.
+     */
+    private fun addEclipses(e: PanchangEngine, fromJd: Double, toJd: Double, add: (Observance) -> Unit) {
+        for (x in Eclipses.between(fromJd, toJd, e.place.lat, e.place.lon)) {
+            var day = e.civilDate(x.begin)
+            if (x.begin < e.sunTimes(day).first) day = day.minusDays(1)
+            val sutak = if (x.visibility == Visibility.NONE) null else e.zdt(x.begin - (if (x.lunar) 9.0 else 12.0) / 24)
+            val info = EclipseInfo(x.kind, e.zdt(x.begin), e.zdt(x.max), e.zdt(x.end),
+                x.innerBegin?.let { TimeSpan(e.zdt(it), e.zdt(x.innerEnd!!)) }, x.magnitude, x.visibility, sutak, e.place)
+            add(Observance(if (x.lunar) "eclipse_lunar" else "eclipse_solar", Txt(eclipseName(x.kind)), day, ObsKind.ECLIPSE,
+                Txt(if (x.lunar) R.string.fest_eclipse_lunar_d else R.string.fest_eclipse_solar_d), eclipse = info))
+        }
+    }
+
+    /** Easter Sunday (Anonymous Gregorian computus). */
+    fun easter(y: Int): LocalDate {
+        val a = y % 19; val b = y / 100; val c = y % 100; val d = b / 4; val e = b % 4
+        val f = (b + 8) / 25; val g = (b - f + 1) / 3; val h = (19 * a + b - d - g + 15) % 30
+        val i = c / 4; val k = c % 4; val l = (32 + 2 * e + 2 * i - h - k) % 7; val m = (a + 11 * h + 22 * l) / 451
+        return LocalDate.of(y, (h + l - 7 * m + 114) / 31, (h + l - 7 * m + 114) % 31 + 1)
+    }
+
+    /** Parsi New Year (Shahenshahi): a 365-day year, so Navroz falls a day earlier after every leap day. */
+    fun navroz(y: Int): LocalDate = LocalDate.of(2023, 8, 16).plusDays(365L * (y - 2023))
+
+    /** National days, Christian and Parsi dates, and the expected Islamic festivals. */
+    private fun addCivic(e: PanchangEngine, year: Int, add: (Observance) -> Unit) {
+        fun civic(key: String, date: LocalDate, @StringRes name: Int, @StringRes text: Int) =
+            add(Observance(key, Txt(name), date, ObsKind.CIVIC, Txt(text)))
+        val india = e.place.zone == "Asia/Kolkata"
+        val easter = easter(year)
+        civic("good_friday", easter.minusDays(2), R.string.fest_good_friday, R.string.fest_good_friday_d)
+        civic("easter", easter, R.string.fest_easter, R.string.fest_easter_d)
+        civic("christmas", LocalDate.of(year, 12, 25), R.string.fest_christmas, R.string.fest_christmas_d)
+        if (india) {
+            civic("republic_day", LocalDate.of(year, 1, 26), R.string.fest_republic_day, R.string.fest_republic_day_d)
+            civic("ambedkar_jayanti", LocalDate.of(year, 4, 14), R.string.fest_ambedkar_jayanti, R.string.fest_ambedkar_jayanti_d)
+            civic("independence_day", LocalDate.of(year, 8, 15), R.string.fest_independence_day, R.string.fest_independence_day_d)
+            civic("gandhi_jayanti", LocalDate.of(year, 10, 2), R.string.fest_gandhi_jayanti, R.string.fest_gandhi_jayanti_d)
+            civic("navroz", navroz(year), R.string.fest_navroz, R.string.fest_navroz_d)
+        }
+        if (e.convention == Convention.MAHARASHTRA) {
+            civic("maharashtra_day", LocalDate.of(year, 5, 1), R.string.fest_maharashtra_day, R.string.fest_maharashtra_day_d)
+            civic("mahaparinirvan", LocalDate.of(year, 12, 6), R.string.fest_mahaparinirvan, R.string.fest_mahaparinirvan_d)
+        }
+        // Islamic festivals: the government's published date where there is one, else the crescent estimate.
+        val (lat, lon) = if (india) 28.6139 to 77.2090 else e.place.lat to e.place.lon
+        val months = Islamic.months(LocalDate.of(year, 1, 1).minusDays(15), LocalDate.of(year, 12, 31), lat, lon, e.place.zoneId)
+        for (m in months) {
+            val events = when (m.month) {
+                9 -> listOf(Triple("ramzan", 0L, R.string.fest_ramzan to R.string.fest_ramzan_d))
+                10 -> listOf(Triple("id_ul_fitr", 0L, R.string.fest_id_ul_fitr to R.string.fest_id_ul_fitr_d))
+                12 -> listOf(Triple("bakrid", 9L, R.string.fest_bakrid to R.string.fest_bakrid_d))
+                1 -> listOf(Triple("muharram", 9L, R.string.fest_muharram to R.string.fest_muharram_d))
+                3 -> listOf(Triple("milad", 11L, R.string.fest_milad to R.string.fest_milad_d))
+                else -> emptyList()
+            }
+            for ((key, offset, res) in events) {
+                val estimate = m.start.plusDays(offset)
+                val date = OfficialHolidays.published(e.place, key, estimate.year) ?: estimate
+                civic(key, date, res.first, res.second)
+            }
+        }
+    }
+
     fun compute(e: PanchangEngine, year: Int): List<Observance> {
         val from = LocalDate.of(year, 1, 1)
         val to = LocalDate.of(year, 12, 31)
@@ -119,10 +196,31 @@ object Festivals {
                         if (window.second - rise >= 0.1) day = next
                     }
                     if (r.key == "mahalaya") day = e.aparahnaDay(window) // Sarva Pitru shraddha, by the shraddha rule
+                    if (r.key == "holika_dahan") {
+                        // Bhadra (Vishti, the first half of Purnima) must not touch the bonfire. When it covers the first
+                        // evening's pradosh and Purnima still runs three prahar into the next day, the almanacs move
+                        // Holika Dahan to the second evening (Nirnaya Sindhu; Holi on 4 Mar 2026 and 23 Mar 2027).
+                        val bhadraEnd = (window.first + window.second) / 2
+                        val pradosh = e.kalaJd(day, Kala.PRADOSH)
+                        val (rise, set) = e.sunTimes(day.plusDays(1))
+                        if (pradosh < bhadraEnd && window.second - rise >= (set - rise) * 0.75) day = day.plusDays(1)
+                    }
                     if (r.key == "diwali" && e.convention == Convention.MAHARASHTRA) day = e.lakshmiPujanSecondDay(window, day)
                     val moonrise = if (r.kala == Kala.MOONRISE) e.zdt(e.kalaJd(day, Kala.MOONRISE)) else null
-                    add(Observance(r.key, Txt(r.name), day, r.kind, Txt(r.description), r.fasting, moonrise))
+                    val udaya = if (r.key == "janmashtami") e.observedDay(window, Kala.SUNRISE) else day
+                    if (udaya != day) {
+                        // Smarta Janmashtami keeps Ashtami at midnight; Vaishnavas keep the day Ashtami is current at sunrise.
+                        add(Observance(r.key, Txt(R.string.ekadashi_smarta, Txt(r.name)), day, r.kind, Txt(r.description), r.fasting))
+                        add(Observance("janmashtami_bhagavat", Txt(R.string.ekadashi_bhagavat, Txt(r.name)), udaya, r.kind, Txt(r.description), r.fasting))
+                    } else add(Observance(r.key, Txt(r.name), day, r.kind, Txt(r.description), r.fasting, moonrise))
                     if (r.region == null) fixedKeys += r.tithi
+                    if (r.key == "kartik_purnima") { // Dev Deepawali at pradosh; Gurpurab on the Purnima of sunrise
+                        add(Observance("guru_nanak", Txt(R.string.fest_guru_nanak), e.observedDay(window, Kala.SUNRISE), ObsKind.CIVIC,
+                            Txt(R.string.fest_guru_nanak_d)))
+                    }
+                    if (r.key == "dussehra" && e.convention == Convention.MAHARASHTRA) {
+                        add(Observance("dhammachakra", Txt(R.string.fest_dhammachakra), day, ObsKind.CIVIC, Txt(R.string.fest_dhammachakra_d)))
+                    }
                     if (r.key == "janmashtami" && e.convention == Convention.MAHARASHTRA) {
                         add(Observance("gopalkala", Txt(R.string.fest_gopalkala), day.plusDays(1), ObsKind.FESTIVAL, Txt(R.string.fest_gopalkala_d)))
                     }
@@ -248,6 +346,9 @@ object Festivals {
         if (e.convention == Convention.MAHARASHTRA) {
             add(Observance("shiv_jayanti", Txt(R.string.fest_shiv_jayanti), LocalDate.of(year, 2, 19), ObsKind.FESTIVAL, Txt(R.string.fest_shiv_jayanti_d)))
         }
+
+        addEclipses(e, fromJd, toJd, ::add)
+        addCivic(e, year, ::add)
 
         // Solar sankrantis
         var jd = fromJd

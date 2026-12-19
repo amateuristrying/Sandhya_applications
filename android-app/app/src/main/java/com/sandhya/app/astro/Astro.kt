@@ -245,6 +245,70 @@ object Astro {
         return null
     }
 
+    // ── Equatorial positions (for eclipses and crescent visibility) ────────
+
+    /** Geocentric right ascension and declination (degrees) and distance (km) of date. */
+    data class Equ(val ra: Double, val dec: Double, val distKm: Double)
+
+    private fun toEquatorial(lambdaDeg: Double, betaDeg: Double, t: Double): Pair<Double, Double> {
+        val lambda = lambdaDeg * D2R; val beta = betaDeg * D2R
+        val eps = (23.439291 - 0.0130042 * t) * D2R
+        val ra = atan2(sin(lambda) * cos(eps) - kotlin.math.tan(beta) * sin(eps), cos(lambda))
+        val dec = asin(sin(beta) * cos(eps) + cos(beta) * sin(eps) * sin(lambda))
+        return norm(ra / D2R) to dec / D2R
+    }
+
+    fun sunEquatorial(jdUt: Double): Equ {
+        val t = centuries(jdUt)
+        val e = 0.016708634 - 0.000042037 * t
+        val m = (357.52911 + 35999.05029 * t) * D2R
+        val c = (1.914602 - 0.004817 * t) * sin(m) + 0.019993 * sin(2 * m) + 0.000289 * sin(3 * m)
+        val nu = m + c * D2R
+        val rAu = 1.000001018 * (1 - e * e) / (1 + e * cos(nu))
+        val (ra, dec) = toEquatorial(sunLongitude(jdUt), 0.0, t)
+        return Equ(ra, dec, rAu * 149_597_870.7)
+    }
+
+    fun moonEquatorial(jdUt: Double): Equ {
+        val (beta, dist) = moonLatDist(jdUt)
+        val (ra, dec) = toEquatorial(moonLongitude(jdUt), beta, centuries(jdUt))
+        return Equ(ra, dec, dist)
+    }
+
+    /** Greenwich mean sidereal time, degrees. */
+    fun gmst(jdUt: Double) = norm(280.46061837 + 360.98564736629 * (jdUt - J2000))
+
+    /** Geocentric altitude (degrees, no refraction) of a body at [e] for an observer. */
+    fun altitude(e: Equ, jdUt: Double, latDeg: Double, lonDeg: Double): Double {
+        val ha = (gmst(jdUt) + lonDeg - e.ra) * D2R
+        val lat = latDeg * D2R; val dec = e.dec * D2R
+        return asin(sin(lat) * sin(dec) + cos(lat) * cos(dec) * cos(ha)) / D2R
+    }
+
+    /** Position of [e] as seen from the observer's place on the Earth's surface (Meeus ch. 40). */
+    fun topocentric(e: Equ, jdUt: Double, latDeg: Double, lonDeg: Double): Equ {
+        val lat = latDeg * D2R
+        val u = kotlin.math.atan(0.99664719 * kotlin.math.tan(lat))
+        val rhoSin = 0.99664719 * sin(u); val rhoCos = cos(u)
+        val sinPi = 6378.14 / e.distKm
+        val h = (gmst(jdUt) + lonDeg - e.ra) * D2R
+        val dec = e.dec * D2R
+        val dRa = atan2(-rhoCos * sinPi * sin(h), cos(dec) - rhoCos * sinPi * cos(h))
+        val decT = atan2((sin(dec) - rhoSin * sinPi) * cos(dRa), cos(dec) - rhoCos * sinPi * cos(h))
+        // Distance from the observer, from the parallax-shifted direction (accurate to well under 0.1%).
+        val alt = altitude(e, jdUt, latDeg, lonDeg) * D2R
+        return Equ(norm(e.ra + dRa / D2R), decT / D2R, e.distKm - 6378.14 * sin(alt))
+    }
+
+    /** Angular distance between two positions, degrees. */
+    fun separation(a: Equ, b: Equ): Double {
+        val d1 = a.dec * D2R; val d2 = b.dec * D2R; val dra = (a.ra - b.ra) * D2R
+        val x = cos(d1) * sin(d2) - sin(d1) * cos(d2) * cos(dra)
+        val y = cos(d2) * sin(dra)
+        val z = sin(d1) * sin(d2) + cos(d1) * cos(d2) * cos(dra)
+        return atan2(kotlin.math.sqrt(x * x + y * y), z) / D2R
+    }
+
     /** Solves elongation(jd) = target (deg) within [lo, hi] where it increases monotonically. */
     fun solveElongation(target: Double, lo0: Double, hi0: Double): Double {
         var lo = lo0; var hi = hi0

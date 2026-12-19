@@ -133,7 +133,8 @@ object AlarmScheduler {
         }.start()
     }
 
-    fun remindable(list: List<com.sandhya.app.astro.Observance>) = list.filter { it.kind != com.sandhya.app.astro.ObsKind.MONTHLY || it.fasting }
+    fun remindable(list: List<com.sandhya.app.astro.Observance>) =
+        list.filter { (it.kind != com.sandhya.app.astro.ObsKind.MONTHLY || it.fasting) && it.kind != com.sandhya.app.astro.ObsKind.CIVIC }
 
     /** Title and text for a festival reminder on [date], in the app's current language. */
     fun festivalText(ctx: Context, date: LocalDate): Pair<String, String>? {

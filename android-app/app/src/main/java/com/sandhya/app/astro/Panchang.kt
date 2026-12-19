@@ -47,7 +47,8 @@ data class LunarMonth(val startJd: Double, val endJd: Double, val index: Int, va
     val loc: Loc get() = Names.monthLoc(index, adhika)
 }
 
-enum class ObsKind { FESTIVAL, VRAT, EKADASHI, SANKRANTI, MONTHLY }
+/** [CIVIC]: national days and other faiths' festivals. [ECLIPSE]: lunar and solar eclipses. */
+enum class ObsKind { FESTIVAL, VRAT, EKADASHI, SANKRANTI, MONTHLY, CIVIC, ECLIPSE }
 
 /**
  * Which panchang tradition decides a festival when the classical texts allow two days.
@@ -75,7 +76,23 @@ data class Observance(
     val moonrise: ZonedDateTime? = null,
     /** For Ekadashi: the window for breaking the fast the next morning. */
     val parana: TimeSpan? = null,
+    /** For an eclipse: its local times and visibility. */
+    val eclipse: EclipseInfo? = null,
 )
+
+/** An eclipse as seen from the engine's city, with the traditional sutak start when it is visible there. */
+data class EclipseInfo(
+    val kind: EclipseKind,
+    val begin: ZonedDateTime, val max: ZonedDateTime, val end: ZonedDateTime,
+    val inner: TimeSpan?,
+    val magnitude: Double,
+    val visibility: Visibility,
+    val sutak: ZonedDateTime?,
+    val place: Place,
+)
+
+/** A public holiday: from the government's published list when [official], otherwise projected from Sandhya's own dates. */
+data class Holiday(val key: String, val name: Loc, val date: LocalDate, val official: Boolean)
 
 data class TimeSpan(val start: ZonedDateTime, val end: ZonedDateTime)
 
@@ -105,6 +122,7 @@ data class DayPanchang(
     val brahmaMuhurta: TimeSpan,
     val vikramSamvat: Int,
     val observances: List<Observance>,
+    val holidays: List<Holiday> = emptyList(),
 ) {
     val paksha: String get() = Names.paksha(tithi)
     val tithiName: String get() = Names.tithiName(tithi)
@@ -131,6 +149,7 @@ class PanchangEngine(val place: Place, val convention: Convention = Convention.f
     private val moonriseCache = HashMap<LocalDate, Double>()
     private val dayCache = HashMap<LocalDate, DayPanchang>()
     private val yearCache = HashMap<Int, List<Observance>>()
+    private val holidayCache = HashMap<Int, List<Holiday>>()
     private val monthsCache = mutableListOf<LunarMonth>()
 
     private fun localMidnightJd(d: LocalDate) = Astro.jd(d.atStartOfDay(zone).toInstant())
@@ -257,6 +276,7 @@ class PanchangEngine(val place: Place, val convention: Convention = Convention.f
             brahmaMuhurta = TimeSpan(zdt(rise - 96.0 / 1440), zdt(rise - 48.0 / 1440)),
             vikramSamvat = vikramSamvat(d),
             observances = observancesOn(d),
+            holidays = holidaysForYear(d.year).filter { it.date == d },
         )
     }
 
@@ -281,6 +301,10 @@ class PanchangEngine(val place: Place, val convention: Convention = Convention.f
 
     @Synchronized
     fun observancesForYear(year: Int): List<Observance> = yearCache.getOrPut(year) { Festivals.compute(this, year) }
+
+    /** Public holidays for the city's holiday list (none outside India). */
+    @Synchronized
+    fun holidaysForYear(year: Int): List<Holiday> = holidayCache.getOrPut(year) { OfficialHolidays.forYear(this, year) }
 
     // ── Kāla-based day selection ────────────────────────────────────────────
 
